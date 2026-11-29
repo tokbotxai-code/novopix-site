@@ -4,6 +4,16 @@
     var d = document, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function sc() { d.body.classList.toggle('scrolled', (window.scrollY || 0) > 8); }
     sc(); addEventListener('scroll', sc, { passive: true });
+    /* Sticky contact bar on phones (pages without the home-page dock). */
+    try {
+      if (innerWidth <= 820 && !d.querySelector('.dock') && !d.getElementById('np-cta') && !/\/(crm|games|apps|demo|dostepnosc|accessibility-check)(\/|$)/.test(location.pathname)) {
+        var pl = (d.documentElement.getAttribute('lang') || 'en').slice(0, 2) === 'pl';
+        var bar = d.createElement('div'); bar.id = 'np-cta'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', pl ? 'Kontakt' : 'Contact');
+        var a1 = d.createElement('a'); a1.href = (pl ? '/pl/' : '/') + '#contact'; a1.textContent = pl ? 'Napisz do nas' : 'Get a quote'; a1.className = 'c1';
+        var a2 = d.createElement('a'); a2.href = 'tel:+447435532408'; a2.textContent = pl ? 'Zadzwoń' : 'Call'; a2.className = 'c2';
+        bar.appendChild(a1); bar.appendChild(a2); d.body.appendChild(bar); d.body.classList.add('has-cta');
+      }
+    } catch (e) {}
     if (rm) return;
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('mi'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
