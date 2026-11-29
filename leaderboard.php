@@ -8,6 +8,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204);
 $GAMES = ['novojet' => 300000, 'novobot' => 1000000]; // maksymalny sensowny wynik
 function out($code, $data) { http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 $game = strtolower(trim((string)($_REQUEST['game'] ?? '')));
+// Dzienne wyzwanie NovoJet: osobna lista na dzien (tylko dzisiejsza data UTC), klucz novojet-dRRRRMMDD.
+if (preg_match('/^novojet-d(\d{8})$/', $game, $dm) && $dm[1] === gmdate('Ymd')) $GAMES[$game] = 300000;
 if (!isset($GAMES[$game])) out(400, ['ok' => false]);
 $dir = getenv('NOVOPIX_DATA_DIR') ?: dirname(__DIR__);
 $file = rtrim($dir, '/') . '/novopix-leaderboard-' . $game . '.json';
