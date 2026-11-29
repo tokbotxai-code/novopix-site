@@ -22,12 +22,13 @@ function np_smtp_cmd($fp, $cmd, $expect) {
 }
 /** Sends one message. $to may be a string or array; $bcc optional array. Returns true or false. */
 function np_smtp_send($cfg, $to, $subject, $body, $extra = []) {
+    $GLOBALS['np_stage'] = 'connect';
     $to = (array)$to; $bcc = (array)($extra['bcc'] ?? []);
     $from = $cfg['from'] ?? $cfg['user']; $name = $cfg['name'] ?? 'NovoPix';
     $secure = $cfg['secure'] ?? 'ssl'; $port = (int)($cfg['port'] ?? ($secure === 'ssl' ? 465 : 587));
     $host = $cfg['host'];
     $fp = @stream_socket_client(($secure === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port, $en, $es, 15);
-    if (!$fp) return false;
+    if (!$fp) { $GLOBALS['np_stage'] = 'connect-failed'; return false; }
     stream_set_timeout($fp, 20);
     $ok = np_smtp_cmd($fp, null, '220') && np_smtp_cmd($fp, 'EHLO novopix.uk', '250');
     if ($ok && $secure === 'tls') {
@@ -36,8 +37,10 @@ function np_smtp_send($cfg, $to, $subject, $body, $extra = []) {
     if ($ok && ($secure !== 'none')) {
         $ok = np_smtp_cmd($fp, 'AUTH LOGIN', '334') && np_smtp_cmd($fp, base64_encode($cfg['user']), '334') && np_smtp_cmd($fp, base64_encode($cfg['pass']), '235');
     }
+    $GLOBALS['np_stage'] = $ok ? 'auth-ok' : 'auth-failed';
     $ok = $ok && np_smtp_cmd($fp, 'MAIL FROM:<' . $from . '>', '250');
     if ($ok) foreach (array_merge($to, $bcc) as $r) { if (!np_smtp_cmd($fp, 'RCPT TO:<' . $r . '>', ['250', '251'])) { $ok = false; break; } }
+    if (!$ok && $GLOBALS['np_stage'] === 'auth-ok') $GLOBALS['np_stage'] = 'recipient-rejected';
     $ok = $ok && np_smtp_cmd($fp, 'DATA', '354');
     if ($ok) {
         $h = 'From: ' . $name . ' <' . $from . ">\r\nTo: " . implode(', ', $to) . "\r\nSubject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\nDate: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . '@novopix.uk>' . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n";
@@ -45,6 +48,7 @@ function np_smtp_send($cfg, $to, $subject, $body, $extra = []) {
         $data = $h . "\r\n" . chunk_split(base64_encode($body), 76, "\r\n");
         fwrite($fp, $data . ".\r\n");
         $ok = (bool)np_smtp_cmd($fp, null, '250');
+        $GLOBALS['np_stage'] = $ok ? 'sent' : 'data-failed';
     }
     @fwrite($fp, "QUIT\r\n"); @fclose($fp);
     return $ok;
