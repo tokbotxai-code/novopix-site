@@ -66,3 +66,6 @@ Właściciel (Polak, pracuje na telefonie) chce krótkich raportów po polsku: t
 
 ## Wysyłka maili z hostingu (od 29.11)
 - Hosting blokuje wychodzące połączenia SMTP (porty 465, 587, 25, 2525 do `smtp.spacemail.com`) i odrzuca `mail()` do adresów zewnętrznych, gdy nadawcą jest `@novopix.uk`. Automatyczna odpowiedź do klienta (`np_mail()` w `_smtp.php`) idzie więc z adresem nadawcy serwera hostingowego (nazwa „NovoPix”), z `Reply-To: contact@novopix.uk`. Decyzja właściciela 29.11: odpowiedź **ma iść sama**. Zgłoszenia z formularza i odpowiedzi klientów idą na `contact@novopix.uk`. Skrzynka `office@novopix.uk` jest **tylko do ofert** wysyłanych do firm (decyzja właściciela 29.11). Nagłówek `X-Autoreply` w odpowiedzi formularza mówi, czy mail został przyjęty (`queued`) i którym nadawcą. Maile do firm wysyłamy tylko po ręcznej zgodzie. Nie testuj formularza na żywo bez potrzeby: każdy test to mail do właściciela.
+
+## Czat AI na stronie (od 29.11)
+- Widżet `chat.js` (EN/PL, ładowany na stronach marketingowych) pyta `https://panel.novopix.uk/api/chat` (`server/chat.ts` w novopix-apps, Gemini z klucza serwera, limit 20 zapytań / 10 min na IP). Odpowiada wyłącznie z arkusza faktów w `FACTS` — przy zmianie cen, promocji albo oferty zaktualizuj `FACTS`. Rozmowa zostaje w karcie przeglądarki; opis w polityce prywatności (EN/PL).
