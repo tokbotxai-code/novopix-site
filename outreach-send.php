@@ -7,6 +7,14 @@ if (!hash_equals('413f5a35bbb3cf70c0bcc3a8ddf29ec0909977951890b529114092b7bd09e5
 $list = json_decode((string)file_get_contents('php://input'), true);
 if (!is_array($list) || count($list) < 1 || count($list) > 5) { http_response_code(422); echo '{"ok":false}'; exit; }
 $res = [];
+if (isset($_GET['diag3'])) {
+    $r = [];
+    $r['min_noextra'] = @mail('test@example.org', 'diag3 a', 'diag body');
+    $r['from_hdr_only'] = @mail('test@example.org', 'diag3 b', 'diag body', "From: contact@novopix.uk");
+    $r['f_only'] = @mail('test@example.org', 'diag3 c', 'diag body', '', '-fcontact@novopix.uk');
+    $r['local_other'] = @mail('postmaster@novopix.uk', 'diag3 d', 'diag body', "From: contact@novopix.uk");
+    echo json_encode($r); exit;
+}
 if (isset($_GET['diag2'])) {
     $base = "From: NovoPix <contact@novopix.uk>\r\nReply-To: contact@novopix.uk\r\nContent-Type: text/plain; charset=UTF-8\r\n";
     $r = [];
