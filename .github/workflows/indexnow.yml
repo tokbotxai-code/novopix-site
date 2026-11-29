@@ -1,0 +1,19 @@
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the hosting deploy (cron every 5 min)
+        run: sleep 420
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          node -e '
+          const fs=require("fs");
+          const urls=[...fs.readFileSync("sitemap.xml","utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+          const key="f531dff196836dd40168ae7d7e0e76fb";
+          fetch("https://api.indexnow.org/indexnow",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({host:"novopix.uk",key,keyLocation:"https://novopix.uk/"+key+".txt",urlList:urls.slice(0,9000)})}).then(r=>{console.log("indexnow",r.status,urls.length);process.exit(r.status<300?0:1)})'
