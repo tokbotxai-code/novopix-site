@@ -4,6 +4,21 @@
     var n = navigator, d = document;
     if (n.webdriver || n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl) return;
     if (!/(^|\.)novopix\.uk$/.test(location.hostname)) return;
+    /* Source of the visit (UTM or external referrer), kept in this browser only and sent with the contact form the visitor submits. */
+    try {
+      var q = new URLSearchParams(location.search), u = q.get('utm_source'), src = '';
+      if (u) src = (u + '/' + (q.get('utm_medium') || '-') + '/' + (q.get('utm_campaign') || '-')).slice(0, 100);
+      else if (d.referrer) { var h = new URL(d.referrer).hostname.replace(/^www\./, ''); if (h && !/(^|\.)novopix\.uk$/.test(h)) src = 'ref/' + h.slice(0, 80); }
+      if (src) localStorage.setItem('np_src', src);
+      d.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (!f || !f.action || !/\/contact\.php$/.test(f.action)) return;
+        var v = localStorage.getItem('np_src') || '';
+        var i = f.querySelector('input[name=src]');
+        if (!i) { i = d.createElement('input'); i.type = 'hidden'; i.name = 'src'; f.appendChild(i); }
+        i.value = v;
+      }, true);
+    } catch (e) {}
     var body = JSON.stringify({ path: location.pathname, ref: d.referrer || '', lang: (d.documentElement.lang || '').slice(0, 2) });
     var url = 'https://scanner.novopix.uk/api/hit';
     if (!(n.sendBeacon && n.sendBeacon(url, body))) fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors', credentials: 'omit' }).catch(function () {});

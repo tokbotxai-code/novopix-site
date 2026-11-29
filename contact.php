@@ -28,6 +28,8 @@ function bf2026_active(int $t): bool { return $t >= 1795478400 && $t < 179608320
 $bf = (($_POST['sale'] ?? '') === 'bf2026') && bf2026_active(time());
 $subject = 'NovoPix: ' . ($lang === 'pl' ? 'wiadomość od ' : 'message from ') . $clean($name) . ' [' . strtoupper($lang) . ']' . ($bf ? ' [BLACK FRIDAY -50%]' : '');
 $body = $msg . "\n\n--\n" . $name . " <" . $email . ">\nLanguage: " . $lang . "\nIP: " . $ip . "\n" . ($bf ? "Sale: Black Friday 2026 (-50%), asked during the sale window\n" : "");
+$srcv = preg_replace('/[^A-Za-z0-9._\/ -]/', '', substr((string)($_POST['src'] ?? ''), 0, 100));
+if ($srcv !== '') $body .= "Source: " . $srcv . "\n";
 $headers = "From: NovoPix <contact@novopix.uk>\r\nReply-To: " . $clean($email) . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 $sent = @mail('contact@novopix.uk', '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-fcontact@novopix.uk');
 if (!$sent) out(500, false, 'fail');
