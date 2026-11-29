@@ -28,7 +28,7 @@ function np_smtp_send($cfg, $to, $subject, $body, $extra = []) {
     $secure = $cfg['secure'] ?? 'ssl'; $port = (int)($cfg['port'] ?? ($secure === 'ssl' ? 465 : 587));
     $host = $cfg['host'];
     $fp = @stream_socket_client(($secure === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port, $en, $es, 15);
-    if (!$fp) { $GLOBALS['np_stage'] = 'connect-failed'; return false; }
+    if (!$fp) { $GLOBALS['np_stage'] = 'connect-failed'; $GLOBALS['np_err'] = substr(trim($en . ' ' . $es), 0, 120); return false; }
     stream_set_timeout($fp, 20);
     $ok = np_smtp_cmd($fp, null, '220') && np_smtp_cmd($fp, 'EHLO novopix.uk', '250');
     if ($ok && $secure === 'tls') {

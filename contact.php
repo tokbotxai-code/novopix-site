@@ -47,5 +47,6 @@ if ($lang === 'pl') {
 }
 require_once __DIR__ . '/_smtp.php';
 $np_ok = np_mail($email, $rs, $rb, ['headers' => ['Reply-To: contact@novopix.uk', 'Auto-Submitted: auto-replied']]);
+if ($np_cfg = np_smtp_config()) header('X-Autoreply-Target: ' . ($np_cfg['host'] ?? '?') . ':' . ($np_cfg['port'] ?? '?') . ' ' . ($np_cfg['secure'] ?? '?') . ' ' . preg_replace('/[\r\n]+/', ' ', (string)($GLOBALS['np_err'] ?? '')));
 header('X-Autoreply: ' . (np_smtp_config() ? 'smtp:' . ($GLOBALS['np_stage'] ?? '?') : 'mail:' . ($np_ok ? 'sent' : 'blocked')));
 out(200, true);
