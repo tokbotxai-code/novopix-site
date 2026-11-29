@@ -9,6 +9,10 @@ $services = [
   'panel' => 'https://panel.novopix.uk/api/health',
   'fridgebite' => 'https://fridgebite.novopix.uk/api/health',
   'pantrypal' => 'https://pantrypal.novopix.uk/',
+  'novojet' => 'https://novojet.novopix.uk/',
+  'novobot' => 'https://novobot.novopix.uk/',
+  'leaderboard' => 'https://novopix.uk/leaderboard.php?game=novojet&limit=1',
+  'fridgebite-recipes' => 'https://fridgebite.novopix.uk/recipes/c-soups.html',
 ];
 $override = getenv('WATCHDOG_URLS'); // "name=url,name=url" (tests)
 if ($override) {
