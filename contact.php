@@ -36,4 +36,16 @@ if ($srcv !== '') $body .= "Source: " . $srcv . "\n";
 $headers = "From: NovoPix <contact@novopix.uk>\r\nReply-To: " . $clean($email) . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 $sent = @mail('contact@novopix.uk', '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-fcontact@novopix.uk');
 if (!$sent) out(500, false, 'fail');
+// Automatyczna odpowiedz z oferta dla osoby, ktora wyslala formularz (jeden mail, ten sam limit 5/h z IP; blad wysylki nie psuje odpowiedzi).
+$first = $clean(mb_strtok_name($name));
+if ($lang === 'pl') {
+    $rs = 'Twoja wiadomość do NovoPix i oferta: strona w 5 dni';
+    $rb = "Cześć $first,\n\ndziękujemy za wiadomość. Odpowiemy osobiście e-mailem.\n\nW międzyczasie nasza oferta: strona w 5 dni roboczych od chwili, gdy mamy Twoje treści.\n- Start, 990 zł netto: jednostronicowa strona z naszego szablonu, Twoja marka, formularz kontaktowy i podstawowe SEO.\n- Pro, 1 499 zł netto: do 5 podstron, formularze, podstawy SEO, mobile-first, sprawdzona szybkość.\nCeny jednorazowe, doliczamy VAT 23%. Dokładny zakres i cenę potwierdzamy na piśmie przed pracą.\n\nSzczegóły: https://novopix.uk/pl/strona-w-5-dni/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\nWycena online: https://novopix.uk/pl/cennik/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\n\nPozdrawiamy,\nNovoPix\ncontact@novopix.uk\nTelefon: 07435 532 408 (9:00–16:00 czasu brytyjskiego)\n\nTo automatyczna wiadomość po wysłaniu formularza na novopix.uk. Jeśli to nie Ty go wysłałeś(-aś), zignoruj ją.";
+} else {
+    $rs = 'Your message to NovoPix and our offer: a website in 5 days';
+    $rb = "Hi $first,\n\nthank you for your message. We will reply personally by e-mail.\n\nIn the meantime, our offer: a website in 5 working days from the moment we have your content.\n- Start, £349 ex VAT: one-page site from our template, your brand, contact form and basic SEO.\n- Pro, £599 ex VAT: up to 5 pages, forms, SEO basics, mobile-first, speed-checked.\nPrices are one-off. We confirm the exact scope and price in writing before any work.\n\nDetails: https://novopix.uk/website-in-5-days/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\nOnline estimate: https://novopix.uk/pricing/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\n\nBest regards,\nNovoPix\ncontact@novopix.uk\nPhone: 07435 532 408 (9:00–16:00 UK time)\n\nThis is an automatic message sent after you used the contact form on novopix.uk. If it was not you, please ignore it.";
+}
+require_once __DIR__ . '/_smtp.php';
+$np_ok = np_mail($email, $rs, $rb, ['headers' => ['Reply-To: contact@novopix.uk', 'Auto-Submitted: auto-replied']]);
+header('X-Autoreply: ' . ($np_ok ? 'queued:' : 'failed:') . ($GLOBALS['np_stage'] ?? '?'));
 out(200, true);

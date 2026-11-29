@@ -53,11 +53,21 @@ function np_smtp_send($cfg, $to, $subject, $body, $extra = []) {
     @fwrite($fp, "QUIT\r\n"); @fclose($fp);
     return $ok;
 }
-/** Sends via SMTP when configured, otherwise via mail() (works only for local recipients on this hosting). */
+/** Sends via SMTP when configured; otherwise via mail(). On this hosting mail() reaches external recipients only with the server's own sender address, so we try
+ *  "NovoPix <server-user@host>" first, then the plain default sender; Reply-To always points to contact@novopix.uk. */
 function np_mail($to, $subject, $body, $extra = []) {
     $cfg = np_smtp_config();
     if ($cfg) return np_smtp_send($cfg, $to, $subject, $body, $extra);
-    $h = "From: NovoPix <contact@novopix.uk>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+    $enc = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $h = '';
     foreach (($extra['headers'] ?? []) as $hl) $h .= $hl . "\r\n";
-    return @mail(implode(',', (array)$to), '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $h, '-fcontact@novopix.uk');
+    $h .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $dest = implode(',', (array)$to);
+    $sender = get_current_user() . '@' . gethostname();
+    if (filter_var($sender, FILTER_VALIDATE_EMAIL)) {
+        $GLOBALS['np_stage'] = 'host-sender';
+        if (@mail($dest, $enc, $body, 'From: NovoPix <' . $sender . ">\r\n" . $h)) return true;
+    }
+    $GLOBALS['np_stage'] = 'default-sender';
+    return @mail($dest, $enc, $body, $h);
 }
