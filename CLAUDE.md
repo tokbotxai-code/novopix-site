@@ -65,4 +65,5 @@ Właściciel (Polak, pracuje na telefonie) chce krótkich raportów po polsku: t
 - Każda pozycja nadal wchodzi dopiero po sprawdzeniu w przeglądarce i na żywo; tempo nie obniża jakości.
 
 ## Wysyłka maili z hostingu (od 29.11)
-- `mail()` na tym hostingu dociera tylko do skrzynek `@novopix.uk`; na zewnątrz serwer odrzuca wiadomości z nadawcą `@novopix.uk`. Do adresów zewnętrznych (automatyczna odpowiedź, oferty) służy `_smtp.php` (`np_mail()`): logowanie do SMTP Spacemail danymi z pliku **poza webrootem** `/home/lrtwzfhleb/novopix-smtp.php` (host `smtp.spacemail.com`, port 465, `secure` ssl, skrzynka `office@novopix.uk`). Bez tego pliku wraca do `mail()`. Hasła nigdy nie trafiają do repo ani czatu.
+- Hosting blokuje wychodzące połączenia SMTP (porty 465, 587, 25, 2525 do `smtp.spacemail.com`: timeout lub odmowa), a `mail()` z nadawcą `@novopix.uk` dociera tylko do skrzynek `@novopix.uk`. Dlatego **nie ma automatycznej odpowiedzi do klienta**: zgłoszenie z formularza trafia na `contact@novopix.uk`, a odpowiada właściciel ręcznie (decyzja właściciela 29.11: nic nie ma iść samo). `_smtp.php` zostaje nieużywany. Maile do firm wysyłamy tylko po ręcznej zgodzie, np. przez Gmail podłączony w Claude.
+- Nie testuj formularza na żywo bez potrzeby: każdy test to mail do właściciela.
