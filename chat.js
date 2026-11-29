@@ -52,7 +52,7 @@
       add('user', text); hist.push({ role: 'user', content: text }); save(); inp.value = '';
       var th = add('assistant', T.thinking);
       var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 30000);
-      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-8) }), signal: ctl.signal })
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-8), lang: lang }), signal: ctl.signal })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (j) { th.remove(); if (j && j.ok && j.reply) { add('assistant', j.reply); hist.push({ role: 'assistant', content: j.reply }); save(); } else { add('assistant', T.err); hist.pop(); save(); } })
         .catch(function () { th.remove(); add('assistant', T.err); hist.pop(); save(); })
