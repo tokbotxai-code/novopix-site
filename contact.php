@@ -15,6 +15,7 @@ if (!empty($_POST['website'])) out(200, true); // pulapka na boty
 $name = trim((string)($_POST['name'] ?? ''));
 $email = trim((string)($_POST['email'] ?? ''));
 $msg = trim((string)($_POST['message'] ?? ''));
+$phone = preg_replace('/[^0-9+() -]/', '', substr(trim((string)($_POST['phone'] ?? '')), 0, 25));
 if (mb_strlen($name) < 2 || mb_strlen($name) > 80 || mb_strlen($msg) < 2 || mb_strlen($msg) > 4000 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) out(422, false, 'invalid');
 // limit: 5 wiadomosci na godzine z jednego IP
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
@@ -28,7 +29,8 @@ $clean = fn($s) => str_replace(["\r", "\n"], ' ', $s);
 function bf2026_active(int $t): bool { return $t >= 1795478400 && $t < 1796083200; }
 $bf = (($_POST['sale'] ?? '') === 'bf2026') && bf2026_active(time());
 $subject = 'NovoPix: ' . ($lang === 'pl' ? 'wiadomość od ' : 'message from ') . $clean($name) . ' [' . strtoupper($lang) . ']' . ($bf ? ' [BLACK FRIDAY -50%]' : '');
-$body = $msg . "\n\n--\n" . $name . " <" . $email . ">\nLanguage: " . $lang . "\nIP: " . $ip . "\n" . ($bf ? "Sale: Black Friday 2026 (-50%), asked during the sale window\n" : "");
+if ($phone !== '') $subject .= ' [CALL BACK]';
+$body = $msg . "\n\n--\n" . $name . " <" . $email . ">\nLanguage: " . $lang . "\n" . ($phone !== '' ? "Phone (call back, 9:00-16:00 UK): " . $phone . "\n" : "") . "IP: " . $ip . "\n" . ($bf ? "Sale: Black Friday 2026 (-50%), asked during the sale window\n" : "");
 $srcv = preg_replace('/[^A-Za-z0-9._\/ -]/', '', substr((string)($_POST['src'] ?? ''), 0, 100));
 if ($srcv !== '') $body .= "Source: " . $srcv . "\n";
 $headers = "From: NovoPix <contact@novopix.uk>\r\nReply-To: " . $clean($email) . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
