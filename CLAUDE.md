@@ -63,3 +63,6 @@ Właściciel (Polak, pracuje na telefonie) chce krótkich raportów po polsku: t
 - Gdy jest lista zadań (np. top 50 pomysłów), po skończeniu jednej pozycji **od razu zaczynasz następną**, bez zatrzymywania się na raport i bez czekania na odpowiedź. Raport dajesz dopiero po całej liście albo gdy coś blokuje tylko właściciela (konto, klucz, płatność, kliknięcie w panelu).
 - Odpowiedź kończąca turę = praca stoi, więc nie kończ jej, dopóki zostają pozycje do zrobienia. Przy limicie 5 h ustaw `send_later` na odnowienie i wznów od miejsca, w którym stanąłeś.
 - Każda pozycja nadal wchodzi dopiero po sprawdzeniu w przeglądarce i na żywo; tempo nie obniża jakości.
+
+## Wysyłka maili z hostingu (od 29.11)
+- `mail()` na tym hostingu dociera tylko do skrzynek `@novopix.uk`; na zewnątrz serwer odrzuca wiadomości z nadawcą `@novopix.uk`. Do adresów zewnętrznych (automatyczna odpowiedź, oferty) służy `_smtp.php` (`np_mail()`): logowanie do SMTP Spacemail danymi z pliku **poza webrootem** `/home/lrtwzfhleb/novopix-smtp.php` (host `smtp.spacemail.com`, port 465, `secure` ssl, skrzynka `office@novopix.uk`). Bez tego pliku wraca do `mail()`. Hasła nigdy nie trafiają do repo ani czatu.

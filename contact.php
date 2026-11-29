@@ -43,5 +43,6 @@ if ($lang === 'pl') {
     $rs = 'Your message to NovoPix and our offer: a website in 5 days';
     $rb = "Hi $first,\n\nthank you for your message. We will reply personally by e-mail.\n\nIn the meantime, our offer: a website in 5 working days from the moment we have your content.\n- Start, £349 ex VAT: one-page site from our template, your brand, contact form and basic SEO.\n- Pro, £599 ex VAT: up to 5 pages, forms, SEO basics, mobile-first, speed-checked.\nPrices are one-off. We confirm the exact scope and price in writing before any work.\n\nDetails: https://novopix.uk/website-in-5-days/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\nOnline estimate: https://novopix.uk/pricing/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\n\nBest regards,\nNovoPix\ncontact@novopix.uk\nPhone: 07435 532 408 (9:00–16:00 UK time)\n\nThis is an automatic message sent after you used the contact form on novopix.uk. If it was not you, please ignore it.";
 }
-@mail($email, '=?UTF-8?B?' . base64_encode($rs) . '?=', $rb, "From: NovoPix <contact@novopix.uk>\r\nReply-To: contact@novopix.uk\r\nAuto-Submitted: auto-replied\r\nContent-Type: text/plain; charset=UTF-8\r\n", '-fcontact@novopix.uk');
+require_once __DIR__ . '/_smtp.php';
+np_mail($email, $rs, $rb, ['headers' => ['Reply-To: contact@novopix.uk', 'Auto-Submitted: auto-replied']]);
 out(200, true);
