@@ -1,0 +1,40 @@
+/* NovoPix modern layer: loaded after each page's own styles. Progressive enhancement only; every rule degrades to the base design. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+:root{color-scheme:dark;--glow:rgba(122,75,255,.55)}
+html{text-size-adjust:100%}
+body{text-rendering:optimizeLegibility}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+/* slow aurora behind inner pages (the home page has its own animated background) */
+body:not(:has(#bg))::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;z-index:0;pointer-events:none;background:radial-gradient(40% 60% at 20% 20%,rgba(122,75,255,.34),transparent 70%),radial-gradient(36% 56% at 78% 10%,rgba(98,224,255,.2),transparent 70%),radial-gradient(30% 50% at 55% 40%,rgba(255,120,190,.12),transparent 70%);filter:blur(30px);animation:aur 22s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(4%,6%,0) scale(1.1);opacity:.85}}
+/* reading progress */
+@supports (animation-timeline:scroll()){body::after{content:"";position:fixed;left:0;top:0;height:3px;width:100%;z-index:95;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#7a4bff,#bda6ff,#62e0ff);animation:prg linear both;animation-timeline:scroll(root)}@keyframes prg{to{transform:scaleX(1)}}body:has(#pg)::after{display:none}}
+/* cards: glass, hairline gradient, soft lift and pointer spotlight */
+.cd,.card,.faq details,.k>div,.band,.contact{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cd{background-image:radial-gradient(420px circle at var(--mx2,50%) var(--my2,0%),rgba(146,119,255,.16),transparent 60%);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 50px -28px rgba(8,6,40,.9)}
+.card.cd,.faq details,.grid .cd{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.grid .cd:hover,.faq details:hover{transform:translateY(-3px);border-color:rgba(146,119,255,.6);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 26px 60px -26px var(--glow)}
+.faq details[open]{border-color:rgba(98,224,255,.45)}
+.faq details::details-content{block-size:0;overflow:clip;transition:block-size .3s,content-visibility .3s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+@supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}}
+/* buttons: gradient sheen and press feedback */
+.btn{transition:transform .2s,box-shadow .3s,background .3s,filter .3s}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.pri:hover::after{transform:translateX(120%)}
+.btn:active{transform:scale(.97)}
+/* header: blends in at the top, gains depth after scroll */
+.bar{transition:background .3s,box-shadow .3s}
+body.scrolled .bar{background:rgba(9,8,28,.9);box-shadow:0 10px 40px -20px rgba(0,0,0,.8)}
+/* scroll reveal (class added by modern.js only) */
+.mr{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.mr.mi{opacity:1;transform:none}
+/* headings on inner pages: a little more presence */
+main h1{background:linear-gradient(180deg,#fff 30%,#cfc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+main h1 em{-webkit-text-fill-color:transparent}
+.pill,.eyebrow{text-shadow:0 0 18px rgba(98,224,255,.35)}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+::selection{background:#7a4bff;color:#fff}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}.mr{opacity:1;transform:none;transition:none}.grid .cd:hover,.faq details:hover{transform:none}@view-transition{navigation:none}}
+@media(max-width:640px){body:not(:has(#bg))::before{height:50vh;filter:blur(22px)}.grid .cd:hover{transform:none}}
