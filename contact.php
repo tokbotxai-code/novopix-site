@@ -8,6 +8,7 @@ $MSG = [
     'en' => ['ok' => 'Thank you. We will reply by e-mail.', 'invalid' => 'Please check your name, e-mail address and message.', 'limit' => 'Too many messages. Please try again later or write to contact@novopix.uk.', 'fail' => 'Could not send. Please write to contact@novopix.uk.', 'method' => 'Method not allowed.'],
     'pl' => ['ok' => 'Dziękujemy. Odpowiemy e-mailem.', 'invalid' => 'Sprawdź imię, adres e-mail i treść wiadomości.', 'limit' => 'Zbyt wiele wiadomości. Spróbuj później lub napisz na contact@novopix.uk.', 'fail' => 'Nie udało się wysłać. Napisz na contact@novopix.uk.', 'method' => 'Niedozwolona metoda.'],
 ];
+function mb_strtok_name($n) { $n = trim(preg_replace('/\s+/', ' ', $n)); $p = explode(' ', $n); return mb_substr($p[0], 0, 40); }
 function out($code, $ok, $key = null) { global $MSG, $lang; http_response_code($code); $r = ['ok' => $ok]; $k = $key ?? ($ok ? 'ok' : 'fail'); $r['message'] = $MSG[$lang][$k]; echo json_encode($r, JSON_UNESCAPED_UNICODE); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(405, false, 'method');
 if (!empty($_POST['website'])) out(200, true); // pulapka na boty
@@ -33,4 +34,14 @@ if ($srcv !== '') $body .= "Source: " . $srcv . "\n";
 $headers = "From: NovoPix <contact@novopix.uk>\r\nReply-To: " . $clean($email) . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 $sent = @mail('contact@novopix.uk', '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-fcontact@novopix.uk');
 if (!$sent) out(500, false, 'fail');
+// Automatyczna odpowiedz z oferta dla osoby, ktora wyslala formularz (jeden mail, ten sam limit 5/h z IP; blad wysylki nie psuje odpowiedzi).
+$first = $clean(mb_strtok_name($name));
+if ($lang === 'pl') {
+    $rs = 'Twoja wiadomość do NovoPix i oferta: strona w 5 dni';
+    $rb = "Cześć $first,\n\ndziękujemy za wiadomość. Odpowiemy osobiście e-mailem.\n\nW międzyczasie nasza oferta: strona w 5 dni roboczych od chwili, gdy mamy Twoje treści.\n- Start, 990 zł netto: jednostronicowa strona z naszego szablonu, Twoja marka, formularz kontaktowy i podstawowe SEO.\n- Pro, 1 499 zł netto: do 5 podstron, formularze, podstawy SEO, mobile-first, sprawdzona szybkość.\nCeny jednorazowe, doliczamy VAT 23%. Dokładny zakres i cenę potwierdzamy na piśmie przed pracą.\n\nSzczegóły: https://novopix.uk/pl/strona-w-5-dni/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\nWycena online: https://novopix.uk/pl/cennik/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\n\nPozdrawiamy,\nNovoPix\ncontact@novopix.uk\n\nTo automatyczna wiadomość po wysłaniu formularza na novopix.uk. Jeśli to nie Ty go wysłałeś(-aś), zignoruj ją.";
+} else {
+    $rs = 'Your message to NovoPix and our offer: a website in 5 days';
+    $rb = "Hi $first,\n\nthank you for your message. We will reply personally by e-mail.\n\nIn the meantime, our offer: a website in 5 working days from the moment we have your content.\n- Start, £349 ex VAT: one-page site from our template, your brand, contact form and basic SEO.\n- Pro, £599 ex VAT: up to 5 pages, forms, SEO basics, mobile-first, speed-checked.\nPrices are one-off. We confirm the exact scope and price in writing before any work.\n\nDetails: https://novopix.uk/website-in-5-days/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\nOnline estimate: https://novopix.uk/pricing/?utm_source=email&utm_medium=autoreply&utm_campaign=contact\n\nBest regards,\nNovoPix\ncontact@novopix.uk\n\nThis is an automatic message sent after you used the contact form on novopix.uk. If it was not you, please ignore it.";
+}
+@mail($email, '=?UTF-8?B?' . base64_encode($rs) . '?=', $rb, "From: NovoPix <contact@novopix.uk>\r\nReply-To: contact@novopix.uk\r\nAuto-Submitted: auto-replied\r\nContent-Type: text/plain; charset=UTF-8\r\n", '-fcontact@novopix.uk');
 out(200, true);
