@@ -69,3 +69,12 @@ Właściciel (Polak, pracuje na telefonie) chce krótkich raportów po polsku: t
 
 ## Czat AI na stronie (od 29.11)
 - Widżet `chat.js` (EN/PL, ładowany na stronach marketingowych) pyta `https://panel.novopix.uk/api/chat` (`server/chat.ts` w novopix-apps, Gemini z klucza serwera, limit 20 zapytań / 10 min na IP). Odpowiada wyłącznie z arkusza faktów w `FACTS` — przy zmianie cen, promocji albo oferty zaktualizuj `FACTS`. Rozmowa zostaje w karcie przeglądarki; opis w polityce prywatności (EN/PL).
+
+## Sprawdzone zanim wyjdzie do ludzi: niezależna weryfikacja (decyzja właściciela 30.11, obowiązuje stale)
+Powód: 30.11 do firm wyszło 5 maili z nieprecyzyjnym stwierdzeniem „obrazki bez alt” (narzędzie liczyło puste `alt=""` jak brak), jedna oferta (JP Electrical) nie miała żadnej mocnej wady, w kilku zbiorczych zleceniach posty dostały złe podpisy, a ja ogłosiłem stan (kanały PepSafe „niepodłączone”), którego nie sprawdziłem.
+1. **Raport podzadania to nie weryfikacja.** Gdy zleciłeś planowanie, render albo pomiar innej sesji lub agentowi, po jego zakończeniu **sam** odczytaj wynik z systemu źródłowego (Metricool `getScheduledPosts`, strona na żywo, plik) i porównaj z planem po TREŚCI: data i godzina, kanały, typ, media, tekst, brak zakazanych fraz. Liczba postów nie wystarcza. Błąd znaleziony przy kontroli naprawiasz od razu, zanim zgłosisz „gotowe”.
+2. **Zlecenia zbiorcze:** przekazuj pełny, gotowy tekst każdego posta (nie odsyłaj do numerów kluczy ani plików), a po wykonaniu porównaj każdy post z tekstem wzorcowym.
+3. **Pomiary i oferty do firm:** używaj wyłącznie zwalidowanego narzędzia `tools/site-measure.cjs` (repo novopix-apps; samotest `--selftest` musi dać same PASS). Obrazek bez atrybutu `alt` to wada; `alt=""` na grafice ozdobnej NIE jest wadą. Do maila wolno wpisać tylko uwagę, którą narzędzie zwróciło jako `findings` w danym uruchomieniu, a firma musi mieć `qualifies: true` (co najmniej jedna mocna wada i min. 2 uwagi). Przed wysłaniem zmierz stronę jeszcze raz i sprawdź Companies House (Active).
+4. **Nowe narzędzie pomiarowe albo skrypt** najpierw testujesz na przypadkach, których wynik znasz (wzór: samotest), dopiero potem używasz go na prawdziwych danych.
+5. **Zanim powiesz właścicielowi, że coś jest zepsute, podłączone, niepodłączone albo działa**, sprawdź to bezpośrednio realnym wywołaniem. Pusta odpowiedź API to nie dowód.
+6. W raporcie rozdziel: „sprawdziłem sam (wynik)” i „potwierdził podzadanie (nie sprawdzałem sam)”. Nie pisz „sprawdzone”, gdy to drugie.
