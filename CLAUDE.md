@@ -14,6 +14,12 @@ Kontakt contact@novopix.uk. Teksty EN i PL. Zero odwołań do pepsafe.uk.
 - Linki z postów mają UTM (`utm_source`, `utm_medium`, `utm_campaign`); `hit.js` zapamiętuje źródło, formularz dopisuje „Source: …”.
 - Przed oddaniem obejrzyj stronę w telefonie 390 px i na komputerze 1280 px, tryb ciemny, zero błędów w konsoli, kliknij linki i przyciski.
 
+## Reklamy i posty NovoPix: jakość przed planowaniem (od 1.12)
+- **Tekst i grafika w poście muszą mówić o tym samym.** Kartę dobiera się do tekstu (albo odwrotnie); nie rotuj kart niezależnie od opisów. Przed planowaniem pobierz obraz i obejrzyj go (przyciski i adresy w jednej linii, nic nie ucięte).
+- **Każdy link do novopix.uk na IG, TikToku i LinkedInie**: pełny `https://`, UTM (`utm_source`, `utm_medium`, `utm_campaign`). IG ma `(link in bio)`, TikTok nie. Bez ceny hostingu.
+- **Pierwsza linijka to haczyk z konkretną liczbą** (np. „We are building 30 websites for free. You pay only for hosting.”). Nie obiecuj niczego, co nie jest prawdą (np. „free” bez „you pay only for hosting”).
+- Po zaplanowaniu odczytaj każdy post z Metricool i porównaj z planem po treści.
+
 ## Praca i raportowanie (zasady właściciela, obowiązują stale)
 - Właściciel (Polak, telefon): raporty po polsku, krótko, tylko wyniki. Nie pytaj o zgodę; planujesz, pushujesz i wdrażasz sam, potem krótki raport. Pytaj tylko gdy potrzebne konto, hasło, płatność lub kliknięcie właściciela (jedno zdanie, jeden krok).
 - Nowe sesje: Sonnet 5.5, effort low. Jedno zadanie naraz, nigdy dwie sesje na tym samym repo. Bez pętli odpytywania. Przy limicie 5 h ustaw `send_later` i zapisz stan w repo; wszystko ma mieścić się w limicie 5 h.
