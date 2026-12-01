@@ -19,7 +19,10 @@
         i.value = v;
       }, true);
     } catch (e) {}
-    var body = JSON.stringify({ path: location.pathname, ref: d.referrer || '', lang: (d.documentElement.lang || '').slice(0, 2) });
+    /* Campaign label from this page's own URL only (utm_source/utm_medium/utm_campaign), counted as a daily total. Nothing is stored in the browser for it. */
+    var utm = '';
+    try { var uq = new URLSearchParams(location.search), us = uq.get('utm_source'); if (us) utm = (us + '/' + (uq.get('utm_medium') || '-') + '/' + (uq.get('utm_campaign') || '-')).slice(0, 100); } catch (e) {}
+    var body = JSON.stringify({ path: location.pathname, ref: d.referrer || '', lang: (d.documentElement.lang || '').slice(0, 2), src: utm });
     var url = 'https://scanner.novopix.uk/api/hit';
     if (!(n.sendBeacon && n.sendBeacon(url, body))) fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors', credentials: 'omit' }).catch(function () {});
   } catch (e) {}
