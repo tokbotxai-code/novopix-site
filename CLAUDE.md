@@ -21,5 +21,5 @@ Kontakt contact@novopix.uk. Teksty EN i PL. Zero odwołań do pepsafe.uk.
 - **Raportuj dokładnie, co sprawdzono:** „w całości” / „próbka (jaka)” / „nie sprawdzano”. Nie pisz „sprawdzone” o całości, gdy sprawdziłeś próbkę. Nowe narzędzie pomiarowe najpierw testuj na przypadkach o znanym wyniku.
 - Zero „na później”: zauważony błąd naprawiasz od razu. Wada przed publikacją = naprawa przed publikacją.
 - Repo publiczne: bez sekretów, bez force-push, w commitach NIE dodawaj `Co-Authored-By` z modelem ani `Claude-Session` ani wzmianek o narzędziach.
-- Marki osobno: PepSafe, Night, NovoPix/FridgeBite nigdy się nie mieszają. Pełna stara wersja tego pliku: `docs/archiwum-claude-2026-12-01.md` (zaglądaj tylko gdy czegoś brakuje).
+- Marki osobno: PepSafe, Night, NovoPix/FridgeBite nigdy się nie mieszają.
 
