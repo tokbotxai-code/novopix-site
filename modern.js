@@ -32,5 +32,39 @@
         var r = c.getBoundingClientRect(); c.style.setProperty('--mx2', (e.clientX - r.left) + 'px'); c.style.setProperty('--my2', (e.clientY - r.top) + 'px');
       }, { passive: true });
     }
+    /* Framer-style extras: word-by-word h1, card tilt, magnetic primary buttons. */
+    try {
+      var h = d.querySelector('main h1, .hero h1');
+      if (h && !h.dataset.sp) {
+        h.dataset.sp = 1; var wi = 0;
+        (function walk(node) {
+          Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+            if (c.nodeType === 3) {
+              var parts = c.textContent.split(/(\s+)/), f = d.createDocumentFragment();
+              parts.forEach(function (t) {
+                if (!t) return;
+                if (/^\s+$/.test(t)) { f.appendChild(d.createTextNode(t)); return; }
+                var s = d.createElement('span'); s.className = 'mw'; s.style.animationDelay = (wi++ * 60) + 'ms'; s.textContent = t; f.appendChild(s);
+              });
+              c.parentNode.replaceChild(f, c);
+            } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+          });
+        })(h);
+        h.classList.add('msp');
+      }
+    } catch (e) {}
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      d.addEventListener('pointermove', function (e) {
+        var t = e.target && e.target.closest;
+        var c = t ? e.target.closest('.grid .cd') : null;
+        if (c) { var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); c.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg'); }
+        var b = t ? e.target.closest('.btn.pri') : null;
+        if (b) { var q = b.getBoundingClientRect(); b.style.setProperty('--bx', ((e.clientX - q.left - q.width / 2) * .18).toFixed(1) + 'px'); b.style.setProperty('--by', ((e.clientY - q.top - q.height / 2) * .25).toFixed(1) + 'px'); }
+      }, { passive: true });
+      d.addEventListener('pointerout', function (e) {
+        var c = e.target.closest && e.target.closest('.grid .cd, .btn.pri');
+        if (c && !c.contains(e.relatedTarget)) { ['--rx', '--ry', '--bx', '--by'].forEach(function (v) { c.style.removeProperty(v); }); }
+      }, { passive: true });
+    }
   } catch (e) {}
 })();
