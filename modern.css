@@ -52,3 +52,7 @@ a{text-underline-offset:3px;text-decoration-thickness:1px}
 @supports (animation-timeline:view()){.hero{animation:hpx linear both;animation-timeline:view();animation-range:exit 0% exit 100%}@keyframes hpx{to{transform:translateY(-60px);opacity:.25}}}
 @media(prefers-reduced-motion:reduce){.msp .mw{animation:none}.hero{animation:none}.grid .cd,.grid .cd:hover{transform:none}.btn.pri{translate:none}}
 @media(max-width:640px){.grid .cd:hover{transform:none}}
+.dock{display:none!important}@media(max-width:820px){body{padding-bottom:env(safe-area-inset-bottom)!important}}
+.newpill{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px 7px 8px;border-radius:99px;background:rgba(146,119,255,.18);border:1px solid rgba(189,166,255,.45);color:#f6f4ff;font-weight:600;font-size:14px;text-decoration:none;max-width:100%}
+.newpill b{background:#ffc233;color:#1f1b22;border-radius:99px;padding:2px 9px;font-size:12px;letter-spacing:.04em}
+.newpill:hover{background:rgba(146,119,255,.3)}
