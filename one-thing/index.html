@@ -494,7 +494,7 @@ function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognitio
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#menu').hidden){menuOpen(false);$('#mn').focus();return}if(!S.seen&&$('#wsk'))$('#wsk').click();return}
 if(!S.seen||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!$('#menu').hidden)return;const k=e.key.toLowerCase();if(k==='f'){ACT.focus();return}
 if(view!=='now'||asst||!S.q[0]||editing)return;if(k==='p'){e.preventDefault();pickNext();return}if(k==='e'){e.preventDefault();ACT.edit();return}const m={d:'done',s:'start',n:'skip'}[k];if(m&&document.querySelector(`#cur [data-a="${m}"]`)){e.preventDefault();ACT[m]()}});
-if(ls('ot-fm')==='1')document.body.classList.add('focus');
+if(ls('ot-fm')==='1')document.body.classList.add('focus');{const fx=$('#fx');if(fx){fx.textContent='✕ '+tr('Exit focus mode');fx.onclick=()=>setF(false)}}const hh=$('header h1');if(hh){hh.style.cursor='pointer';hh.onclick=()=>{if(document.body.classList.contains('focus'))setF(false);else if(view!=='now')show('now')}}
 
 /* ---------- daily reminder: no push server; service worker + in-app fallback ---------- */
 let remBanner=false;
