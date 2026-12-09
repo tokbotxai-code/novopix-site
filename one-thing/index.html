@@ -1,177 +1,279 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One Thing: free ADHD to-do app | NovoPix</title><link rel="canonical" href="https://novopix.uk/one-thing/"><meta property="og:image" content="https://novopix.uk/img/onething-live.jpg"><meta name="description" content="An ADHD-friendly to-do app: one task at a time, energy-based picking, sprint timer, routines, parking lot and a progress map. Data stays in your browser.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="One Thing"><meta name="theme-color" content="#7a3b8f">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Thing</title><meta name="description" content="An ADHD-friendly to-do app: one task at a time, a Start button, a helper that breaks big tasks into tiny steps, gentle rewards. Data stays in your browser.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="One Thing">
+<meta name="theme-color" content="#f3eeff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#120d33" media="(prefers-color-scheme: dark)">
 <style>
-:root{--bg:#f7f3ee;--fg:#1f1b22;--card:#fffdfb;--mut:#625c6a;--ac:#7a3b8f;--ok:#1d6b3a;--bd:#ddd5ca;--lo:#2f7d6d;--me:#a06a00;--hi:#b8433a;--h0:#ece6dd}
-:root[data-theme=dark]{--bg:#16131a;--fg:#efeaf4;--card:#201c27;--mut:#aaa3b5;--ac:#d1a0e6;--ok:#7fd6a0;--bd:#3a3445;--lo:#6fd0bb;--me:#f0bd55;--hi:#f08a80;--h0:#2a2532}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16131a;--fg:#efeaf4;--card:#201c27;--mut:#aaa3b5;--ac:#d1a0e6;--ok:#7fd6a0;--bd:#3a3445;--lo:#6fd0bb;--me:#f0bd55;--hi:#f08a80;--h0:#2a2532}}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,sans-serif;overflow-x:clip}
-main{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}header .row{flex:0 0 auto}
-h1{font-size:1.5rem;margin:.3em 0;color:var(--ac);display:flex;align-items:center;gap:8px}h2{font-size:1.1rem;margin:.2em 0}
+:root{--bg1:#efe9ff;--bg2:#fde9f4;--bg3:#fff1e0;--fg:#1b1445;--mut:#5d5485;--card:rgba(255,255,255,.82);--inp:rgba(255,255,255,.85);--bd:rgba(88,64,190,.15);--ac:#6d4aff;--on:#fff;--end:#d6336c;--ok:#0c7a56;--lo:#0b7d70;--me:#a15c00;--hi:#b4530f;--h0:rgba(88,64,190,.12);--sh:0 14px 36px rgba(70,45,160,.14),0 2px 8px rgba(70,45,160,.08);--blob:.3}
+:root[data-theme=dark]{--bg1:#1a1347;--bg2:#100b2d;--bg3:#27114a;--fg:#f4f0ff;--mut:#b9b0de;--card:rgba(38,29,92,.74);--inp:rgba(255,255,255,.07);--bd:rgba(190,170,255,.18);--ac:#a78bfa;--on:#160f3d;--end:#f0abfc;--ok:#6ee7b7;--lo:#5eead4;--me:#fcd34d;--hi:#fdba74;--h0:rgba(255,255,255,.1);--sh:0 16px 44px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);--blob:.38}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:#1a1347;--bg2:#100b2d;--bg3:#27114a;--fg:#f4f0ff;--mut:#b9b0de;--card:rgba(38,29,92,.74);--inp:rgba(255,255,255,.07);--bd:rgba(190,170,255,.18);--ac:#a78bfa;--on:#160f3d;--end:#f0abfc;--ok:#6ee7b7;--lo:#5eead4;--me:#fcd34d;--hi:#fdba74;--h0:rgba(255,255,255,.1);--sh:0 16px 44px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);--blob:.38}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--fg);font:17px/1.5 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:var(--blob);animation:drift 24s ease-in-out infinite alternate}
+.bg::before{width:62vmax;height:62vmax;left:-22vmax;top:-26vmax;background:radial-gradient(circle,var(--ac),transparent 66%)}
+.bg::after{width:52vmax;height:52vmax;right:-20vmax;bottom:-22vmax;background:radial-gradient(circle,#ff8fb8,transparent 66%);animation-delay:-9s}
+@keyframes drift{to{transform:translate(7vmax,5vmax) scale(1.12)}}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 130px max(16px,env(safe-area-inset-left))}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 4px}
+h1{font-size:1.25rem;margin:0;display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.01em}
+h1 svg{color:var(--ac);filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--ac) 45%,transparent))}
+h2{font-size:1.15rem;margin:.1em 0 .4em;font-weight:750;letter-spacing:-.01em}
+.hr{display:flex;gap:8px;align-items:center;position:relative}
 button,input,select,textarea{font:inherit;color:var(--fg)}
-button{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 14px;min-height:48px}
-button:hover{border-color:var(--ac)}button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:16px}
-textarea{min-height:90px}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}button.p{background:var(--ac);color:var(--bg);border-color:var(--ac)}.ok{background:var(--ok)!important;color:var(--bg)!important;border-color:var(--ok)!important}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:14px 0;position:relative}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
-.now{font-size:1.8rem;font-weight:700;line-height:1.25;margin:.4em 0;overflow-wrap:anywhere}.mut{color:var(--mut);font-size:.9rem}
-.tm{font-size:3rem;font-weight:700;text-align:center;color:var(--ac);font-variant-numeric:tabular-nums}
-li{margin:8px 0;overflow-wrap:anywhere}details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;min-height:44px}
-.chip{display:inline-block;font-size:.8rem;font-weight:600;border-radius:99px;padding:2px 10px;border:1px solid currentColor;margin-right:4px;white-space:nowrap}
-.e-l{color:var(--lo)}.e-m{color:var(--me)}.e-h{color:var(--hi)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.ring{width:132px;height:132px;margin:0 auto;display:block}
-.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:140px;margin-top:28px}
-.bar{background:var(--ac);border-radius:8px 8px 3px 3px;min-height:4px;position:relative}.bar b{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:.8rem}
-.bl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:.8rem;color:var(--mut)}
-.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}.heat i{aspect-ratio:1;border-radius:6px;background:var(--h0);display:block}
-.big{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-.burst{position:fixed;left:50%;top:40%;pointer-events:none;z-index:9}.burst i{position:absolute;width:10px;height:10px;border-radius:50%;animation:fly .9s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
-@media(prefers-reduced-motion:reduce){.burst{display:none}}
-body.focus .nf{display:none}
-.pb{height:8px;background:var(--h0);border-radius:99px;overflow:hidden;margin:10px 0 4px}.pb i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .3s}
-.steps{list-style:none;padding:0;margin:6px 0}.steps li{display:flex;align-items:center;gap:8px;margin:2px 0}.steps label{flex:1;display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;overflow-wrap:anywhere}.steps input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--ac)}.steps .dn span{text-decoration:line-through;color:var(--mut)}.steps .nx span{font-weight:700}
-.due{color:var(--lo)}.due.soon{background:color-mix(in srgb,var(--lo) 16%,transparent)}
+button{cursor:pointer;border:0;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);padding:11px 16px;min-height:48px;font-weight:650;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,filter .2s}
+button:hover{box-shadow:inset 0 0 0 1.5px var(--ac)}button:active{transform:scale(.97)}
+button[aria-pressed=true]:not(.nvb){background:var(--ac);color:var(--on);box-shadow:none}
+button:disabled{cursor:default;opacity:.55}button:disabled:hover{box-shadow:inset 0 0 0 1px var(--bd)}
+input,select,textarea{width:100%;background:var(--inp);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 20%,transparent)}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.p{background:var(--ac);color:var(--on);box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 35%,transparent)}.p:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--ac) 50%,transparent);filter:brightness(1.05)}
+.card{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:28px;padding:22px;margin:16px 0;box-shadow:var(--sh);position:relative}
+.card>h2:first-child{margin-top:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>button{flex:1}
+.mut{color:var(--mut);font-size:.92rem}.sm{min-height:40px;padding:6px 12px;font-size:.92rem;border-radius:13px}
+.pill{display:flex;gap:6px;align-items:center;min-height:42px;padding:6px 14px;border-radius:99px;font-weight:700;font-variant-numeric:tabular-nums}
+.ic{width:42px;min-height:42px;padding:0;border-radius:99px;font-size:1.25rem;line-height:1}
+.menu{position:absolute;right:0;top:50px;z-index:40;min-width:250px;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh);padding:8px;animation:pop .18s ease}
+.menu[hidden]{display:none}.menu button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;background:none;box-shadow:none;border-radius:14px;min-height:46px}.menu button:hover{background:var(--h0)}
+.menu hr{border:0;border-top:1px solid var(--bd);margin:6px 8px}
+/* the one task */
+.hero{padding:28px 24px 24px;overflow:hidden}.hero.pop{animation:rise .45s cubic-bezier(.2,.9,.3,1.2)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 28%,transparent),transparent 70%);pointer-events:none}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);display:flex;gap:8px;align-items:center}
+.task{font-size:clamp(1.85rem,6.4vw,2.7rem);font-weight:800;line-height:1.14;letter-spacing:-.025em;margin:.3em 0 .35em;overflow-wrap:anywhere}
+.task.sm2{font-size:clamp(1.4rem,5vw,1.9rem)}
+.parent{font-size:.95rem;color:var(--mut);margin:.5em 0 0;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 11px;background:color-mix(in srgb,currentColor 12%,transparent);margin:0 6px 4px 0;white-space:nowrap}
+.e-l{color:var(--lo)}.e-m{color:var(--me)}.e-h{color:var(--hi)}.due{color:var(--lo)}.chip.plain{color:var(--mut)}
+.start{width:100%;min-height:82px;margin:12px 0 10px;border-radius:26px;font-size:1.6rem;font-weight:800;letter-spacing:-.01em;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,var(--end)));color:var(--on);box-shadow:0 14px 34px color-mix(in srgb,var(--ac) 42%,transparent);display:flex;align-items:center;justify-content:center;gap:12px;animation:breathe 3.6s ease-in-out infinite}
+.start small{font-size:.9rem;font-weight:650;opacity:.85}.start:hover{filter:brightness(1.07);box-shadow:0 18px 40px color-mix(in srgb,var(--ac) 52%,transparent)}
+.start.fin{animation:none}
+@keyframes breathe{50%{box-shadow:0 18px 46px color-mix(in srgb,var(--ac) 58%,transparent);transform:scale(1.012)}}
+.row3{display:grid;grid-template-columns:1fr 1fr 52px;gap:10px}.row3 button{padding:10px 8px}
+.link{display:block;width:100%;background:none;box-shadow:none;color:var(--ac);text-align:center;margin-top:6px;min-height:46px}.link:hover{box-shadow:none;text-decoration:underline}
+.hint{background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:18px;padding:12px 14px;margin:10px 0;font-size:.97rem;overflow-wrap:anywhere}
+.why{color:var(--mut);font-size:.9rem;margin:2px 0 0}.soft{border-left:4px solid var(--ac);padding:4px 0 4px 12px;color:var(--mut);margin:12px 0}
+.sdots{display:flex;gap:6px;margin:6px 0 2px}.sdots i{height:8px;flex:1;border-radius:99px;background:var(--h0);transition:background .4s,transform .4s}.sdots i.d{background:var(--ac)}.sdots i.c{background:color-mix(in srgb,var(--ac) 45%,var(--h0));transform:scaleY(1.4)}
+.tring{width:200px;height:200px;margin:8px auto;display:block}.tring circle{fill:none;stroke-width:9;transform:rotate(-90deg);transform-origin:60px 60px}.tring .tb{stroke:var(--h0)}.tring .tf{stroke:var(--ac);stroke-linecap:round;transition:stroke-dashoffset .5s linear}.tring text{font-size:25px;font-weight:800;fill:var(--fg);font-variant-numeric:tabular-nums}
+.sheet{margin-top:10px;border-top:1px solid var(--bd);padding-top:8px;display:grid;gap:4px;animation:pop .18s ease}.sheet button{background:none;box-shadow:none;text-align:left;justify-content:flex-start;display:flex;gap:10px;align-items:center;min-height:46px}.sheet button:hover{background:var(--h0)}
+.empty{text-align:center;padding:14px 0}.empty .em{font-size:3.2rem;line-height:1;display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.v.in{animation:vin .4s ease}@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+/* check-in, plan, goals */
+details.card>summary,details.sec>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;list-style:none}details>summary::-webkit-details-marker{display:none}
+details.card>summary::after,details.sec>summary::after{content:"›";margin-left:auto;font-size:1.5rem;color:var(--mut);transition:transform .25s}details[open]>summary::after{transform:rotate(90deg)}
+.sumr{margin-left:auto;font-weight:500;white-space:nowrap;font-size:.85rem}details.card>summary::after{margin-left:6px!important}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.seg button{flex:1;min-width:64px;padding:8px 6px;font-size:.95rem}.seg .e{font-size:1.4rem;display:block;line-height:1.2}
+.lab{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:8px 0 2px}
+.goals{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.goals button{min-height:44px;padding:6px 14px;font-size:.95rem}.goals button[aria-pressed=true] b{opacity:.9}
+.pick{list-style:none;padding:0;margin:8px 0}.pick li{margin:6px 0}.pick button{width:100%;text-align:left;justify-content:flex-start}.dots{letter-spacing:4px;color:var(--ac)}
+.wk h2{font-size:1.3rem}.wk .grid2 b{font-size:1.9rem;display:block;line-height:1.1}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ed{display:grid;gap:10px;margin:8px 0}
+.stat{background:var(--h0);border-radius:20px;padding:14px}.stat b{display:block;font-size:2rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.lvl{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 88%,transparent),color-mix(in srgb,var(--ac) 55%,var(--end)));color:var(--on);border:0}.lvl .mut{color:inherit;opacity:.85}.lvl .big{font-size:2.6rem;font-weight:850;line-height:1;letter-spacing:-.03em}
+.pb{height:10px;background:color-mix(in srgb,currentColor 20%,transparent);border-radius:99px;overflow:hidden;margin:12px 0 4px}.pb i{display:block;height:100%;background:currentColor;border-radius:99px;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.ring{width:132px;height:132px;display:block;margin:0 auto}.big{font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin-top:26px}
+.bar{background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 55%,var(--end)));border-radius:10px 10px 4px 4px;min-height:5px;position:relative;transform-origin:bottom;animation:grow .6s cubic-bezier(.2,.9,.3,1) both}.bar b{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:.8rem}
+@keyframes grow{from{transform:scaleY(.05)}}
+.bl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:.8rem;color:var(--mut);margin-top:4px}
+.hrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:86px;margin-top:14px}.hrs i{display:block;background:var(--h0);border-radius:4px 4px 2px 2px;min-height:4px}.hrs i.b{background:var(--ac)}.hrl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut);margin-top:4px}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}.heat i{aspect-ratio:1;border-radius:8px;background:var(--h0);display:block}
+.moods{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:8px}.moods span{display:block;font-size:1.5rem;line-height:1.3}.moods small{display:block;color:var(--mut);font-size:.75rem}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;list-style:none;padding:0;margin:10px 0 0}.bdg li{margin:0;border-radius:20px;padding:14px 10px;text-align:center;background:var(--h0)}.bdg li.lk{opacity:.5}.bdg .em{font-size:2rem;display:block}.bdg small{display:block;color:var(--mut);font-size:.78rem;line-height:1.3}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.sw button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left}.sw i{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:block}.sw button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:inset 0 0 0 3px var(--ac)}
 .qc{border-top:1px solid var(--bd);margin-top:14px;padding-top:10px}.qc input[type=range]{padding:0;border:0;accent-color:var(--ac);background:none;min-height:44px}
-.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lo);margin-right:6px;animation:pl 4s ease-in-out infinite}@keyframes pl{50%{opacity:.25;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--fg);color:var(--bg);border-radius:14px;padding:12px 18px;z-index:20;box-shadow:0 6px 24px #0004;font-weight:600}.toast:empty{display:none}
-.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;list-style:none;padding:0;margin:8px 0 0}.bdg li{margin:0;border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center}.bdg li.lk{opacity:.5}.bdg .em{font-size:1.8rem;display:block}.bdg small{display:block;color:var(--mut);font-size:.78rem}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.sw button{display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:left}.sw i{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:block}.sw button[aria-pressed=true]{background:var(--card);color:var(--fg);outline:3px solid var(--ac)}
-button:disabled{cursor:default;opacity:.6}button:disabled:hover{border-color:var(--bd)}
-.pick{list-style:none;padding:0}.pick button{width:100%;text-align:left;justify-content:flex-start}.dots{letter-spacing:4px;color:var(--ac)}
-#q{list-style:none;padding:0}#q li[data-id]{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;align-items:start;border-bottom:1px solid var(--bd);padding:6px 0;margin:0}
-.hd{touch-action:none;cursor:grab;min-height:44px;width:40px;padding:0;border:0;background:none;color:var(--mut);font-size:1.3rem}#q li.drag{opacity:.7;background:var(--h0);border-radius:12px}
-.qb{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.qb button{min-height:44px;min-width:44px;padding:4px 8px}
-#tpl button{font-size:.95rem;padding:8px}
-.ed{display:grid;gap:8px;margin:6px 0}
-.wel{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:16px}.wel[hidden]{display:none}.wel .card{max-width:480px;width:100%;margin:0}.wel .em{font-size:3rem;line-height:1}.wel .dots{letter-spacing:6px}.wel .sm{flex:0 0 auto}
-.sm{min-height:40px;padding:4px 10px}
-.hist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding-bottom:6px}.hist small{white-space:nowrap;color:var(--mut)}
-</style></head><body><main>
-<header><h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="6" fill="currentColor"/></svg>One Thing</h1>
-<div class="row"><button id="lg" lang="pl" style="font-weight:700;min-width:48px">PL</button><button id="fm" aria-pressed="false" aria-label="Focus mode: hide everything except the current task">🎯</button><button id="th" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div></header>
-<div class="mut nf" id="tally" role="status"></div>
-<nav class="tabs nf" aria-label="Views"><button id="t-now" aria-pressed="true">Now</button><button id="t-st" aria-pressed="false">Progress</button><button id="t-hi" aria-pressed="false">History</button></nav>
-
-<div id="v-now">
-<div id="undo" class="nf"></div>
-<section class="card" id="cur" aria-live="polite"></section>
-<section class="card nf" id="plan"></section>
-<section class="card nf"><h2>How is your energy?</h2><div class="row" id="en"><button data-en="l">Low</button><button data-en="m">OK</button><button data-en="h">High</button></div><p class="mut">“Pick for me” chooses a task that fits it. Keys: D done, S sprint, N not now, P pick, E edit, F focus.</p></section>
-<form class="card nf" id="f"><label for="n"><b>Add a task</b></label><div class="row" style="margin-top:6px;flex-wrap:nowrap"><input id="n" maxlength="120" placeholder="What needs doing?" required><button type="button" id="mic" aria-label="Say a task out loud" hidden style="flex:0 0 auto">🎤</button></div>
-<div class="grid2" style="margin-top:8px"><select id="ne" aria-label="Energy it needs"><option value="m">Needs: some energy</option><option value="l">Needs: low energy</option><option value="h">Needs: lots of energy</option></select><select id="nm" aria-label="Rough time"><option value="0">Time: not sure</option><option value="5">~5 min</option><option value="15">~15 min</option><option value="30">~30 min</option><option value="60">1 hour+</option></select></div>
-<label class="row mut" style="margin-top:8px;align-items:center;flex-wrap:nowrap"><span style="flex:0 0 auto">Due (optional)</span><input type="date" id="nd" style="flex:1"></label>
-<button class="p" type="submit" style="width:100%;margin-top:8px">Add</button>
-<p class="mut" style="margin:12px 0 4px">Ready-made checklists, one tap:</p><div class="row" id="tpl"><button type="button" data-tp="morning">☀️ Morning</button><button type="button" data-tp="leaving" aria-label="Leaving the house">🚪 Leaving</button><button type="button" data-tp="bedtime">🌙 Bedtime</button></div></form>
-<details class="card nf"><summary><b id="qc">Queue</b></summary><ol id="q"></ol></details>
-<details class="card nf"><summary><b>Brain dump</b></summary><p class="mut">Everything in your head, one thing per line. Sort it out later.</p><form id="bf"><textarea id="bd" aria-label="Brain dump, one task per line" placeholder="Reply to Sam&#10;Pay the bill&#10;Wash up"></textarea><button class="p" type="submit" style="margin-top:8px;width:100%">Add all</button></form></details>
-<details class="card nf"><summary><b id="pc">Parking lot</b></summary><p class="mut">Distracting thought mid-task? Park it, deal with it later.</p><form id="pf" class="row"><input id="pn" maxlength="120" placeholder="Park a thought" style="flex:3" aria-label="Parked thought"><button type="submit">Park</button></form><ul id="pl"></ul></details>
-<details class="card nf"><summary><b id="rc">Daily routines</b></summary><p class="mut">Added to the top of your queue every morning (meds, water, tidy-up).</p><form id="rf" class="row"><input id="rn" maxlength="80" placeholder="e.g. Take meds" style="flex:3" aria-label="New routine"><button type="submit">Add</button></form><ul id="rl"></ul></details>
-</div>
-
-<div id="v-st" hidden>
-<section class="card"><h2>Today</h2><div class="grid2" style="align-items:center"><svg class="ring" viewBox="0 0 120 120" id="ring" role="img"></svg><div><div class="big" id="s-today">0</div><div class="mut">done today</div><div class="big" id="s-streak" style="margin-top:10px">0</div><div class="mut">day streak (one missed day is forgiven)</div></div></div></section>
-<section class="card"><h2 id="wk-h">Last 7 days</h2><div class="bars" id="bars"></div><div class="bl" id="bl"></div></section>
-<section class="card"><h2>Last 5 weeks</h2><p class="mut">Each square is a day. Darker means more done. Gaps are normal.</p><div class="heat" id="heat"></div></section>
-<section class="card"><h2>Focus time</h2><div class="grid2"><div><div class="big" id="s-focus">0 min</div><div class="mut">in sprints, this week</div></div><div><div class="big" id="s-total">0</div><div class="mut">tasks done, all time</div></div></div></section>
-<section class="card"><h2>Badges</h2><p class="mut">Little milestones. Nothing here can be lost.</p><ul class="bdg" id="bdg"></ul></section>
-<section class="card"><h2>Colours</h2><p class="mut" id="acc-h"></p><div class="sw" id="sw" role="group" aria-label="App colour"></div></section>
-</div>
-
-<div id="v-hi" hidden>
-<section class="card"><h2>Finished tasks</h2><input id="hs" type="search" placeholder="Search history" aria-label="Search history" style="margin:8px 0"><ul class="hist" id="hl" style="padding:0;list-style:none"></ul></section>
-<section class="card"><h2>Backup</h2><p class="mut">Everything stays in this browser. Save a copy now and then.</p><div class="row"><button id="ex">Download backup</button><button id="im">Restore backup</button><button id="cs">History as CSV</button></div><input type="file" id="fi" accept="application/json" hidden><p class="mut" id="msg" role="status"></p></section>
-</div>
-</main><div class="wel" id="wel" role="dialog" aria-modal="true" aria-labelledby="wel-h" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lo);margin-right:6px;animation:pl 4s ease-in-out infinite}@keyframes pl{50%{opacity:.25;transform:scale(.7)}}
+/* lists */
+ul.l{list-style:none;padding:0;margin:8px 0}ul.l li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);overflow-wrap:anywhere}ul.l li:last-child{border:0}
+#ql{list-style:none;padding:0;margin:8px 0}#ql li[data-id]{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;align-items:start;border-bottom:1px solid var(--bd);padding:8px 0;margin:0;overflow-wrap:anywhere}
+.hd{touch-action:none;cursor:grab;min-height:44px;width:40px;padding:0;border:0;background:none;box-shadow:none;color:var(--mut);font-size:1.3rem}#ql li.drag{opacity:.7;background:var(--h0);border-radius:14px}
+.qb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.qb button{min-height:44px;min-width:44px;padding:4px 8px}
+.hist li{display:flex;justify-content:space-between;gap:10px}.hist small{white-space:nowrap;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--fg);color:var(--bg2);border-radius:18px;padding:12px 20px;z-index:50;box-shadow:var(--sh);font-weight:650;text-align:center;animation:pop .25s ease}.toast:empty{display:none}
+/* bottom navigation */
+.nav{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;border-radius:30px;background:var(--card);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--bd);box-shadow:var(--sh);width:min(420px,calc(100% - 28px))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;min-height:56px;padding:6px 4px;background:none;box-shadow:none;border-radius:24px;font-size:.74rem;font-weight:700;color:var(--mut)}.nav button span{font-size:1.3rem;line-height:1.2}
+.nav button[aria-pressed=true]{background:var(--ac);color:var(--on);box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 40%,transparent)}
+body.focus .nf{display:none!important}
+.burst{position:fixed;left:50%;top:40%;pointer-events:none;z-index:60}.burst i{position:absolute;width:11px;height:11px;border-radius:50%;animation:fly .95s ease-out forwards}@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+.wel{position:fixed;inset:0;background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));z-index:70;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:16px}.wel[hidden]{display:none}.wel .card{max-width:480px;width:100%;margin:0}.wel .em{font-size:3.4rem;line-height:1}
+@media(min-width:900px){body{font-size:18px}main{max-width:720px;padding-top:26px}.hero{padding:40px 38px 34px}.start{min-height:92px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.burst{display:none}}
+</style></head><body><div class="bg" aria-hidden="true"></div><main>
+<header class="nf-h"><h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="6" fill="currentColor"/></svg>One Thing</h1>
+<div class="hr"><button id="pill" class="pill nf" aria-label="Progress"><span id="pillv"></span></button><button id="mn" class="ic" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu">⋯</button><div id="menu" class="menu" role="menu" hidden></div></div></header>
+<div id="v-now" class="v"><div id="undo" class="nf"></div><section class="card nf wk" id="wk" hidden></section><section class="card hero" id="cur" aria-live="polite"></section><section class="card nf" id="plan" hidden></section><div id="chk" class="nf"></div><div id="addf" class="nf"></div></div>
+<div id="v-st" class="v" hidden></div>
+<div id="v-hi" class="v" hidden></div>
+<div id="v-mo" class="v" hidden></div>
+</main>
+<nav class="nav nf" id="nav" aria-label="Views"></nav>
+<div class="wel" id="wel" role="dialog" aria-modal="true" aria-labelledby="wel-h" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 {
-const $=s=>document.querySelector(s),K='ot-state';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='ot-state';
 const day=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},td=()=>day(Date.now()),ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return day(x)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-/* languages: English keys, Polish dictionary below; {0} {1} are placeholders */
-let LANG='en';try{LANG=localStorage.getItem('ot-lang')||((navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en')}catch(e){}
-const tr=(k,...a)=>(LANG==='pl'&&PLD[k]!=null?PLD[k]:k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+/* languages: English keys, Polish dictionary; {0} {1} are placeholders */
+let LANG=ls('ot-lang')||(/^pl/i.test(navigator.language||'')?'pl':'en');
+const tr=(k,...a)=>(LANG==='pl'&&PLD[k]!=null?PLD[k]:(LANG==='pl'&&window.__dbg&&window.__dbg.add(k),k)).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const PLD={"Low energy": "Mało energii", "Some energy": "Trochę energii", "High energy": "Dużo energii", "Today": "Dziś", "Tomorrow": "Jutro", "By {0}": "Do {0}", "New badge: {0}": "Nowa odznaka: {0}", "New colour unlocked: {0} (see Progress)": "Nowy kolor odblokowany: {0} (zobacz Postępy)", "Saved for later. Today stays small.": "Zapisane na później. Dzisiejszy plan zostaje mały.", "{0} is next, after this sprint.": "„{0}” będzie następne, po tym sprincie.", "{0} is up now.": "Teraz: {0}.", "Morning routine": "Poranna rutyna", "Drink a glass of water": "Wypij szklankę wody", "Take meds": "Weź leki", "Wash face, brush teeth": "Umyj twarz i zęby", "Get dressed": "Ubierz się", "Eat something small": "Zjedz coś małego", "Look at today’s one thing": "Spójrz na dzisiejszą jedną rzecz", "Leaving the house": "Wyjście z domu", "Keys": "Klucze", "Phone and charger": "Telefon i ładowarka", "Wallet or card": "Portfel lub karta", "Meds, glasses": "Leki, okulary", "Bag packed": "Spakowana torba", "Lights and stove off": "Światła i kuchenka wyłączone", "Lock the door": "Zamknij drzwi", "Bedtime wind-down": "Wyciszenie przed snem", "Phone on charge, away from bed": "Telefon na ładowarce, z dala od łóżka", "Clothes out for tomorrow": "Ubrania na jutro", "Brush teeth": "Umyj zęby", "Night meds": "Leki na noc", "Water by the bed": "Woda przy łóżku", "Lights off, no screens": "Światło zgaszone, bez ekranów", "Time is up: {0}": "Czas minął: {0}", "Time is up": "Czas minął", "Steps done": "Zrobione kroki", "{0}/{1} steps": "Kroki: {0}/{1}", " · all steps done, nice. Tap Done when ready.": " · wszystkie kroki zrobione, super. Kliknij Zrobione, kiedy zechcesz.", "Remove step {0}": "Usuń krok {0}", "Add another step": "Dodaj kolejny krok", "Add steps (optional)": "Dodaj kroki (opcjonalnie)", "Add a step": "Dodaj krok", "+ Step": "+ Krok", "Quiet company: you are not working alone.": "Ciche towarzystwo: nie pracujesz w pojedynkę.", "Background sound": "Dźwięk tła", "Silence": "Cisza", "Brown noise": "Szum brązowy", "Rain": "Deszcz", "Volume": "Głośność", "Choose up to 3 for today": "Wybierz do 3 zadań na dziś", "{0}/3 chosen. The rest waits quietly out of sight.": "Wybrane: {0}/3. Reszta poczeka cicho, poza zasięgiem wzroku.", "Plan my day": "Zaplanuj dzień", "Cancel": "Anuluj", "Today’s plan": "Plan na dziś", "{0} of {1} done": "Zrobione {0} z {1}", ". That was the plan. Anything more is a bonus.": ". To był cały plan. Wszystko ponad to bonus.", "Waiting out of sight: {0}.": "Poza zasięgiem wzroku czeka: {0}.", "Change": "Zmień", "Show everything": "Pokaż wszystko", "Max 3 today": "Maks. 3 na dziś", "Too much on the list? Pick up to three for today and hide the rest.": "Za dużo na liście? Wybierz do trzech zadań na dziś, a resztę schowaj.", "Choose today’s 3": "Wybierz dzisiejsze 3", "Needs: some energy": "Potrzeba: trochę energii", "Needs: low energy": "Potrzeba: mało energii", "Needs: lots of energy": "Potrzeba: dużo energii", "Time: not sure": "Czas: nie wiem", "1 hour+": "1 godz.+", "Task text": "Treść zadania", "Energy it needs": "Potrzebna energia", "Rough time": "Przybliżony czas", "Due (optional)": "Termin (opcjonalnie)", "Save": "Zapisz", "All clear 🎉": "Wszystko zrobione 🎉", "Nothing on your plate": "Nic na głowie", "You finished {0} today. Rest is allowed.": "Zrobione dziś: {0}. Odpoczynek jest dozwolony.", "Add the first thing below.": "Dodaj pierwszą rzecz poniżej.", "Today’s plan is done 🎉": "Plan na dziś zrobiony 🎉", "You did what you planned. Rest is allowed.": "Zrobione, co było w planie. Odpoczynek jest dozwolony.", "Pick more for today": "Wybierz więcej na dziś", "Edit task": "Edytuj zadanie", "Break it down": "Rozbij to", "Type the smallest first step. The rest stays as a follow-up.": "Wpisz najmniejszy pierwszy krok. Reszta zostanie jako ciąg dalszy.", "First tiny step": "Pierwszy malutki krok", "Save steps": "Zapisz kroki", "Then: ": "Potem: ", "You have skipped this {0} times. That is fine. Maybe it is too big, or not needed right now?": "Odłożone już {0} razy. To w porządku. Może jest za duże albo teraz niepotrzebne?", "Park it": "Na parking", "You have put {0} min into this so far.": "Włożony czas do tej pory: {0} min.", "No rush. Pick one.": "Bez pośpiechu. Wybierz jedno.", "Done ✓": "Zrobione ✓", "One more round": "Jeszcze runda", "Not finished, keep it": "Niedokończone, zostaw", "5-min break": "5 min przerwy", "Break, then back to": "Przerwa, potem wracasz do", "Do this now": "Zrób to teraz", "Routine": "Rutyna", "Stop timer": "Zatrzymaj minutnik", "{0}-min sprint": "Sprint {0} min", "Change sprint length, now {0} minutes": "Zmień długość sprintu, teraz {0} minut", "Not now": "Nie teraz", "Too big": "Za duże", "Pick for me": "Wybierz za mnie", "Edit this task": "Edytuj to zadanie", "Edit (E)": "Edytuj (E)", "{0} of {1} tasks done today": "Dziś zrobione {0} z {1}", "Last 7 days: {0} done": "Ostatnie 7 dni: zrobione {0}", "First one done": "Pierwsze zrobione", "Finish any task": "Zrób dowolne zadanie", "Ten done": "Dziesięć zrobionych", "Finish 10 tasks": "Zrób 10 zadań", "Fifty done": "Pięćdziesiąt zrobionych", "Finish 50 tasks": "Zrób 50 zadań", "Five in a day": "Pięć w jeden dzień", "Finish 5 in one day": "Zrób 5 jednego dnia", "First sprint": "Pierwszy sprint", "Let a sprint timer run out": "Dociągnij sprint do końca", "Focus hour": "Godzina skupienia", "60 min in sprints, all time": "Łącznie 60 min w sprintach", "Step by step": "Krok po kroku", "Tick every step of a task with 3+ steps": "Odhacz wszystkie kroki zadania z 3+ krokami", "Three days running": "Trzy dni z rzędu", "A 3-day streak": "Seria 3 dni", "Welcome back": "Witaj z powrotem", "Come back after a few days off": "Wróć po kilku dniach przerwy", "Early bird": "Ranny ptaszek", "Finish something before 9am": "Zrób coś przed 9:00", "Plum": "Śliwka", "Forest": "Las", "Ocean": "Ocean", "Amber": "Bursztyn", "Berry": "Jagoda", "Slate": "Łupek", "Unlocked by finishing tasks. Next: {0} at {1} done ({2} to go).": "Odblokowujesz je, kończąc zadania. Następny: {0} przy {1} zrobionych (jeszcze {2}).", "Every colour is yours.": "Wszystkie kolory są Twoje.", "Nothing matches.": "Nic nie pasuje.", "Finished tasks will appear here.": "Tu pojawią się skończone zadania.", "{0} done today · {1}🔥 streak": "Dziś zrobione: {0} · seria {1}🔥", "↩ Undo “{0}” done": "↩ Cofnij „{0}”", "Queue ({0} more today, {1} hidden)": "Kolejka (dziś jeszcze {0}, schowane {1})", "Queue ({0} waiting)": "Kolejka (czeka: {0})", "Drag to reorder {0}, or use arrow keys": "Przeciągnij, aby przestawić {0}, albo użyj strzałek", "Drag to reorder": "Przeciągnij, aby przestawić", "Move {0} up": "Przesuń {0} w górę", "Move {0} down": "Przesuń {0} w dół", "Edit {0}": "Edytuj {0}", "Do {0} now": "Zrób {0} teraz", "Do it now": "Zrób teraz", "Remove {0}": "Usuń {0}", "Not today:": "Nie dziś:", "Not planned for today: {0}.": "Poza planem na dziś: {0}.", "Hide them": "Schowaj", "Show": "Pokaż", "Parking lot ({0})": "Parking ({0})", "Make task": "Zrób zadanie", "Delete parked thought": "Usuń myśl z parkingu", "Daily routines ({0})": "Codzienne rutyny ({0})", "Delete routine {0}": "Usuń rutynę {0}", "Backup downloaded.": "Kopia pobrana.", "History downloaded.": "Historia pobrana.", "Backup restored.": "Kopia przywrócona.", "That file is not a One Thing backup.": "To nie jest kopia One Thing.", "Now": "Teraz", "Progress": "Postępy", "History": "Historia", "How is your energy?": "Jak z energią?", "Low": "Mało", "OK": "OK", "High": "Dużo", "“Pick for me” chooses a task that fits it. Keys: D done, S sprint, N not now, P pick, E edit, F focus.": "„Wybierz za mnie” dobierze zadanie do energii. Klawisze: D zrobione, S sprint, N nie teraz, P wybierz, E edytuj, F skupienie.", "Add a task": "Dodaj zadanie", "What needs doing?": "Co trzeba zrobić?", "Say a task out loud": "Powiedz zadanie na głos", "Add": "Dodaj", "Ready-made checklists, one tap:": "Gotowe checklisty, jednym kliknięciem:", "☀️ Morning": "☀️ Poranek", "🚪 Leaving": "🚪 Wyjście", "🌙 Bedtime": "🌙 Wieczór", "Brain dump": "Zrzut myśli", "Everything in your head, one thing per line. Sort it out later.": "Wszystko z głowy, jedna rzecz w linii. Posortujesz później.", "Brain dump, one task per line": "Zrzut myśli, jedno zadanie w linii", "Reply to Sam\nPay the bill\nWash up": "Odpisać Ani\nZapłacić rachunek\nPozmywać", "Add all": "Dodaj wszystkie", "Distracting thought mid-task? Park it, deal with it later.": "Rozpraszająca myśl w trakcie? Zaparkuj ją i wróć do niej później.", "Park a thought": "Zaparkuj myśl", "Parked thought": "Zaparkowana myśl", "Park": "Zaparkuj", "Added to the top of your queue every morning (meds, water, tidy-up).": "Codziennie rano trafiają na początek kolejki (leki, woda, ogarnianie).", "e.g. Take meds": "np. Weź leki", "New routine": "Nowa rutyna", "done today": "zrobione dziś", "day streak (one missed day is forgiven)": "dni serii (jeden opuszczony dzień jest wybaczony)", "Last 5 weeks": "Ostatnie 5 tygodni", "Each square is a day. Darker means more done. Gaps are normal.": "Każdy kwadrat to dzień. Ciemniejszy znaczy więcej zrobione. Przerwy są normalne.", "Focus time": "Czas skupienia", "in sprints, this week": "w sprintach, w tym tygodniu", "tasks done, all time": "zadań zrobionych, łącznie", "Badges": "Odznaki", "Little milestones. Nothing here can be lost.": "Małe kamienie milowe. Niczego tu nie da się stracić.", "Colours": "Kolory", "App colour": "Kolor aplikacji", "Finished tasks": "Skończone zadania", "Search history": "Szukaj w historii", "Backup": "Kopia zapasowa", "Everything stays in this browser. Save a copy now and then.": "Wszystko zostaje w tej przeglądarce. Co jakiś czas zapisz kopię.", "Download backup": "Pobierz kopię", "Restore backup": "Przywróć kopię", "History as CSV": "Historia jako CSV", "Focus mode: hide everything except the current task": "Tryb skupienia: ukryj wszystko poza bieżącym zadaniem", "Toggle dark mode": "Przełącz tryb ciemny", "Views": "Widoki", "Last 7 days": "Ostatnie 7 dni"};
 Object.assign(PLD,{"One thing at a time": "Jedna rzecz naraz", "You only see the task in front of you. Everything else waits quietly in the queue.": "Widzisz tylko zadanie przed sobą. Cała reszta czeka cicho w kolejce.", "Match your energy": "Dopasuj do energii", "Tell the app how you feel today. “Pick for me” finds something that fits, and “Too big” breaks a task into steps.": "Powiedz aplikacji, jak się dziś czujesz. „Wybierz za mnie” znajdzie coś pasującego, a „Za duże” rozbije zadanie na kroki.", "Short sprints, no guilt": "Krótkie sprinty, zero wyrzutów", "Start a 10-minute sprint, with soft rain in the background if you like. Missed something? It just moves to today. No red marks.": "Zacznij 10-minutowy sprint, jeśli chcesz z cichym deszczem w tle. Coś nie wyszło? Po prostu przejdzie na dziś. Bez czerwonych znaczków.", "Welcome": "Witaj", "Step {0} of 3": "Krok {0} z 3", "Next": "Dalej", "Back": "Wstecz", "Skip": "Pomiń", "Start with examples": "Zacznij z przykładami", "Start empty": "Zacznij od zera", "Drink a glass of water": "Wypij szklankę wody", "Reply to one message": "Odpisz na jedną wiadomość", "Tidy the desk for 10 minutes": "Ogarnij biurko przez 10 minut", "Clear the cups": "Odnieś kubki", "Bin the paper": "Wyrzuć papiery", "Wipe the surface": "Przetrzyj blat", "Plan tomorrow in 3 lines": "Zaplanuj jutro w 3 linijkach"});
+Object.assign(PLD,{"Focus mode":"Tryb skupienia","Sprint length: {0} min":"Długość sprintu: {0} min","Helper":"Asystent","Matched: {0}. Edit the steps if you like, one per line.":"Dopasowano: {0}. Popraw kroki, jak chcesz, jeden w linii.","No ready-made plan for this one, so here is a general one. Change it to fit.":"Nie mam gotowego wzoru dla tego zadania, więc daję ogólny plan. Dopasuj go do siebie.","Edit the steps, one per line.":"Popraw kroki, jeden w linii.","Steps, one per line":"Kroki, jeden w linii","You will only see one step at a time.":"Zobaczysz zawsze tylko jeden krok.","Add and start":"Dodaj i zacznij","Add to queue":"Dodaj do kolejki","Step {0} of {1}":"Krok {0} z {1}","Your good hour":"Twoja dobra pora","Part of: {0}":"Część zadania: {0}","Break it into steps":"Rozbij na kroki","Edit the steps":"Popraw kroki","Start":"Start","{0} min":"{0} min","More for this task":"Więcej dla tego zadania","Finish the whole task":"Zakończ całe zadanie","Remove it":"Usuń","Step done ✓":"Krok ✓","Step done":"Krok zrobiony","Done":"Zrobione","I am stuck":"Utknąłem","I do not know where to start":"Nie wiem, od czego zacząć","Back to work":"Wracam do pracy","Weekly goals":"Cele tygodnia","How are you today?":"Jak się dziś czujesz?","Energy":"Energia","Mood":"Nastrój","Time I have":"Mam czasu","No limit":"Bez limitu","Rough":"Kiepsko","Meh":"Tak sobie","Good":"Dobrze","Great":"Świetnie","“Pick for me” and the automatic choice use this to find a task that fits. Nothing here is a test.":"„Wybierz za mnie” i automatyczny wybór używają tego, by dobrać pasujące zadanie. To nie jest żaden test.","A solid week. The days you came back count most.":"Solidny tydzień. Najbardziej liczą się dni, w które wróciłeś.","A lighter week than last. That happens, and you still showed up.":"Lżejszy tydzień niż poprzedni. Zdarza się, a Ty i tak się pojawiłeś.","tasks done":"zadań zrobionych","active days":"aktywnych dni","points":"punktów","focus min":"min skupienia","Best day: {0}.":"Najlepszy dzień: {0}.","Your week":"Twój tydzień","Thanks":"Dzięki","Step done. Next one is ready.":"Krok zrobiony. Następny czeka.","This is your only task, so it stays. Even just the first tiny step counts.":"To Twoje jedyne zadanie, więc zostaje. Liczy się nawet sam pierwszy malutki krok.","Start with just this: {0}":"Zacznij tylko od tego: {0}","This is already tiny. Just look at it for a moment, or put it aside. Both are fine.":"To już jest malutkie. Po prostu na to popatrz albo odłóż. Jedno i drugie jest w porządku.","Here is a smaller step.":"Oto mniejszy krok.","Write at least one step.":"Wpisz przynajmniej jeden krok.","Ready. One step at a time.":"Gotowe. Jeden krok naraz.","Queue":"Kolejka","Parking lot":"Parking","Daily routines":"Codzienne rutyny","Which days":"Które dni","Every day":"Codziennie","Weekdays only":"Tylko dni robocze","My goals":"Moje cele","Your own weekly goals, like a walk or reading. Tick them on the main screen. Missing a week is fine.":"Twoje własne cele tygodnia, np. spacer albo czytanie. Odhaczasz je na ekranie głównym. Opuszczony tydzień jest w porządku.","e.g. Go for a walk":"np. Wyjść na spacer","New goal":"Nowy cel","Times a week":"Razy w tygodniu","{0}× a week":"{0}× w tygodniu","Ready-made checklists":"Gotowe checklisty","One tap puts the whole checklist up as the current task.":"Jedno kliknięcie ustawia całą checklistę jako bieżące zadanie.","Morning":"Poranek","Leaving":"Wyjście","Bedtime":"Wieczór","Break it into small steps":"Rozbij na małe kroki","Details (energy, time, due date)":"Szczegóły (energia, czas, termin)","({0} more today, {1} hidden)":"(dziś jeszcze {0}, schowane {1})","Now: {0}":"Teraz: {0}","Nothing waiting.":"Nic nie czeka.","Delete goal {0}":"Usuń cel {0}","Level":"Poziom","Progress to next level":"Postęp do następnego poziomu","{0} points to level {1}":"{0} pkt do poziomu {1}","day streak":"dni serii","One missed day never breaks it.":"Jeden opuszczony dzień nigdy jej nie przerywa.","A new streak starts with any one task. 🌱":"Nowa seria zaczyna się od dowolnego jednego zadania. 🌱","Regularity":"Regularność","active days this week":"aktywnych dni w tym tygodniu","active days in 30":"aktywnych dni w 30","You are showing up almost every day. That is what builds a habit.":"Pojawiasz się prawie codziennie. Tak buduje się nawyk.","You keep coming back. Regular beats perfect.":"Wciąż wracasz. Regularność bije perfekcję.","Every day with one finished task counts. You are on your way.":"Każdy dzień z jednym zrobionym zadaniem się liczy. Jesteś w drodze.","A fresh day is a fresh start. One small task is enough.":"Nowy dzień to nowy start. Wystarczy jedno małe zadanie.","Your best hours":"Twoje najlepsze godziny","You finish most tasks around: {0}.":"Najwięcej zadań kończysz około: {0}.","Finish a few more tasks and I will learn when you work best.":"Skończ jeszcze kilka zadań, a nauczę się, kiedy pracujesz najlepiej.","Mood, last 7 days":"Nastrój, ostatnie 7 dni","Note your mood on the main screen to see it here.":"Zaznacz nastrój na ekranie głównym, a zobaczysz go tutaj.","Parked. It is safe in the parking lot (More).":"Zaparkowane. Jest bezpieczne na parkingu (Więcej).","Type what you want to do first, then I will split it up.":"Najpierw wpisz, co chcesz zrobić, a ja to podzielę.","Goal reached this week: {0} 🎯":"Cel osiągnięty w tym tygodniu: {0} 🎯","Added.":"Dodane.","Menu":"Menu","More":"Więcej","Auto-pick next task: on":"Automatyczny wybór zadania: włączony","Auto-pick next task: off":"Automatyczny wybór zadania: wyłączony","Light theme":"Jasny motyw","Dark theme":"Ciemny motyw","A hundred done":"Sto zrobionych","Finish 100 tasks":"Zrób 100 zadań","Finish a task by doing all its steps":"Zrób zadanie, wykonując wszystkie jego kroki","Small pieces":"Małe kawałki","Break a task into steps with the helper":"Rozbij zadanie na kroki z asystentem","Regular week":"Regularny tydzień","Finish something on 4 days of one week":"Zrób coś w 4 dni jednego tygodnia","Seven active days":"Siedem aktywnych dni","Finish something on 7 different days":"Zrób coś w 7 różnych dni","Night owl":"Nocny marek","Finish something after 10pm":"Zrób coś po 22:00","Checking in":"Pytam, jak się czujesz","Note how you feel 5 times":"Zaznacz 5 razy, jak się czujesz","Goal reached":"Cel osiągnięty","Reach a weekly goal":"Osiągnij cel tygodnia","Get ready for it: open or gather what you need for “{0}” (1 min)":"Przygotuj się: otwórz lub zbierz to, co potrzebne do „{0}” (1 min)","Set a 2-minute timer and only start “{0}”":"Ustaw minutnik na 2 minuty i tylko zacznij „{0}”","Just look at “{0}” for 10 seconds, nothing more":"Po prostu popatrz na „{0}” przez 10 sekund, nic więcej","Because it is coming up soon":"Bo zbliża się termin","Because this is one of your good hours":"Bo to jedna z Twoich dobrych godzin","Because it fits the time you have":"Bo pasuje do czasu, który masz","Because it fits your energy":"Bo pasuje do Twojej energii","Because it is quick":"Bo jest szybkie","Because it has been waiting a few days":"Bo czeka już kilka dni","Because it is the smallest one, an easy way in":"Bo jest najmniejsze, łatwe wejście","Put aside for later. That is not failing, it will wait. 🌿":"Odłożone na później. To nie porażka, zadanie poczeka. 🌿","Fine. Something else fits better right now.":"Dobrze. Teraz lepiej pasuje coś innego.","No guilt. It will be here when the moment is right.":"Bez wyrzutów. Będzie tu, gdy przyjdzie dobry moment.","Not now":"Odłóż","Done ✓":"Zrobione ✓","You only see the task in front of you. Everything else waits quietly out of sight.":"Widzisz tylko zadanie przed sobą. Cała reszta czeka cicho poza zasięgiem wzroku.","Big task? Let it be tiny":"Duże zadanie? Zrób je malutkim","Type something like “clean the flat” and the helper splits it into small steps. You see one step at a time, and “I am stuck” gives you a smaller one.":"Wpisz coś w stylu „posprzątać mieszkanie”, a asystent podzieli to na małe kroki. Widzisz jeden krok naraz, a „Utknąłem” podpowie mniejszy.","Gentle by design":"Łagodnie z założenia","No red marks, no guilt. “Not now” is always fine, and a missed day never breaks your streak.":"Bez czerwonych znaczków i wyrzutów. „Odłóż” jest zawsze w porządku, a opuszczony dzień nie przerywa serii.","Step {0} of {1} ":"Krok {0} z {1} "});
 const LOC=()=>LANG==='pl'?'pl-PL':'en-GB';
 const dshort=d=>new Date(d+'T12:00').toLocaleDateString(LOC(),{day:'numeric',month:'short'});
 const T=(t,e='m',m=0,due='')=>Object.assign({id:uid(),t:String(t).slice(0,120),e,m:+m||0,w:0,c:Date.now()},/^\d{4}-\d\d-\d\d$/.test(due)?{due}:{});
-const base=()=>({v:3,total:0,peak:0,badges:{},sprints:0,acc:'plum',q:[],park:[],done:{},log:[],routines:[],rday:'',streak:0,last:'',en:'m',undo:null,ss:0});
-let S,RAW=null;try{RAW=localStorage.getItem(K);S=JSON.parse(RAW)}catch(e){}
-function fix(o){o=Object.assign(base(),o||{});o.q=(o.q||[]).map(x=>typeof x==='string'?T(x):x);o.log=o.log||[];o.routines=o.routines||[];if(o.undo&&typeof o.undo.task==='string')o.undo=null;o.total=Math.max(+o.total||0,o.log.length);o.peak=Math.max(+o.peak||0,o.total);o.badges=o.badges||{};o.sprints=+o.sprints||0;o.q.forEach(x=>{if(!x.id)x.id=uid()});o.v=3;return o}
+/* state (v4 keeps every v3 field; new fields are additive) */
+const base=()=>({v:4,total:0,peak:0,badges:{},sprints:0,acc:'plum',q:[],park:[],done:{},log:[],routines:[],rday:'',streak:0,last:'',en:'m',undo:null,ss:0,pts:0,checks:[],goals:[],auto:1,tl:0,tld:'',wkSeen:'',asst:0});
+let S,RAW=null;try{RAW=ls(K);S=JSON.parse(RAW)}catch(e){}
+function fix(o){const ov=o&&+o.v||0;o=Object.assign(base(),o&&typeof o==='object'?o:{});o.q=(Array.isArray(o.q)?o.q:[]).map(x=>typeof x==='string'?T(x):x);o.park=Array.isArray(o.park)?o.park:[];o.log=Array.isArray(o.log)?o.log:[];o.routines=Array.isArray(o.routines)?o.routines:[];o.checks=Array.isArray(o.checks)?o.checks:[];o.goals=Array.isArray(o.goals)?o.goals:[];o.done=o.done&&typeof o.done==='object'?o.done:{};if(o.undo&&typeof o.undo.task==='string')o.undo=null;o.total=Math.max(+o.total||0,o.log.length);o.peak=Math.max(+o.peak||0,o.total);o.badges=o.badges||{};o.sprints=+o.sprints||0;if(ov<4&&!o.pts)o.pts=o.total*12;o.pts=+o.pts||0;o.q.forEach(x=>{if(!x.id)x.id=uid()});o.v=4;return o}
 S=fix(S);if(S.seen==null)S.seen=RAW?1:0;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-let SP=10;try{SP=+(localStorage.getItem('ot-sp')||10)}catch(e){}
-let end=0,fin=false,tick=null,split=false,view='now';try{end=+(localStorage.getItem('ot-end')||0)}catch(e){}
+const save=()=>{ls(K,JSON.stringify(S))};
+let SP=+ls('ot-sp')||10,end=0,fin=false,tick=null,view='now',asst=null,editing=null,tmenu=false,choosing=null,showAll=false,why=null,lastHero='';end=+ls('ot-end')||0;
 const EN={l:'Low energy',m:'Some energy',h:'High energy'},RANK={l:0,m:1,h:2};
 const inDays=d=>Math.round((new Date(d+'T12:00')-new Date(td()+'T12:00'))/864e5);
-/* due dates: gentle, never red; anything past due quietly becomes today */
-const dueChip=x=>{if(!x.due)return'';const n=inDays(x.due),l=n<=0?tr('Today'):n===1?tr('Tomorrow'):tr('By {0}',n<7?new Date(x.due+'T12:00').toLocaleDateString(LOC(),{weekday:'short'}):dshort(x.due));return`<span class="chip due${n<=2?' soon':''}">📅 ${l}</span>`};
-const chip=x=>`<span class="chip e-${x.e}">${tr(EN[x.e]||EN.m)}</span>${x.m?`<span class="chip">~${x.m>=60?'1h+':x.m+' min'}</span>`:''}${dueChip(x)}`;
+const dueChip=x=>{if(!x.due)return'';const n=inDays(x.due),l=n<=0?tr('Today'):n===1?tr('Tomorrow'):tr('By {0}',n<7?new Date(x.due+'T12:00').toLocaleDateString(LOC(),{weekday:'short'}):dshort(x.due));return`<span class="chip due">📅 ${l}</span>`};
+const chip=x=>`<span class="chip e-${x.e}">${tr(EN[x.e]||EN.m)}</span>${x.m?`<span class="chip plain">~${x.m>=60?'1h+':x.m+' min'}</span>`:''}${dueChip(x)}`;
 function rollDue(){let ch=0;S.q.forEach(x=>{if(x.due&&x.due<td()){x.due=td();ch=1}});if(ch)save()}
+function routinesToday(){if(S.rday===td())return;S.rday=td();const wkd=[0,6].includes(new Date().getDay()),have=new Set(S.q.map(x=>x.t));S.routines.slice().reverse().forEach(r=>{if(r.wd&&wkd)return;if(!have.has(r.t))S.q.unshift(Object.assign(T(r.t,r.e),{r:1}))});save()}
 
-/* routines: once per day, put them at the top */
-function routinesToday(){if(S.rday===td())return;S.rday=td();const have=new Set(S.q.map(x=>x.t));S.routines.slice().reverse().forEach(r=>{if(!have.has(r.t))S.q.unshift(Object.assign(T(r.t,r.e),{r:1}))});save()}
+/* ---------- helper: break a task into small steps (built-in library, no network) ---------- */
+const LIB=[
+{n:['Dishes','Naczynia'],re:/naczyn|zmyw|zmyc|dishes|dishwasher|wash up|washing up/,
+ en:['Bring all dirty dishes to the sink','Scrape the leftovers into the bin','Fill the sink or load the dishwasher','Wash the things you need first','Rinse and leave them to dry','Wipe the counter and the sink'],
+ pl:['Zanieś wszystkie brudne naczynia do zlewu','Wyrzuć resztki jedzenia do kosza','Napełnij zlew albo załaduj zmywarkę','Umyj najpierw to, czego potrzebujesz','Opłucz i zostaw do wyschnięcia','Przetrzyj blat i zlew']},
+{n:['Laundry','Pranie'],re:/prani|pral|wypra|wypierz|laundry|washing clothes|wash (my |the )?clothes/,
+ en:['Collect dirty clothes from around the home','Sort them: darks, lights, delicates','Put the first load in and add detergent','Start the machine and set a reminder','Hang up or dry the clean load','Fold it or put it straight in the wardrobe'],
+ pl:['Zbierz brudne ubrania z całego domu','Posortuj: ciemne, jasne, delikatne','Wrzuć pierwszą partię i dodaj proszek','Włącz pralkę i ustaw przypomnienie','Rozwieś lub wysusz wyprane rzeczy','Złóż je albo od razu odłóż do szafy']},
+{n:['Desk','Biurko'],re:/biurk|\bdesk\b|workspace/,
+ en:['Throw away the obvious trash','Take cups and plates away','Put all papers in one pile','Put every item back where it belongs','Wipe the desk'],
+ pl:['Wyrzuć oczywiste śmieci','Odnieś kubki i talerze','Papiery ułóż w jeden stos','Odłóż każdą rzecz na swoje miejsce','Przetrzyj biurko']},
+{n:['Cleaning','Sprzątanie'],re:/sprzat|porzadk|odkurz|\bclean|\btidy|declutter|\bmop|vacuum|balagan|ogarn/,
+ en:['Put on music or a podcast','Grab a bag and collect all the trash','Gather dishes and cups, take them to the kitchen','Put clothes in the laundry or back in the wardrobe','Clear flat surfaces: things go back where they belong','Wipe tables and counters','Vacuum or sweep the floor','Look around once: done'],
+ pl:['Włącz muzykę lub podcast','Weź worek i zbierz wszystkie śmieci','Zbierz naczynia i kubki, zanieś do kuchni','Ubrania wrzuć do prania albo odłóż do szafy','Opróżnij płaskie powierzchnie: rzeczy wracają na miejsce','Przetrzyj stoły i blaty','Odkurz lub zamieć podłogę','Rozejrzyj się raz: gotowe']},
+{n:['Shopping','Zakupy'],re:/zakup|sklep|shopping|grocer|\bbuy\b|kupi|supermarket/,
+ en:['Check the fridge and cupboards','Write a list of 5–10 items','Take a bag, wallet and phone','Go to the shop and stick to the list','Pay and pack','Put everything away at home'],
+ pl:['Zajrzyj do lodówki i szafek','Spisz listę 5–10 rzeczy','Weź torbę, portfel i telefon','Idź do sklepu i trzymaj się listy','Zapłać i spakuj zakupy','W domu od razu odłóż wszystko na miejsce']},
+{n:['Bills','Rachunki'],re:/rachun|oplat|zaplac|platnos|przelew|\bbills?\b|invoice|faktur|\bpay\b|\brent\b|czynsz|podatek|\btax/,
+ en:['Find the bill or invoice','Open the banking app','Check the amount, account number and due date','Enter the transfer','Confirm it and take a screenshot','Mark it as paid or file the bill'],
+ pl:['Znajdź rachunek lub fakturę','Otwórz aplikację bankową','Sprawdź kwotę, numer konta i termin','Wpisz przelew','Zatwierdź i zrób zrzut ekranu','Oznacz jako zapłacone albo schowaj rachunek']},
+{n:['Message','Wiadomość'],re:/mail|wiadomosc|odpisa|odpowie|\bmessage|\breply|respond|\bsms\b|messenger/,
+ en:['Open the message and read it once','Decide in one sentence what your reply must say','Write the first draft, ugly is fine','Add a greeting and a closing','Read it once and send'],
+ pl:['Otwórz wiadomość i przeczytaj ją raz','Zdecyduj jednym zdaniem, co ma powiedzieć odpowiedź','Napisz pierwszą wersję, może być brzydka','Dodaj powitanie i pożegnanie','Przeczytaj raz i wyślij']},
+{n:['Appointment','Wizyta'],re:/lekarz|wizyt|dentyst|przychodni|doctor|appointment|dentist|umowic|zapisac sie|\bbook\b|booking|rezerw|reserve/,
+ en:['Find the phone number or booking page','Write down 2–3 days and times that suit you','Have your ID or insurance details ready','Call or fill in the booking form','Put the date in your calendar with a reminder'],
+ pl:['Znajdź numer telefonu lub stronę rezerwacji','Zapisz 2–3 dni i godziny, które Ci pasują','Przygotuj dokument i dane ubezpieczenia','Zadzwoń lub wypełnij formularz','Wpisz termin do kalendarza z przypomnieniem']},
+{n:['Phone call','Telefon'],re:/telefon|zadzwon|dzwon|\bcall\b|\bphone\b|\bring\b/,
+ en:['Write down the 2 things you want to say or ask','Find the number and keep it at hand','Pick a quiet spot and take a breath','Press call: you only need to say hello','Say your first point, then the second','Note what was agreed'],
+ pl:['Zapisz 2 rzeczy, które chcesz powiedzieć lub zapytać','Znajdź numer i miej go pod ręką','Wybierz ciche miejsce i weź oddech','Kliknij „zadzwoń”: wystarczy powiedzieć „dzień dobry”','Powiedz pierwszy punkt, potem drugi','Zanotuj, co ustalono']},
+{n:['Shower','Prysznic'],re:/prysznic|kapiel|umyc sie|umyc wlosy|shower|\bbath\b|wash my hair|szampon/,
+ en:['Get a towel and clean clothes','Put on music if you like','Start the water and step in','Wash, hair only if you planned to','Dry off and get dressed'],
+ pl:['Przygotuj ręcznik i czyste ubrania','Włącz muzykę, jeśli lubisz','Odkręć wodę i wejdź pod prysznic','Umyj się, włosy tylko jeśli tak planowałeś','Wytrzyj się i ubierz']},
+{n:['Exercise','Ruch'],re:/cwicz|trening|spacer|\bbieg|silown|joga|workout|exercise|\bgym\b|\bwalk\b|\brun\b|\bjog|yoga|stretch|rozciag/,
+ en:['Put on comfortable clothes and shoes','Fill a bottle with water','Warm up for 2 minutes','Do the main part, just 10 minutes','Stretch gently','Drink some water and note how you feel'],
+ pl:['Załóż wygodne ubranie i buty','Napełnij butelkę wodą','Rozgrzej się przez 2 minuty','Zrób główną część, tylko 10 minut','Delikatnie się rozciągnij','Napij się wody i zanotuj, jak się czujesz']},
+{n:['Cooking','Gotowanie'],re:/gotow|obiad|kolacj|sniadani|przepis|\bcook|dinner|lunch|breakfast|\bmeal\b|recipe|\bbake\b|upiec|piecz/,
+ en:['Pick one simple meal','Check what you have and note what is missing','Get out all the ingredients and tools','Prep: wash and chop','Cook with a timer so nothing burns','Plate it and sit down to eat','Put leftovers away and soak the pans'],
+ pl:['Wybierz jedno proste danie','Sprawdź, co masz, i zanotuj braki','Wyciągnij wszystkie składniki i sprzęty','Przygotuj: umyj i pokrój','Gotuj z ustawionym minutnikiem','Nałóż na talerz i usiądź do jedzenia','Resztki schowaj, a garnki zalej wodą']},
+{n:['Leaving the house','Wyjście z domu'],re:/wyjsc|wychodz|wyjscie|leave the house|\bleaving\b|go out|out the door|head out|ready to go/,
+ en:['Check what time you need to leave','Put on shoes and a jacket','Phone, keys, wallet','Bag with what you need today','Lights off, stove and windows checked','Lock the door and go'],
+ pl:['Sprawdź, o której musisz wyjść','Włóż buty i kurtkę','Telefon, klucze, portfel','Torba z tym, co potrzebne dziś','Światła zgaszone, kuchenka i okna sprawdzone','Zamknij drzwi i wyjdź']},
+{n:['Trip','Wyjazd'],re:/wyjazd|podroz|urlop|wakacj|\btrip\b|travel|vacation|holiday|flight/,
+ en:['Write down the dates, the place and how you get there','Check the weather forecast','List what you need in 3 groups: clothes, documents, tech','Pack documents and chargers first','Pack clothes for each day','Check tickets and bookings once','Zip the bag and put it by the door'],
+ pl:['Zapisz daty, miejsce i jak tam dojedziesz','Sprawdź prognozę pogody','Wypisz rzeczy w 3 grupach: ubrania, dokumenty, elektronika','Najpierw spakuj dokumenty i ładowarki','Spakuj ubrania na każdy dzień','Sprawdź raz bilety i rezerwacje','Zamknij torbę i postaw ją przy drzwiach']},
+{n:['Moving','Przeprowadzka'],re:/przeprowadz|pakow|wprowadz|move out|move house|\bmoving\b|\bpack|relocat|karton|\bboxes\b/,
+ en:['Get boxes, tape and a marker','Pick one room to start with','Pack the things you rarely use first','Label every box with the room and contents','Set aside a box of essentials for day one','Do the next room','Photograph the boxes and note what is left'],
+ pl:['Zdobądź kartony, taśmę i marker','Wybierz jeden pokój na początek','Najpierw pakuj rzeczy, których rzadko używasz','Opisz każdy karton: pokój i zawartość','Odłóż karton z najpotrzebniejszymi rzeczami na pierwszy dzień','Przejdź do kolejnego pokoju','Zrób zdjęcie kartonów i zanotuj, co zostało']},
+{n:['Studying','Nauka'],re:/ucz|nauk|egzamin|kolokw|\bstudy|\blearn|\bexam|homework|lekcj|revise|sprawdzian|\bkurs|\bcourse/,
+ en:['Clear your desk and open only what you need','Write in one line what exactly you will learn','Set a timer for 15 minutes','Study one small part, no jumping around','Write 3 things you remember without looking','Take a 5-minute break','Repeat once, or stop for today'],
+ pl:['Zrób miejsce na biurku i otwórz tylko to, co potrzebne','Zapisz jednym zdaniem, czego dokładnie się dziś nauczysz','Ustaw minutnik na 15 minut','Ucz się jednego małego fragmentu, bez skakania','Zapisz 3 rzeczy, które pamiętasz, bez zaglądania','Zrób 5 minut przerwy','Powtórz raz albo zakończ na dziś']},
+{n:['Writing','Pisanie'],re:/pisa|napisz|esej|wypracow|essay|\bwrite|writing|article|artykul|\bblog\b|list motywac|cover letter|thesis/,
+ en:['Open a blank page and give it a working title','Write 3 bullet points about what it should say','Write the ugliest first paragraph','Keep going for 10 minutes without editing','Read it once and fix only the big things','Save it and decide what is left'],
+ pl:['Otwórz pustą stronę i nadaj roboczy tytuł','Zapisz 3 punkty, o czym ma być','Napisz pierwszy, najbrzydszy akapit','Pisz 10 minut bez poprawiania','Przeczytaj raz i popraw tylko duże rzeczy','Zapisz i zdecyduj, co zostało']},
+{n:['Paperwork','Papiery'],re:/dokument|formularz|papiery|urzed|wniosek|umowa|paperwork|\bforms?\b|application|\bapply\b|passport|paszport|tax return|\bpit\b/,
+ en:['Gather all the papers and files you need','Read the instructions once','Fill in the parts you already know','Write down what is missing and who can help','Check everything once','Send, submit or file it'],
+ pl:['Zbierz wszystkie potrzebne papiery i pliki','Przeczytaj instrukcję raz','Wypełnij to, co już wiesz','Zapisz, czego brakuje i kto może pomóc','Sprawdź wszystko raz','Wyślij, złóż lub schowaj dokument']},
+{n:['Work','Praca'],re:/prac|prezentac|raport|projekt|spotkani|arkusz|\bwork\b|\breport\b|\bproject\b|presentation|\bdeck\b|slides|spreadsheet|\boffice\b|meeting/,
+ en:['Close other tabs and silence your phone','Write the goal of this task in one sentence','List the 3 smallest parts','Start with the easiest part','Work for 15 minutes, then check your progress','Do the next part','Save the result and note what is next for tomorrow'],
+ pl:['Zamknij inne karty i wycisz telefon','Zapisz cel zadania jednym zdaniem','Wypisz 3 najmniejsze części','Zacznij od najłatwiejszej części','Pracuj 15 minut i sprawdź postęp','Zrób następną część','Zapisz wynik i zanotuj, co jest następne na jutro']}];
+const GEN={en:['Get ready: clear a spot and gather what you need','Set a timer for 5 minutes','Do the first small piece of “{0}”','Pause and pick the next small piece','Keep going, one piece at a time','Finish up and put things away'],
+ pl:['Przygotuj się: zrób miejsce i zbierz, co potrzebne','Ustaw minutnik na 5 minut','Zrób pierwszy mały kawałek: „{0}”','Zatrzymaj się i wybierz następny mały kawałek','Idź dalej, kawałek po kawałku','Skończ i odłóż rzeczy na miejsce']};
+const short=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+function libSteps(title){const k=norm(title),m=LIB.find(o=>o.re.test(k)),L=LANG==='pl'?'pl':'en';
+ if(m)return{steps:m[L].slice(),name:m.n[LANG==='pl'?1:0],generic:false};
+ return{steps:GEN[L].map(s=>s.replace('{0}',short(title,36))),name:'',generic:true}}
+const firstStep=t=>libSteps(t).steps[0];
+const SMALLER=['Get ready for it: open or gather what you need for “{0}” (1 min)','Set a 2-minute timer and only start “{0}”','Just look at “{0}” for 10 seconds, nothing more'];
+const smallerText=(b,l)=>tr(SMALLER[l-1],short(b,48));
 
-/* rewards: colours unlock with tasks done (never taken back), badges for kind milestones */
-const ACC=[['plum','Plum',0,'#7a3b8f','#d1a0e6'],['forest','Forest',5,'#2e6b3f','#8fd49f'],['ocean','Ocean',15,'#1f5f8b','#8cc8f0'],['amber','Amber',30,'#8a5300','#f2c06b'],['berry','Berry',50,'#9b2f62','#f19ac0'],['slate','Slate',100,'#3f5470','#b4c4e4']];
+/* ---------- personalisation: best hours, energy, scoring ---------- */
+const hrs=()=>{const a=Array(24).fill(0);S.log.forEach(l=>{if(l.at)a[new Date(l.at).getHours()]++});return a};
+const bestH=()=>{const a=hrs(),n=a.reduce((x,y)=>x+y,0);if(n<6)return[];const mx=Math.max(...a);return a.map((v,h)=>[v,h]).filter(([v])=>v>=2&&v>=mx*.6).sort((p,q)=>q[0]-p[0]).slice(0,3).map(p=>p[1]).sort((a,b)=>a-b)};
+const hr=h=>String(h).padStart(2,'0')+':00';
+const timeLeft=()=>S.tld===td()?S.tl:0;
+function score(x){const h=new Date().getHours(),bh=bestH();let s=0,w={};const df=RANK[S.en]-RANK[x.e];
+ if(df<0)s-=40*-df;else if(df===0){s+=10;w.en=1}else s+=2;
+ const tl=timeLeft();if(tl&&x.m){if(x.m<=tl){s+=10;w.tl=1}else s-=30}
+ if(bh.includes(h)&&x.e==='h'){s+=12;w.bh=1}
+ if(h>=21||h<6)s+=x.e==='l'?10:x.e==='h'?-15:0;else if(h<11&&x.e==='h')s+=4;
+ const age=(Date.now()-(x.c||Date.now()))/864e5;s+=Math.min(15,age*2);if(age>=3)w.age=1;
+ if(x.due){const n=inDays(x.due);if(n<=0){s+=40;w.due=1}else if(n<=1){s+=25;w.due=1}else if(n<=3)s+=10}
+ if(x.m&&x.m<=5){s+=6;w.sm=1}
+ if(x.sk)s-=x.sk*3;return{s,w}}
+const WHY=[['due','Because it is coming up soon'],['bh','Because this is one of your good hours'],['tl','Because it fits the time you have'],['en','Because it fits your energy'],['sm','Because it is quick'],['age','Because it has been waiting a few days']];
+function setWhy(x){const r=x?score(x).w:{},f=WHY.find(([k])=>r[k]);why=f?{id:x.id,t:f[1]}:null}
+function autoPick(ex){if(!S.auto||end)return;const on=planOn();let b=-1,bs=-1e9;S.q.forEach((x,i)=>{if((on&&!inPlan(x))||x.id===ex)return;const r=score(x).s;if(r>bs){bs=r;b=i}});if(b>0)S.q.unshift(S.q.splice(b,1)[0]);why=null;if(S.q[0]&&S.auto)setWhy(S.q[0])}
+const curStreak=()=>S.last&&S.last>=ago(2)?S.streak:0;
+const activeDays=n=>Array.from({length:n},(_,i)=>S.done[ago(i)]>0).filter(Boolean).length;
+
+/* ---------- rewards ---------- */
+const ACC=[['plum','Plum',0,'#6d4aff','#a78bfa'],['forest','Forest',5,'#0e8a5f','#6ee7b7'],['ocean','Ocean',15,'#0b6fc2','#7dd3fc'],['amber','Amber',30,'#b45309','#fcd34d'],['berry','Berry',50,'#be2f8f','#f9a8d4'],['slate','Slate',100,'#475a78','#cbd5e1']];
 {const st=document.createElement('style');st.textContent=ACC.map(([k,,,l,d])=>`:root[data-acc=${k}]{--ac:${l}}:root[data-theme=dark][data-acc=${k}]{--ac:${d}}@media(prefers-color-scheme:dark){:root:not([data-theme=light])[data-acc=${k}]{--ac:${d}}}`).join('');document.head.appendChild(st)}
 const setAcc=()=>{const a=ACC.find(x=>x[0]===S.acc&&x[2]<=S.peak)||ACC[0];document.documentElement.dataset.acc=a[0]};
 const focusMin=()=>Math.round(S.log.reduce((a,l)=>a+(l.w||0),0)/60000);
-const BADGES=[['first','🌱','First one done','Finish any task',()=>S.total>=1],['ten','🏅','Ten done','Finish 10 tasks',()=>S.total>=10],['fifty','🏆','Fifty done','Finish 50 tasks',()=>S.total>=50],
+const weekDays=()=>{const n=(new Date().getDay()+6)%7;return Array.from({length:7},(_,i)=>ago(n-i))};
+const goalTicks=g=>weekDays().filter(d=>g.ticks&&g.ticks[d]).length;
+const BADGES=[['first','🌱','First one done','Finish any task',()=>S.total>=1],['ten','🏅','Ten done','Finish 10 tasks',()=>S.total>=10],['fifty','🏆','Fifty done','Finish 50 tasks',()=>S.total>=50],['hundred','👑','A hundred done','Finish 100 tasks',()=>S.total>=100],
 ['five','✋','Five in a day','Finish 5 in one day',()=>(S.done[td()]||0)>=5],['sprint','⏱','First sprint','Let a sprint timer run out',()=>S.sprints>=1],['hour','🧠','Focus hour','60 min in sprints, all time',()=>focusMin()>=60],
-['steps','🪜','Step by step','Tick every step of a task with 3+ steps',c=>c&&c.steps],['streak','🔥','Three days running','A 3-day streak',()=>S.streak>=3],['back','👋','Welcome back','Come back after a few days off',c=>c&&c.back],['early','🌅','Early bird','Finish something before 9am',c=>c&&c.early]];
-let toastT=0;const toast=t=>{const el=$('#toast');el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=''},3500)};
-function reward(c){const was=S.peak;S.peak=Math.max(S.peak,S.total);const got=[];BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[4](c)){S.badges[b[0]]=td();got.push(b[1]+' '+tr(b[2]))}});
-const nu=ACC.filter(a=>a[2]>was&&a[2]<=S.peak).map(a=>tr(a[1]));if(got.length||nu.length)toast([got.length?tr('New badge: {0}',got.join(', ')):'',nu.length?tr('New colour unlocked: {0} (see Progress)',nu.join(', ')):''].filter(Boolean).join(' · '))}
+['steps','🪜','Step by step','Finish a task by doing all its steps',c=>c&&c.steps],['asst','✨','Small pieces','Break a task into steps with the helper',()=>S.asst>=1],['streak','🔥','Three days running','A 3-day streak',()=>curStreak()>=3],['week','📅','Regular week','Finish something on 4 days of one week',()=>activeDays(7)>=4],['days','🗓','Seven active days','Finish something on 7 different days',()=>Object.keys(S.done).filter(d=>S.done[d]>0).length>=7],
+['back','👋','Welcome back','Come back after a few days off',c=>c&&c.back],['early','🌅','Early bird','Finish something before 9am',c=>c&&c.early],['night','🌙','Night owl','Finish something after 10pm',c=>c&&c.night],['mood','💬','Checking in','Note how you feel 5 times',()=>S.checks.length>=5],['goal','🎯','Goal reached','Reach a weekly goal',()=>S.goals.some(g=>goalTicks(g)>=g.per)]];
+let toastT=0;const toast=t=>{const el=$('#toast');el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=''},3800)};
+function reward(c,p){const was=S.peak;S.peak=Math.max(S.peak,S.total);const got=[];BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[4](c)){S.badges[b[0]]=td();got.push(b[1]+' '+tr(b[2]))}});
+const nu=ACC.filter(a=>a[2]>was&&a[2]<=S.peak).map(a=>tr(a[1]));const parts=[p?'+'+p+' ⭐':'',got.length?tr('New badge: {0}',got.join(', ')):'',nu.length?tr('New colour unlocked: {0} (see Progress)',nu.join(', ')):''].filter(Boolean);if(parts.length)toast(parts.join(' · '))}
 
-try{const t=localStorage.getItem('ot-th');if(t)document.documentElement.dataset.theme=t}catch(e){}
-$('#th').onclick=()=>{const d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=c==='dark'?'light':'dark';try{localStorage.setItem('ot-th',d.dataset.theme)}catch(e){}};
-const fm=$('#fm'),setF=v=>{document.body.classList.toggle('focus',v);fm.setAttribute('aria-pressed',v);try{localStorage.setItem('ot-fm',v?1:0)}catch(e){}if(v)show('now')};
-fm.onclick=()=>setF(!document.body.classList.contains('focus'));
+/* ---------- theme, focus, menu ---------- */
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+{const t=ls('ot-th');if(t)document.documentElement.dataset.theme=t}
+const setF=v=>{document.body.classList.toggle('focus',v);ls('ot-fm',v?1:0);if(v&&view!=='now')show('now')};
+const isF=()=>document.body.classList.contains('focus');
+function menuHTML(){const it=(a,ic,l,x='')=>`<button role="menuitem" data-a="${a}"${x}><span aria-hidden="true">${ic}</span>${l}</button>`;
+return it('focus','🎯',tr('Focus mode'),` aria-pressed="${isF()}" style="background:${isF()?'var(--h0)':''}"`)+it('plan','🗓',tr('Max 3 today'))+it('autotog','🪄',tr(S.auto?'Auto-pick next task: on':'Auto-pick next task: off'))+it('sp','⏱',tr('Sprint length: {0} min',SP))+'<hr>'+it('theme',dark()?'☀️':'🌙',tr(dark()?'Light theme':'Dark theme'))+it('lang','🌍',LANG==='pl'?'English':'Polski')}
+function menuOpen(v){const m=$('#menu');m.hidden=!v;$('#mn').setAttribute('aria-expanded',v);if(v){m.innerHTML=menuHTML();const f=m.querySelector('button');if(f)f.focus()}}
 
-function show(v){view=v;['now','st','hi'].forEach(k=>{$('#v-'+k).hidden=k!==v;$('#t-'+k).setAttribute('aria-pressed',k===v)});render()}
-$('#t-now').onclick=()=>show('now');$('#t-st').onclick=()=>show('st');$('#t-hi').onclick=()=>show('hi');
+function show(v){view=v;['now','st','hi','mo'].forEach(k=>{const e=$('#v-'+k);e.hidden=k!==v;e.classList.remove('in')});$$('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));menuOpen(false);const e=$('#v-'+v);void e.offsetWidth;e.classList.add('in');render();scrollTo({top:0})}
 
-$('#f').onsubmit=e=>{e.preventDefault();const v=$('#n').value.trim();if(!v)return;S.q.push(T(v,$('#ne').value,$('#nm').value,$('#nd').value));$('#n').value='';$('#nd').value='';save();render();if(planOn())toast(tr('Saved for later. Today stays small.'))};
-/* templates: one tap puts a ready checklist up as the current task */
-const TPL={morning:['Morning routine','l',15,['Drink a glass of water','Take meds','Wash face, brush teeth','Get dressed','Eat something small','Look at today’s one thing']],
-leaving:['Leaving the house','l',5,['Keys','Phone and charger','Wallet or card','Meds, glasses','Bag packed','Lights and stove off','Lock the door']],
-bedtime:['Bedtime wind-down','l',15,['Phone on charge, away from bed','Clothes out for tomorrow','Brush teeth','Night meds','Water by the bed','Lights off, no screens']]};
-document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const [t0,e,m,st0]=TPL[b.dataset.tp],t=tr(t0),st=st0.map(v=>tr(v)),i=S.q.findIndex(x=>x.t===t),x=i>=0?S.q.splice(i,1)[0]:Object.assign(T(t,e,m),{s:st.map(v=>({t:v,d:0}))});if(planOn()&&!S.plan.ids.includes(x.id))S.plan.ids.push(x.id);S.q.splice(end&&S.q.length?1:0,0,x);save();render();toast(end?tr('{0} is next, after this sprint.',t):tr('{0} is up now.',t));if(!end)scrollTo({top:0,behavior:'smooth'})});
-$('#bf').onsubmit=e=>{e.preventDefault();$('#bd').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>S.q.push(T(x)));$('#bd').value='';save();render()};
-$('#pf').onsubmit=e=>{e.preventDefault();const v=$('#pn').value.trim();if(v){S.park.push(v.slice(0,120));$('#pn').value='';save();render()}};
-$('#rf').onsubmit=e=>{e.preventDefault();const v=$('#rn').value.trim();if(!v)return;S.routines.push({id:uid(),t:v.slice(0,80),e:'l'});if(!S.q.some(x=>x.t===v))S.q.unshift(Object.assign(T(v,'l'),{r:1}));$('#rn').value='';save();render()};
-document.querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>{S.en=b.dataset.en;save();render()});
-
-function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+/* ---------- timer / sprints / sound ---------- */
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function addWork(){if(S.ss&&S.q[0]){S.q[0].w=(S.q[0].w||0)+Math.max(0,Math.min(Date.now()-S.ss,(S.sl||SP)*60000))}S.ss=0}
-function clearEnd(){clearInterval(tick);end=0;try{localStorage.removeItem('ot-end')}catch(e){}document.title='One Thing'}
+function clearEnd(){clearInterval(tick);end=0;ls('ot-end',null);document.title='One Thing'}
 function stop(){addWork();fin=false;clearEnd();save()}
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
-function run(){clearInterval(tick);tick=setInterval(()=>{const l=end-Date.now();if(l<=0){const wk=!!S.ss;addWork();clearEnd();fin=wk;if(wk){S.sprints++;reward()}save();beep();note(S.q[0]?tr('Time is up: {0}',S.q[0].t):tr('Time is up'));try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}document.title=tr('Time is up')+' · One Thing';render()}else{const el=$('#tm');if(el)el.textContent=fmt(l);document.title=fmt(l)+' · One Thing'}},500)}
+const RC=2*Math.PI*52;
+function run(){clearInterval(tick);tick=setInterval(()=>{const l=end-Date.now();if(l<=0){const wk=!!S.ss;addWork();clearEnd();fin=wk;if(wk){S.sprints++;reward()}save();beep();note(S.q[0]?tr('Time is up: {0}',S.q[0].t):tr('Time is up'));try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}document.title=tr('Time is up')+' · One Thing';render()}else{const el=$('#tmv'),r=$('#tmr');if(el)el.textContent=fmt(l);if(r)r.style.strokeDashoffset=RC*(1-l/((S.sl||SP)*60000));document.title=fmt(l)+' · One Thing'}},500)}
 function askNote(){try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
 function note(t){try{if(document.hidden&&'Notification'in window&&Notification.permission==='granted')new Notification('One Thing',{body:t,icon:'icon-192.png',tag:'ot'})}catch(e){}}
-function startSprint(min,brk){askNote();const m=min||SP;end=Date.now()+m*60000;S.ss=brk?0:Date.now();S.sl=m;fin=false;try{localStorage.setItem('ot-end',end)}catch(e){}save();run();render()}
-function burst(){const b=document.createElement('div');b.className='burst';const c=['var(--ac)','var(--lo)','var(--me)','var(--hi)'];b.innerHTML=Array.from({length:18},(_,i)=>{const a=i/18*6.283,r=90+Math.random()*80;return`<i style="background:${c[i%4]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px"></i>`}).join('');document.body.appendChild(b);setTimeout(()=>b.remove(),1000)}
-function done(){addWork();const t=td(),task=S.q.shift();if(!task)return;const ctx={steps:(task.s||[]).length>=3&&task.s.every(o=>o.d),back:!!S.last&&S.last<=ago(3),early:new Date().getHours()<9};S.undo={task,t,streak:S.streak,last:S.last};S.done[t]=(S.done[t]||0)+1;S.total++;if(inPlan(task))S.plan.dn.push(task.id);S.log.unshift({t:task.t,d:t,at:Date.now(),w:task.w||0,e:task.e});S.log=S.log.slice(0,2000);if(S.last!==t){S.streak=(S.last===ago(1)||S.last===ago(2))?S.streak+1:1;S.last=t}fin=false;clearEnd();reward(ctx);save();burst();render()}
-function pick(){const on=planOn(),all=S.q.map((x,i)=>({x,i})).filter(o=>!on||inPlan(o.x));if(all.length<2)return;const ok=all.filter(o=>RANK[o.x.e]<=RANK[S.en]),pool=(ok.length?ok:all).filter(o=>o.i>0||ok.length===1);const p=pool.length?pool:all;const key=o=>(o.x.due&&inDays(o.x.due)<=1?0:1000)+(o.x.m||20);p.sort((a,b)=>key(a)-key(b));const top=p.filter(o=>key(o)===key(p[0]));const ch=top[Math.floor(Math.random()*top.length)];if(end)stop();S.q.unshift(S.q.splice(ch.i,1)[0]);save();render()}
-
-/* steps: a checklist inside the current task, next step in bold */
-function steps(x){const s=x.s||[],n=s.filter(o=>o.d).length,nx=s.findIndex(o=>!o.d);
-return (s.length?`<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${s.length}" aria-valuenow="${n}" aria-label="${tr('Steps done')}"><i style="width:${n/s.length*100}%"></i></div><div class="mut">${tr('{0}/{1} steps',n,s.length)}${nx<0?tr(' · all steps done, nice. Tap Done when ready.'):''}</div><ul class="steps" id="stl">${s.map((o,i)=>`<li class="${o.d?'dn':i===nx?'nx':''}"><label><input type="checkbox" data-ck="${i}"${o.d?' checked':''}><span>${esc(o.t)}</span></label><button class="sm nf" data-sx="${i}" aria-label="${tr('Remove step {0}',esc(o.t))}">✕</button></li>`).join('')}</ul>`:'')+
-`<form id="af" class="row nf" style="flex-wrap:nowrap;margin:8px 0"><input id="as" maxlength="80" placeholder="${tr(s.length?'Add another step':'Add steps (optional)')}" aria-label="${tr('Add a step')}"><button class="sm" style="flex:0 0 auto">${tr('+ Step')}</button></form>`}
-function bindSteps(x){document.querySelectorAll('[data-ck]').forEach(b=>b.onchange=()=>{x.s[+b.dataset.ck].d=b.checked?1:0;save();render();const n=$('[data-ck="'+b.dataset.ck+'"]');if(n)n.focus()});
-document.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{x.s.splice(+b.dataset.sx,1);save();render()});
-if($('#af'))$('#af').onsubmit=e=>{e.preventDefault();const v=$('#as').value.trim();if(!v)return;x.s=(x.s||[]).concat({t:v.slice(0,80),d:0}).slice(0,15);save();render();$('#as').focus()}}
-
-/* quiet company: soft generated noise while a work sprint runs (brown noise or rain) */
-let SND={k:'off',v:.5};try{SND=Object.assign(SND,JSON.parse(localStorage.getItem('ot-snd')||'{}'))}catch(e){}
+function startSprint(min,brk){askNote();const m=min||SP;end=Date.now()+m*60000;S.ss=brk?0:Date.now();S.sl=m;fin=false;ls('ot-end',end);save();run();render()}
+function burst(){const b=document.createElement('div');b.className='burst';const c=['var(--ac)','var(--lo)','var(--me)','var(--hi)','#ff8fb8'];b.innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*6.283,r=90+Math.random()*90;return`<i style="background:${c[i%5]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px"></i>`}).join('');document.body.appendChild(b);setTimeout(()=>b.remove(),1100)}
+let SND={k:'off',v:.5};try{SND=Object.assign(SND,JSON.parse(ls('ot-snd')||'{}'))}catch(e){}
 const A={c:null,s:null,g:null,k:'',b:{}};
 function noise(c,k){const sr=c.sampleRate,n=sr*8,m=Math.floor(sr*.5),b=c.createBuffer(2,n,sr);
 for(let ch=0;ch<2;ch++){const d=new Float32Array(n+m),L=Math.floor(sr*.04);let l=0,p=0,dl=0,da=0;
@@ -185,141 +287,228 @@ A.k=want;if(!want)return;
 try{if(!A.c)A.c=new(window.AudioContext||window.webkitAudioContext)();const c=A.c;if(c.state==='suspended')c.resume().catch(()=>{});
 const b=A.b[want]||(A.b[want]=noise(c,want)),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;g.gain.setTargetAtTime(SND.v*.6,c.currentTime,.6);s.connect(g);g.connect(c.destination);s.start();A.s=s;A.g=g}catch(e){A.k=''}}
 document.addEventListener('pointerdown',()=>{if(A.c&&A.c.state==='suspended')A.c.resume().catch(()=>{})});
-const sndUI=()=>`<div class="qc"><p class="mut" style="margin:0 0 6px"><span class="pulse" aria-hidden="true"></span>${tr('Quiet company: you are not working alone.')}</p><div class="row" role="group" aria-label="${tr('Background sound')}">${[['off','Silence'],['brown','Brown noise'],['rain','Rain']].map(([k,l])=>`<button class="sm" data-snd="${k}" aria-pressed="${SND.k===k}">${tr(l)}</button>`).join('')}</div><label class="row mut" style="align-items:center;flex-wrap:nowrap;margin-top:4px"><span style="flex:0 0 auto">${tr('Volume')}</span><input type="range" id="vol" min="0" max="1" step="0.05" value="${SND.v}" style="flex:1"></label></div>`;
-function bindSnd(){document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>{SND.k=b.dataset.snd;try{localStorage.setItem('ot-snd',JSON.stringify(SND))}catch(e){}render()});
-if($('#vol'))$('#vol').oninput=e=>{SND.v=+e.target.value;try{localStorage.setItem('ot-snd',JSON.stringify(SND))}catch(x){}if(A.g&&A.c)A.g.gain.setTargetAtTime(SND.v*.6,A.c.currentTime,.1)}}
+const sndUI=()=>`<details class="qc"><summary class="mut"><span class="pulse" aria-hidden="true"></span>${tr('Quiet company: you are not working alone.')}</summary><div class="row" role="group" aria-label="${tr('Background sound')}" style="margin-top:8px">${[['off','Silence'],['brown','Brown noise'],['rain','Rain']].map(([k,l])=>`<button class="sm" data-snd="${k}" aria-pressed="${SND.k===k}">${tr(l)}</button>`).join('')}</div><label class="row mut" style="align-items:center;flex-wrap:nowrap;margin-top:4px"><span style="flex:0 0 auto">${tr('Volume')}</span><input type="range" id="vol" min="0" max="1" step="0.05" value="${SND.v}" style="flex:1"></label></details>`;
 
-/* Max 3 today: a small plan, everything else waits out of sight */
-let choosing=null,showAll=false;
+/* ---------- Max 3 today ---------- */
 const planOn=()=>!!(S.plan&&S.plan.d===td()&&S.plan.ids.length);
 const inPlan=x=>planOn()&&S.plan.ids.includes(x.id);
 function orderPlan(){if(!planOn())return;const a=S.q.filter(inPlan),b=S.q.filter(x=>!inPlan(x));S.q=a.concat(b)}
-function planCard(){const c=$('#plan');
-if(choosing){const n=choosing.length;c.innerHTML=`<h2>${tr('Choose up to 3 for today')}</h2><p class="mut">${tr('{0}/3 chosen. The rest waits quietly out of sight.',n)}</p><ul class="pick">${S.q.map(x=>{const on=choosing.includes(x.id);return`<li><button data-ch="${x.id}" aria-pressed="${on}"${!on&&n>=3?' disabled':''}>${on?'✓ ':''}${esc(x.t)}</button></li>`}).join('')}</ul><div class="row"><button class="p" id="pls"${n?'':' disabled'}>${tr('Plan my day')}</button><button id="plc">${tr('Cancel')}</button></div>`;
-document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const id=b.dataset.ch,i=choosing.indexOf(id);if(i>=0)choosing.splice(i,1);else if(choosing.length<3)choosing.push(id);planCard();const nb=$(`[data-ch="${id}"]`);if(nb)nb.focus()});
-$('#pls').onclick=()=>{if(end&&S.q[0]&&!choosing.includes(S.q[0].id))stop();S.plan={d:td(),ids:choosing.slice(),dn:[]};choosing=null;showAll=false;orderPlan();save();render()};$('#plc').onclick=()=>{choosing=null;render()};return}
-if(planOn()){const t=S.plan.ids.length,d=S.plan.dn.length;c.innerHTML=`<h2>${tr('Today’s plan')} <span class="dots" aria-hidden="true">${'●'.repeat(d)+'○'.repeat(Math.max(0,t-d))}</span></h2><p class="mut">${tr('{0} of {1} done',d,t)}${d>=t?tr('. That was the plan. Anything more is a bonus.'):'.'} ${tr('Waiting out of sight: {0}.',S.q.length-S.q.filter(inPlan).length)}</p><div class="row"><button id="plh">${tr('Change')}</button><button id="ple">${tr('Show everything')}</button></div>`;
-$('#plh').onclick=()=>{choosing=S.plan.ids.filter(id=>S.q.some(x=>x.id===id));render()};$('#ple').onclick=()=>{S.plan=null;save();render()};return}
-c.innerHTML=S.q.length>1?`<h2>${tr('Max 3 today')}</h2><p class="mut">${tr('Too much on the list? Pick up to three for today and hide the rest.')}</p><button id="plo" style="width:100%">${tr('Choose today’s 3')}</button>`:'';
-if($('#plo'))$('#plo').onclick=()=>{choosing=S.q.slice(0,1).map(x=>x.id);render()}}
+function planCard(){const c=$('#plan');c.hidden=false;
+if(choosing){const n=choosing.length;c.innerHTML=`<h2>${tr('Choose up to 3 for today')}</h2><p class="mut">${tr('{0}/3 chosen. The rest waits quietly out of sight.',n)}</p><ul class="pick">${S.q.map(x=>{const on=choosing.includes(x.id);return`<li><button data-a="ch" data-id="${x.id}" aria-pressed="${on}"${!on&&n>=3?' disabled':''}>${on?'✓ ':''}${esc(x.t)}</button></li>`}).join('')}</ul><div class="row"><button class="p" data-a="pls"${n?'':' disabled'}>${tr('Plan my day')}</button><button data-a="plc">${tr('Cancel')}</button></div>`;return}
+if(planOn()){const t=S.plan.ids.length,d=S.plan.dn.length;c.innerHTML=`<h2>${tr('Today’s plan')} <span class="dots" aria-hidden="true">${'●'.repeat(d)+'○'.repeat(Math.max(0,t-d))}</span></h2><p class="mut">${tr('{0} of {1} done',d,t)}${d>=t?tr('. That was the plan. Anything more is a bonus.'):'.'} ${tr('Waiting out of sight: {0}.',S.q.length-S.q.filter(inPlan).length)}</p><div class="row"><button data-a="plh">${tr('Change')}</button><button data-a="ple">${tr('Show everything')}</button></div>`;return}
+c.hidden=true;c.innerHTML=''}
 
-/* editing a task in place */
-let editing=null;
+/* ---------- hero: the one task ---------- */
 const OPT_E=v=>[['m','Needs: some energy'],['l','Needs: low energy'],['h','Needs: lots of energy']].map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${tr(l)}</option>`).join('');
 const OPT_M=v=>[[0,'Time: not sure'],[5,'~5 min'],[15,'~15 min'],[30,'~30 min'],[60,'1 hour+']].map(([k,l])=>`<option value="${k}"${k===(+v||0)?' selected':''}>${tr(l)}</option>`).join('');
 const editor=x=>`<form class="ed" data-ef="${x.id}"><input name="t" maxlength="120" required value="${esc(x.t)}" aria-label="${tr('Task text')}"><div class="grid2"><select name="e" aria-label="${tr('Energy it needs')}">${OPT_E(x.e)}</select><select name="m" aria-label="${tr('Rough time')}">${OPT_M(x.m)}</select></div><label class="row mut" style="align-items:center;flex-wrap:nowrap"><span style="flex:0 0 auto">${tr('Due (optional)')}</span><input type="date" name="due" value="${x.due||''}" style="flex:1"></label><div class="row"><button class="p">${tr('Save')}</button><button type="button" data-ec>${tr('Cancel')}</button></div></form>`;
-function bindEditor(){document.querySelectorAll('form[data-ef]').forEach(f=>{f.onsubmit=e=>{e.preventDefault();const x=S.q.find(o=>o.id===f.dataset.ef),v=f.t.value.trim();if(x&&v){x.t=v.slice(0,120);x.e=f.e.value;x.m=+f.m.value||0;if(f.due.value)x.due=f.due.value;else delete x.due}editing=null;save();render()};f.querySelector('[data-ec]').onclick=()=>{editing=null;render()};const i=f.t;if(document.activeElement!==i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}})}
+function asstHTML(){const a=asst;return`<div class="eyebrow">✨ ${tr('Helper')}</div><h2 class="task sm2">${esc(a.title)}</h2><p class="mut">${a.name?tr('Matched: {0}. Edit the steps if you like, one per line.',esc(a.name)):a.edit?tr('Edit the steps, one per line.'):tr('No ready-made plan for this one, so here is a general one. Change it to fit.')}</p><textarea id="at" rows="8" aria-label="${tr('Steps, one per line')}" maxlength="900">${esc(a.text)}</textarea><div class="mut" style="margin:4px 0 12px">${tr('You will only see one step at a time.')}</div>${a.forId?`<button class="start" data-a="asave" style="min-height:68px;font-size:1.3rem">${tr('Save steps')}</button><button class="link" data-a="acancel">${tr('Cancel')}</button>`:`<button class="start" data-a="asave" style="min-height:68px;font-size:1.3rem">${tr('Add and start')}</button><div class="row"><button data-a="aq">${tr('Add to queue')}</button><button data-a="acancel">${tr('Cancel')}</button></div>`}`}
+function heroTask(x){const s=x.s||[],ni=s.findIndex(o=>!o.d),hasS=s.length>0&&ni>=0,step=hasS?s[ni]:null,nd=s.filter(o=>o.d).length,brk=!!end&&!S.ss,running=!!end,bh=bestH().includes(new Date().getHours());
+const label=brk?tr('Break, then back to'):hasS?tr('Step {0} of {1}',ni+1,s.length):tr('Do this now');
+let h=`<div class="eyebrow">${label}${bh&&!running?`<span class="chip e-l" style="margin:0">✨ ${tr('Your good hour')}</span>`:''}</div>`;
+h+=`<div style="margin-top:8px">${chip(x)}${x.r?`<span class="chip plain">${tr('Routine')}</span>`:''}</div>`;
+h+=`<p class="task">${esc(hasS?step.t:x.t)}</p>`;
+if(hasS)h+=`<div class="sdots" role="progressbar" aria-valuemin="0" aria-valuemax="${s.length}" aria-valuenow="${nd}" aria-label="${tr('Steps done')}">${s.map((o,i)=>`<i class="${o.d?'d':i===ni?'c':''}"></i>`).join('')}</div><p class="parent">${tr('Part of: {0}',esc(x.t))} · ${tr('{0}/{1} steps',nd,s.length)}</p>`;
+else if(x.w>=60000)h+=`<p class="parent">${tr('You have put {0} min into this so far.',Math.round(x.w/60000))}</p>`;
+if(why&&why.id===x.id&&!running)h+=`<p class="why">🪄 ${tr(why.t)}</p>`;
+if(running){const l=end-Date.now(),tot=(S.sl||SP)*60000;
+h+=`<svg class="tring" viewBox="0 0 120 120" role="timer" aria-label="${tr('{0}-min sprint',S.sl||SP)}"><circle class="tb" cx="60" cy="60" r="52"/><circle class="tf" id="tmr" cx="60" cy="60" r="52" stroke-dasharray="${RC}" style="stroke-dashoffset:${RC*(1-l/tot)}"/><text x="60" y="68" text-anchor="middle" id="tmv">${fmt(l)}</text></svg>`;
+h+=`<button class="start" data-a="done" style="min-height:72px;font-size:1.4rem;animation:none">✓ ${tr(hasS?'Step done':'Done')}</button><div class="row"><button data-a="stop">${tr(brk?'Back to work':'Stop timer')}</button></div>${S.ss?sndUI():''}`;return h}
+if(!hasS&&!(x.sk>=3)){const fs=firstStep(x.t);h+=`<div class="hint">💡 <b>${tr('First tiny step')}:</b> ${esc(fs)}</div>`}
+if(x.sk>=3)h+=`<p class="soft">${tr('You have skipped this {0} times. That is fine. Maybe it is too big, or not needed right now?',x.sk)}</p><div class="row"><button class="sm" data-a="asst">✨ ${tr('Break it into steps')}</button><button class="sm" data-a="park">${tr('Park it')}</button></div>`;
+h+=`<button class="start" data-a="start">▶ ${tr('Start')} <small>${tr('{0} min',SP)}</small></button>`;
+h+=`<div class="row3"><button data-a="done">${tr(hasS?'Step done ✓':'Done ✓')}</button><button data-a="skip">${tr('Not now')}</button><button data-a="tm" class="ic" style="width:auto;border-radius:16px" aria-expanded="${tmenu}" aria-label="${tr('More for this task')}">⋯</button></div>`;
+h+=`<button class="link" data-a="${hasS?'stuck':'lost'}">${tr(hasS?'I am stuck':'I do not know where to start')}</button>`;
+if(tmenu)h+=`<div class="sheet" role="menu">${[['asst','✨',hasS?'Edit the steps':'Break it into steps'],['edit','✎','Edit this task'],['pick','🎲','Pick for me'],['finish','✅','Finish the whole task'],['park','🅿️','Park it'],['del','🗑','Remove it']].filter(([a])=>a!=='finish'||hasS).map(([a,i,l])=>`<button role="menuitem" data-a="${a}"><span aria-hidden="true">${i}</span>${tr(l)}</button>`).join('')}</div>`;
+return h}
+function cur(){const c=$('#cur'),x=S.q[0];let h='';
+if(asst)h=asstHTML();
+else if(!x){const n=S.done[td()]||0;h=`<div class="empty"><span class="em" aria-hidden="true">${n?'🎉':'🌿'}</span><h2 class="task sm2" style="margin-top:.5em">${tr(n?'All clear 🎉':'Nothing on your plate')}</h2><p class="mut">${n?tr('You finished {0} today. Rest is allowed.',n):tr('Add the first thing below.')}</p></div>`}
+else if(planOn()&&!inPlan(x))h=`<div class="empty"><span class="em" aria-hidden="true">🎉</span><h2 class="task sm2" style="margin-top:.5em">${tr('Today’s plan is done 🎉')}</h2><p class="mut">${tr('You did what you planned. Rest is allowed.')}</p></div><div class="row"><button data-a="pm">${tr('Pick more for today')}</button><button data-a="ple">${tr('Show everything')}</button></div>`;
+else if(editing===x.id)h=`<div class="eyebrow">${tr('Edit task')}</div>${editor(x)}`;
+else if(fin)h=`<div class="eyebrow">${tr('Time is up')} ⏰</div><p class="task">${esc((x.s||[]).find(o=>!o.d)?.t||x.t)}</p><p class="mut">${tr('No rush. Pick one.')}</p><button class="start fin" data-a="done" style="min-height:72px;font-size:1.4rem">${tr('Done ✓')}</button><div class="row"><button data-a="more">${tr('One more round')}</button><button data-a="keep">${tr('Not finished, keep it')}</button><button data-a="brk">${tr('5-min break')}</button></div>`;
+else h=heroTask(x);
+const key=asst?'a':x?x.id+(fin?'f':''):'e';c.innerHTML=h;
+if(key!==lastHero){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');lastHero=key}
+const ed=c.querySelector('form[data-ef] input');if(ed&&document.activeElement!==ed){ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length)}}
 
-function cur(){const c=$('#cur');if(!S.q.length){const n=S.done[td()]||0;c.innerHTML=`<h2>${tr(n?'All clear 🎉':'Nothing on your plate')}</h2><p class="now">${n?tr('You finished {0} today. Rest is allowed.',n):tr('Add the first thing below.')}</p>`;return}
-if(planOn()&&!inPlan(S.q[0])){c.innerHTML=`<h2>${tr('Today’s plan is done 🎉')}</h2><p class="now">${tr('You did what you planned. Rest is allowed.')}</p><div class="row"><button id="pm">${tr('Pick more for today')}</button><button id="pa">${tr('Show everything')}</button></div>`;$('#pm').onclick=()=>{choosing=[];render()};$('#pa').onclick=()=>{S.plan=null;save();render()};return}
-const x=S.q[0];
-if(editing===x.id){c.innerHTML=`<h2>${tr('Edit task')}</h2>${editor(x)}`;bindEditor();return}
-if(split){c.innerHTML=`<h2>${tr('Break it down')}</h2><p class="now">${esc(x.t)}</p><p class="mut">${tr('Type the smallest first step. The rest stays as a follow-up.')}</p><form id="sf"><input id="s1" placeholder="${tr('First tiny step')}" required aria-label="${tr('First tiny step')}"><div class="row" style="margin-top:10px"><button class="p">${tr('Save steps')}</button><button type="button" id="sc">${tr('Cancel')}</button></div></form>`;
-$('#sf').onsubmit=e=>{e.preventDefault();const t=S.q.shift();S.q.unshift(Object.assign({},t,{id:uid(),t:tr('Then: ')+t.t.replace(/^((Then|Potem): )+/,'')}));S.q.unshift(T($('#s1').value.trim(),'l',5));split=false;save();render()};$('#sc').onclick=()=>{split=false;render()};$('#s1').focus();return}
-const nag=x.sk>=3?`<p class="mut" style="border-left:3px solid var(--me);padding-left:10px">${tr('You have skipped this {0} times. That is fine. Maybe it is too big, or not needed right now?',x.sk)} <button id="tp" style="min-height:36px;padding:4px 10px">${tr('Park it')}</button></p>`:'';
-const w=x.w>=60000?`<p class="mut">${tr('You have put {0} min into this so far.',Math.round(x.w/60000))}</p>`:'';
-if(fin){c.innerHTML=`<h2>${tr('Time is up')} ⏰</h2><p class="now">${esc(x.t)}</p><p class="mut">${tr('No rush. Pick one.')}</p><div class="row"><button class="p ok" id="dn">${tr('Done ✓')}</button><button id="ar">${tr('One more round')}</button></div><div class="row" style="margin-top:8px"><button id="cl">${tr('Not finished, keep it')}</button><button id="bk">${tr('5-min break')}</button></div>`;
-$('#ar').onclick=()=>startSprint();$('#cl').onclick=()=>{fin=false;render()};$('#bk').onclick=()=>startSprint(5,true);$('#dn').onclick=done;return}
-c.innerHTML=`<h2>${tr(end&&!S.ss?'Break, then back to':'Do this now')}</h2><div>${chip(x)}${x.r?`<span class="chip">${tr('Routine')}</span>`:''}</div><p class="now">${esc(x.t)}</p>${steps(x)}${w}${end?'':nag}${end?`<div class="tm" role="timer" id="tm">${fmt(end-Date.now())}</div><div class="row"><button class="p ok" id="dn">${tr('Done ✓')}</button><button id="sp">${tr('Stop timer')}</button></div>${S.ss?sndUI():''}`:`<div class="row"><button class="p ok" id="dn">${tr('Done ✓')}</button><button id="st">${tr('{0}-min sprint',SP)}</button><button id="sl" aria-label="${tr('Change sprint length, now {0} minutes',SP)}">⏱</button></div><div class="row nf" style="margin-top:8px"><button id="sk">${tr('Not now')}</button><button id="bg">${tr('Too big')}</button><button id="pk">${tr('Pick for me')}</button><button id="ed" aria-label="${tr('Edit this task')}" title="${tr('Edit (E)')}" style="flex:0 0 auto">✎</button></div>`}`;
-$('#dn').onclick=done;bindSteps(x);bindSnd();
-if($('#st'))$('#st').onclick=()=>startSprint();
-if($('#sl'))$('#sl').onclick=()=>{SP=SP===10?25:SP===25?5:10;try{localStorage.setItem('ot-sp',SP)}catch(e){}render()};
-if($('#sp'))$('#sp').onclick=()=>{stop();render()};
-if($('#sk'))$('#sk').onclick=()=>{const t=S.q.shift();t.sk=(t.sk||0)+1;if(inPlan(t))S.q.splice(S.q.filter(inPlan).length,0,t);else S.q.push(t);save();render()};
-if($('#tp'))$('#tp').onclick=()=>{S.park.push(S.q.shift().t);save();render()};
-if($('#bg'))$('#bg').onclick=()=>{split=true;render()};
-if($('#pk'))$('#pk').onclick=pick;
-if($('#ed'))$('#ed').onclick=()=>{editing=x.id;render()}}
+/* ---------- check-in, goals, weekly card ---------- */
+const MOODS=['😔','😐','🙂','😄'],ENI={l:'🪫',m:'🔋',h:'⚡'};
+const lastCheck=()=>{const c=S.checks[S.checks.length-1];return c&&c.d===td()?c:null};
+function chk(){const lc=lastCheck(),tl=timeLeft(),goals=S.goals.length?`<div class="goals" role="group" aria-label="${tr('Weekly goals')}">${S.goals.map(g=>{const t=goalTicks(g),on=!!(g.ticks&&g.ticks[td()]);return`<button data-a="gt" data-id="${g.id}" aria-pressed="${on}">🎯 ${esc(g.t)} <b>${t}/${g.per}</b></button>`}).join('')}</div>`:'';
+$('#chk').innerHTML=`<details class="card"><summary><span aria-hidden="true">${ENI[S.en]}</span>${tr('How are you today?')}<span class="mut sumr">${lc?MOODS[lc.mo-1]+' ':''}${tr(EN[S.en])}${tl?' · '+tr('{0} min',tl):''}</span></summary>
+<div class="lab">${tr('Energy')}</div><div class="seg" role="group">${['l','m','h'].map(k=>`<button data-a="en" data-k="${k}" aria-pressed="${S.en===k}"><span class="e" aria-hidden="true">${ENI[k]}</span>${tr({l:'Low',m:'OK',h:'High'}[k])}</button>`).join('')}</div>
+<div class="lab">${tr('Mood')}</div><div class="seg" role="group">${MOODS.map((m,i)=>`<button data-a="mood" data-k="${i+1}" aria-pressed="${!!lc&&lc.mo===i+1}" aria-label="${tr(['Rough','Meh','Good','Great'][i])}"><span class="e">${m}</span></button>`).join('')}</div>
+<div class="lab">${tr('Time I have')}</div><div class="seg" role="group">${[5,15,30,60,0].map(m=>`<button data-a="tl" data-k="${m}" aria-pressed="${tl===m}">${m?tr('{0} min',m):tr('No limit')}</button>`).join('')}</div>
+<p class="mut" style="margin:0">${tr('“Pick for me” and the automatic choice use this to find a task that fits. Nothing here is a test.')}</p></details>${goals}`}
+const logCheck=(p)=>{const lc=lastCheck(),h=new Date().getHours();if(lc&&lc.h===h)Object.assign(lc,p);else S.checks.push(Object.assign({d:td(),h,en:S.en,mo:lc?lc.mo:0},p));S.checks=S.checks.slice(-300)};
+const sunKey=()=>{const n=new Date().getDay();return n===0?td():n===1?ago(1):''};
+function weekStats(off){const ds=Array.from({length:7},(_,i)=>ago(i+7*off)),n=ds.reduce((a,d)=>a+(S.done[d]||0),0),ad=ds.filter(d=>S.done[d]>0).length,L=S.log.filter(l=>ds.includes(l.d)),fm=Math.round(L.reduce((a,l)=>a+(l.w||0),0)/60000),pt=L.reduce((a,l)=>a+(l.p||10),0);const bd=ds.slice().sort((a,b)=>(S.done[b]||0)-(S.done[a]||0))[0];return{n,ad,fm,pt,bd:S.done[bd]?bd:'',ds}}
+function weekHTML(w,pv,title){const msg=!pv.n||w.n>=pv.n?tr('A solid week. The days you came back count most.'):tr('A lighter week than last. That happens, and you still showed up.');
+return`<h2>${title}</h2><div class="grid2"><div class="stat"><b>${w.n}</b><span class="mut">${tr('tasks done')}</span></div><div class="stat"><b>${w.ad}/7</b><span class="mut">${tr('active days')}</span></div><div class="stat"><b>${w.pt}</b><span class="mut">${tr('points')}</span></div><div class="stat"><b>${w.fm}</b><span class="mut">${tr('focus min')}</span></div></div><p style="margin:14px 0 4px">${msg}${w.bd?' '+tr('Best day: {0}.',new Date(w.bd+'T12:00').toLocaleDateString(LOC(),{weekday:'long'})):''}</p>`}
+function weekCard(){const c=$('#wk'),k=sunKey(),w=weekStats(0);if(!k||S.wkSeen===k||!w.n||view!=='now'){c.hidden=true;c.innerHTML='';return}
+c.hidden=false;c.innerHTML=weekHTML(w,weekStats(1),'✨ '+tr('Your week'))+`<button class="p" data-a="wkok" style="width:100%">${tr('Thanks')}</button>`}
 
-function stats(){const n=S.done[td()]||0,goal=Math.max(3,n),p=n/goal,R=48,C=2*Math.PI*R;
-$('#ring').innerHTML=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--h0)" stroke-width="14"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--ac)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="var(--fg)">${n}/${goal}</text>`;
-$('#ring').setAttribute('aria-label',tr('{0} of {1} tasks done today',n,goal));
-$('#s-today').textContent=n;$('#s-streak').textContent=S.streak;$('#s-total').textContent=S.total;
-const d7=Array.from({length:7},(_,i)=>ago(6-i)),v7=d7.map(d=>S.done[d]||0),mx=Math.max(1,...v7);
-$('#bars').innerHTML=v7.map((v,i)=>`<div class="bar" style="height:${Math.max(3,v/mx*100)}%;${i===6?'':'opacity:.55'}" title="${d7[i]}: ${v}"><b>${v||''}</b></div>`).join('');
-$('#bl').innerHTML=d7.map(d=>`<span>${new Date(d+'T12:00').toLocaleDateString(LOC(),{weekday:'short'})}</span>`).join('');
-$('#wk-h').textContent=tr('Last 7 days: {0} done',v7.reduce((a,b)=>a+b,0));
-const h=Array.from({length:35},(_,i)=>ago(34-i)),hm=Math.max(1,...h.map(d=>S.done[d]||0));
-$('#heat').innerHTML=h.map(d=>{const v=S.done[d]||0;return`<i title="${d}: ${v}" style="${v?`background:color-mix(in srgb,var(--ac) ${25+v/hm*75}%,var(--h0))`:''}"></i>`}).join('');
-$('#bdg').innerHTML=BADGES.map(b=>`<li class="${S.badges[b[0]]?'':'lk'}"><span class="em" aria-hidden="true">${S.badges[b[0]]?b[1]:'○'}</span><b>${tr(b[2])}</b><small>${S.badges[b[0]]?dshort(S.badges[b[0]]):tr(b[3])}</small></li>`).join('');
-const nx=ACC.find(a=>a[2]>S.peak);$('#acc-h').textContent=nx?tr('Unlocked by finishing tasks. Next: {0} at {1} done ({2} to go).',tr(nx[1]),nx[2],nx[2]-S.peak):tr('Every colour is yours.');
-$('#sw').innerHTML=ACC.map(([k,n,at,l,d])=>{const open=at<=S.peak;return`<button data-ac="${k}" aria-pressed="${S.acc===k}"${open?'':' disabled'}><i style="background:${matchMedia('(prefers-color-scheme:dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark'?d:l}"></i>${tr(n)}${open?'':` <small class="mut">🔒 ${at}</small>`}</button>`}).join('');
-document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{S.acc=b.dataset.ac;setAcc();save();render()});
-const wk=ago(6),fmin=Math.round(S.log.filter(l=>l.d>=wk).reduce((a,l)=>a+(l.w||0),0)/60000);$('#s-focus').textContent=fmin+' min'}
+/* ---------- finishing, steps, undo ---------- */
+function finishTask(){addWork();const t=td(),task=S.q.shift();if(!task)return;const hh=new Date().getHours(),ctx={steps:(task.s||[]).length>=3&&task.s.every(o=>o.d),back:!!S.last&&S.last<=ago(3),early:hh<9,night:hh>=22},first=!S.done[t],
+p=10+(task.e==='h'?6:task.e==='m'?2:0)+Math.min(10,(task.s||[]).filter(o=>o.d).length*2)+((task.w||0)>=60000?5:0)+(first?5:0);
+S.undo={task,t,streak:S.streak,last:S.last,p};S.done[t]=(S.done[t]||0)+1;S.total++;S.pts+=p;if(inPlan(task))S.plan.dn.push(task.id);S.log.unshift({t:task.t,d:t,at:Date.now(),w:task.w||0,e:task.e,p});S.log=S.log.slice(0,2000);
+if(S.last!==t){S.streak=(S.last===ago(1)||S.last===ago(2))?S.streak+1:1;S.last=t}
+fin=false;clearEnd();reward(ctx,p);autoPick();save();burst();render()}
+function stepDone(){const x=S.q[0];if(!x)return;const s=x.s||[],i=s.findIndex(o=>!o.d);if(!s.length||i<0||i===s.length-1){if(i>=0)s[i].d=1;finishTask();return}
+s[i].d=1;S.pts+=2;save();toast(tr('Step done. Next one is ready.'));render()}
+const GENTLE=['Put aside for later. That is not failing, it will wait. 🌿','Fine. Something else fits better right now.','No guilt. It will be here when the moment is right.'];let gi=0;
+function skip(){if(S.q.length<2){toast(tr('This is your only task, so it stays. Even just the first tiny step counts.'));return}const t=S.q.shift();t.sk=(t.sk||0)+1;if(inPlan(t))S.q.splice(S.q.filter(inPlan).length,0,t);else S.q.push(t);autoPick(t.id);save();toast(tr(GENTLE[gi++%3]));render()}
+function pickNext(){if(S.q.length<2)return;if(end)stop();const on=planOn(),c=S.q.map((x,i)=>({x,i,s:score(x).s})).filter(o=>o.i>0&&(!on||inPlan(o.x))).sort((a,b)=>b.s-a.s)[0];if(!c)return;S.q.unshift(S.q.splice(c.i,1)[0]);setWhy(S.q[0]);save();render()}
+function lost(){if(!S.q.length)return;if(end)stop();const on=planOn(),pool=S.q.filter(x=>!on||inPlan(x)),sz=x=>(x.m||((x.s||[]).length?(x.s.filter(o=>!o.d).length)*3:15))+RANK[x.e]*2,b=pool.slice().sort((a,c)=>sz(a)-sz(c)||(a.c-c.c))[0];if(!b)return;
+S.q.unshift(S.q.splice(S.q.indexOf(b),1)[0]);let st=(b.s||[]).find(o=>!o.d);
+if(!st){b.s=libSteps(b.t).steps.slice(0,8).map(t=>({t,d:0}));st=b.s[0]}
+why={id:b.id,t:'Because it is the smallest one, an easy way in'};save();toast(tr('Start with just this: {0}',st.t));render()}
+function stuck(){const x=S.q[0],s=x&&x.s||[],i=s.findIndex(o=>!o.d);if(i<0)return;const o=s[i],lv=o.lv||0;if(lv>=3){toast(tr('This is already tiny. Just look at it for a moment, or put it aside. Both are fine.'));return}
+const b=o.src||o.t,m={t:smallerText(b,lv+1),d:0,lv:lv+1,src:b};if(lv)s[i]=m;else s.splice(i,0,m);save();toast(tr('Here is a smaller step.'));render()}
+function openAsst(title,e,m,due,forId){const x=forId&&S.q.find(o=>o.id===forId),have=x&&(x.s||[]).filter(o=>!o.d).map(o=>o.t),r=libSteps(title);asst={title,e,m,due,forId:forId||null,edit:!!(have&&have.length),name:have&&have.length?'':r.name,text:(have&&have.length?have:r.steps).join('\n')};tmenu=false;view!=='now'?show('now'):render();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{const t=$('#at');if(t)t.focus()},50)}
+function saveAsst(go){const a=asst,lines=$('#at').value.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,8).map(l=>l.slice(0,80));if(!lines.length){toast(tr('Write at least one step.'));return}
+const steps=lines.map(t=>({t,d:0}));
+if(a.forId){const x=S.q.find(o=>o.id===a.forId);if(x){const kept=(x.s||[]).filter(o=>o.d);x.s=kept.concat(steps).slice(0,12)}}
+else{const x=Object.assign(T(a.title,a.e,a.m,a.due),{s:steps});if(go){if(planOn()&&!S.plan.ids.includes(x.id))S.plan.ids.push(x.id);S.q.splice(end&&S.q.length?1:0,0,x);why=null}else S.q.push(x);const n=$('#n');if(n)n.value=''}
+S.asst=(S.asst||0)+1;asst=null;reward();save();render();toast(tr('Ready. One step at a time.'))}
 
-function hist(){const q=$('#hs').value.trim().toLowerCase(),L=S.log.filter(l=>!q||l.t.toLowerCase().includes(q)).slice(0,200);
-$('#hl').innerHTML=L.length?L.map(l=>`<li><span>${esc(l.t)}</span><small>${dshort(l.d)}${l.w>=60000?' · '+Math.round(l.w/60000)+' min':''}</small></li>`).join(''):`<li class="mut">${tr(q?'Nothing matches.':'Finished tasks will appear here.')}</li>`}
-$('#hs').oninput=hist;
-
-/* queue order: drag the handle, or use ▲▼ / arrow keys on the handle */
+/* ---------- other lists ---------- */
 function applyOrder(ids){const set=new Set(ids),f=S.q[0],m=ids.map(id=>S.q.find(x=>x.id===id)).filter(Boolean),rest=S.q.slice(1).filter(x=>!set.has(x.id));S.q=f?[f].concat(m,rest):m;save()}
-const domIds=()=>[...document.querySelectorAll('#q li[data-id]')].map(l=>l.dataset.id);
-function moveBy(id,d,sel){const o=domIds(),i=o.indexOf(id),j=i+d;if(i<0||j<0||j>=o.length)return;o.splice(j,0,o.splice(i,1)[0]);applyOrder(o);render();const b=document.querySelector(`#q li[data-id="${id}"] ${sel}`);if(b)b.focus()}
-function bindQueue(){document.querySelectorAll('#q [data-mv]').forEach(b=>b.onclick=()=>moveBy(b.closest('li').dataset.id,+b.dataset.mv,`[data-mv="${b.dataset.mv}"]`));
-document.querySelectorAll('#q [data-ee]').forEach(b=>b.onclick=()=>{editing=b.dataset.ee;render()});
-document.querySelectorAll('#q .hd').forEach(h=>{const li=h.closest('li');
+const domIds=()=>$$('#ql li[data-id]').map(l=>l.dataset.id);
+function moveBy(id,d,sel){const o=domIds(),i=o.indexOf(id),j=i+d;if(i<0||j<0||j>=o.length)return;o.splice(j,0,o.splice(i,1)[0]);applyOrder(o);render();const b=document.querySelector(`#ql li[data-id="${id}"] ${sel}`);if(b)b.focus()}
+function bindQueue(){$$('#ql .hd').forEach(h=>{const li=h.closest('li');
 h.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();moveBy(li.dataset.id,e.key==='ArrowUp'?-1:1,'.hd')}};
 h.onpointerdown=e=>{e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(x){}li.classList.add('drag');
 h.onpointermove=ev=>{const p=li.previousElementSibling,n=li.nextElementSibling;if(p&&p.dataset.id&&ev.clientY<p.getBoundingClientRect().top+p.offsetHeight/2)li.parentNode.insertBefore(li,p);else if(n&&n.dataset.id&&ev.clientY>n.getBoundingClientRect().top+n.offsetHeight/2)li.parentNode.insertBefore(n,li)};
 h.onpointerup=h.onpointercancel=()=>{h.onpointermove=h.onpointerup=h.onpointercancel=null;li.classList.remove('drag');applyOrder(domIds());render()}}})}
+const TPL={morning:['Morning routine','l',15,['Drink a glass of water','Take meds','Wash face, brush teeth','Get dressed','Eat something small','Look at today’s one thing']],leaving:['Leaving the house','l',5,['Keys','Phone and charger','Wallet or card','Meds, glasses','Bag packed','Lights and stove off','Lock the door']],bedtime:['Bedtime wind-down','l',15,['Phone on charge, away from bed','Clothes out for tomorrow','Brush teeth','Night meds','Water by the bed','Lights off, no screens']]};
+function moreStatic(){const v=$('#v-mo');v.innerHTML=`
+<details class="card" id="d-q" open><summary>${tr('Queue')} <span class="mut" id="qc"></span></summary><ol id="ql"></ol></details>
+<details class="card"><summary>${tr('Brain dump')}</summary><p class="mut">${tr('Everything in your head, one thing per line. Sort it out later.')}</p><form id="bf"><textarea id="bd" aria-label="${tr('Brain dump, one task per line')}" placeholder="${tr('Reply to Sam\nPay the bill\nWash up')}"></textarea><button class="p" type="submit" style="margin-top:10px;width:100%">${tr('Add all')}</button></form></details>
+<details class="card"><summary>${tr('Parking lot')} <span class="mut" id="pc"></span></summary><p class="mut">${tr('Distracting thought mid-task? Park it, deal with it later.')}</p><form id="pf" class="row" style="flex-wrap:nowrap"><input id="pn" maxlength="120" placeholder="${tr('Park a thought')}" aria-label="${tr('Parked thought')}"><button type="submit" style="flex:0 0 auto">${tr('Park')}</button></form><ul class="l" id="pl"></ul></details>
+<details class="card"><summary>${tr('Daily routines')} <span class="mut" id="rc"></span></summary><p class="mut">${tr('Added to the top of your queue every morning (meds, water, tidy-up).')}</p><form id="rf" class="ed"><input id="rn" maxlength="80" placeholder="${tr('e.g. Take meds')}" aria-label="${tr('New routine')}"><div class="row"><select id="rw" aria-label="${tr('Which days')}" style="flex:1"><option value="0">${tr('Every day')}</option><option value="1">${tr('Weekdays only')}</option></select><button type="submit" style="flex:0 0 auto">${tr('Add')}</button></div></form><ul class="l" id="rl"></ul></details>
+<details class="card"><summary>${tr('My goals')} <span class="mut" id="gc"></span></summary><p class="mut">${tr('Your own weekly goals, like a walk or reading. Tick them on the main screen. Missing a week is fine.')}</p><form id="gf" class="ed"><input id="gn" maxlength="60" placeholder="${tr('e.g. Go for a walk')}" aria-label="${tr('New goal')}"><div class="row"><select id="gp" aria-label="${tr('Times a week')}" style="flex:1">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}"${n===3?' selected':''}>${tr('{0}× a week',n)}</option>`).join('')}</select><button type="submit" style="flex:0 0 auto">${tr('Add')}</button></div></form><ul class="l" id="gl"></ul></details>
+<section class="card"><h2>${tr('Ready-made checklists')}</h2><p class="mut">${tr('One tap puts the whole checklist up as the current task.')}</p><div class="row"><button data-a="tp" data-k="morning">☀️ ${tr('Morning')}</button><button data-a="tp" data-k="leaving">🚪 ${tr('Leaving')}</button><button data-a="tp" data-k="bedtime">🌙 ${tr('Bedtime')}</button></div></section>`}
+function histStatic(){const v=$('#v-hi');v.innerHTML=`<section class="card"><h2>${tr('Finished tasks')}</h2><input id="hs" type="search" placeholder="${tr('Search history')}" aria-label="${tr('Search history')}"><ul class="l hist" id="hl"></ul></section><section class="card"><h2>${tr('Backup')}</h2><p class="mut">${tr('Everything stays in this browser. Save a copy now and then.')}</p><div class="row"><button data-a="ex">${tr('Download backup')}</button><button data-a="im">${tr('Restore backup')}</button><button data-a="cs">${tr('History as CSV')}</button></div><input type="file" id="fi" accept="application/json" hidden><p class="mut" id="msg" role="status"></p></section>`;$('#hs').oninput=hist;$('#fi').onchange=restore}
+function nowStatic(){$('#addf').innerHTML=`<form class="card" id="f"><label for="n"><b>${tr('Add a task')}</b></label><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="n" maxlength="120" placeholder="${tr('What needs doing?')}" required><button type="button" id="mic" aria-label="${tr('Say a task out loud')}" hidden style="flex:0 0 auto">🎤</button><button class="p" type="submit" style="flex:0 0 auto" aria-label="${tr('Add')}">＋</button></div>
+<button type="button" class="link" data-a="breakn" style="margin-top:2px">✨ ${tr('Break it into small steps')}</button>
+<details class="sec"><summary class="mut">${tr('Details (energy, time, due date)')}</summary><div class="ed"><div class="grid2"><select id="ne" aria-label="${tr('Energy it needs')}">${OPT_E('m')}</select><select id="nm" aria-label="${tr('Rough time')}">${OPT_M(0)}</select></div><label class="row mut" style="align-items:center;flex-wrap:nowrap"><span style="flex:0 0 auto">${tr('Due (optional)')}</span><input type="date" id="nd" style="flex:1"></label></div></details></form>`;voice()}
+function hist(){const q=($('#hs')||{value:''}).value.trim().toLowerCase(),L=S.log.filter(l=>!q||l.t.toLowerCase().includes(q)).slice(0,200);$('#hl').innerHTML=L.length?L.map(l=>`<li><span>${esc(l.t)}</span><small>${dshort(l.d)}${l.w>=60000?' · '+Math.round(l.w/60000)+' min':''}</small></li>`).join(''):`<li class="mut">${tr(q?'Nothing matches.':'Finished tasks will appear here.')}</li>`}
+function lists(){const on=planOn(),rest=S.q.slice(1),vis=on?rest.filter(inPlan):rest,hid=on?rest.filter(x=>!inPlan(x)):[];
+$('#qc').textContent=on?tr('({0} more today, {1} hidden)',vis.length,hid.length):'('+rest.length+')';
+const li=x=>editing===x.id?`<li data-id="${x.id}"><span></span>${editor(x)}</li>`:`<li data-id="${x.id}"><button class="hd" aria-label="${tr('Drag to reorder {0}, or use arrow keys',esc(x.t))}" title="${tr('Drag to reorder')}">⠿</button><div>${esc(x.t)} ${chip(x)}${(x.s||[]).length?`<span class="chip plain">🪜 ${(x.s||[]).filter(o=>o.d).length}/${x.s.length}</span>`:''}<div class="qb"><button data-a="mv" data-d="-1" aria-label="${tr('Move {0} up',esc(x.t))}">▲</button><button data-a="mv" data-d="1" aria-label="${tr('Move {0} down',esc(x.t))}">▼</button><button data-a="ee" data-id="${x.id}" aria-label="${tr('Edit {0}',esc(x.t))}">✎</button><button data-a="u" data-id="${x.id}" aria-label="${tr('Do {0} now',esc(x.t))}" title="${tr('Do it now')}">⬆</button><button data-a="d" data-id="${x.id}" aria-label="${tr('Remove {0}',esc(x.t))}">✕</button></div></div></li>`;
+$('#ql').innerHTML=(S.q[0]?`<li class="mut" style="list-style:none">${tr('Now: {0}',esc(S.q[0].t))}</li>`:`<li class="mut" style="list-style:none">${tr('Nothing waiting.')}</li>`)+vis.map(li).join('')+(hid.length?`<li class="mut" style="list-style:none">${showAll?tr('Not today:'):tr('Not planned for today: {0}.',hid.length)} <button class="sm" data-a="sh">${tr(showAll?'Hide them':'Show')}</button></li>`+(showAll?hid.map(li).join(''):''):'');
+bindQueue();
+$('#pc').textContent='('+S.park.length+')';$('#pl').innerHTML=S.park.map((t,i)=>`<li><span>${esc(t)}</span><span class="row" style="flex:0 0 auto;flex-wrap:nowrap"><button class="sm" data-a="pt" data-i="${i}">${tr('Make task')}</button><button class="sm" data-a="pd" data-i="${i}" aria-label="${tr('Delete parked thought')}">✕</button></span></li>`).join('');
+$('#rc').textContent='('+S.routines.length+')';$('#rl').innerHTML=S.routines.map((r,i)=>`<li><span>${esc(r.t)}${r.wd?` <span class="chip plain">${tr('Weekdays only')}</span>`:''}</span><button class="sm" data-a="rd" data-i="${i}" aria-label="${tr('Delete routine {0}',esc(r.t))}">✕</button></li>`).join('');
+$('#gc').textContent='('+S.goals.length+')';$('#gl').innerHTML=S.goals.map((g,i)=>`<li><span>🎯 ${esc(g.t)} <span class="chip plain">${tr('{0}× a week',g.per)}</span></span><button class="sm" data-a="gd" data-i="${i}" aria-label="${tr('Delete goal {0}',esc(g.t))}">✕</button></li>`).join('')}
 
-function render(){setAcc();routinesToday();rollDue();orderPlan();try{sndSync()}catch(e){}if(view==='now'){cur();planCard()}if(view==='st')stats();if(view==='hi')hist();
-$('#tally').textContent=tr('{0} done today · {1}🔥 streak',S.done[td()]||0,S.streak);
-document.querySelectorAll('[data-en]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.en===S.en));
-$('#undo').innerHTML=S.undo?`<button id="ub">${tr('↩ Undo “{0}” done',esc(S.undo.task.t.slice(0,30)))}</button>`:'';
-if($('#ub'))$('#ub').onclick=()=>{const u=S.undo;if(end)stop();S.q.unshift(u.task);S.done[u.t]=Math.max(0,(S.done[u.t]||1)-1);S.log.shift();S.total=Math.max(0,S.total-1);S.streak=u.streak;S.last=u.last;if(S.plan&&S.plan.dn)S.plan.dn=S.plan.dn.filter(i=>i!==u.task.id);S.undo=null;save();render()};
-const on=planOn(),rest=S.q.slice(1),vis=on?rest.filter(inPlan):rest,hid=on?rest.filter(x=>!inPlan(x)):[];
-$('#qc').textContent=on?tr('Queue ({0} more today, {1} hidden)',vis.length,hid.length):tr('Queue ({0} waiting)',rest.length);
-const li=x=>editing===x.id?`<li data-id="${x.id}"><span></span>${editor(x)}</li>`:`<li data-id="${x.id}"><button class="hd" aria-label="${tr('Drag to reorder {0}, or use arrow keys',esc(x.t))}" title="${tr('Drag to reorder')}">⠿</button><div>${esc(x.t)} ${chip(x)}<div class="qb"><button data-mv="-1" aria-label="${tr('Move {0} up',esc(x.t))}">▲</button><button data-mv="1" aria-label="${tr('Move {0} down',esc(x.t))}">▼</button><button data-ee="${x.id}" aria-label="${tr('Edit {0}',esc(x.t))}">✎</button><button data-u="${x.id}" aria-label="${tr('Do {0} now',esc(x.t))}" title="${tr('Do it now')}">⬆</button><button data-d="${x.id}" aria-label="${tr('Remove {0}',esc(x.t))}">✕</button></div></div></li>`;
-$('#q').innerHTML=vis.map(li).join('')+(hid.length?`<li class="mut" style="list-style:none">${showAll?tr('Not today:'):tr('Not planned for today: {0}.',hid.length)} <button class="sm" id="sh">${tr(showAll?'Hide them':'Show')}</button></li>`+(showAll?hid.map(li).join(''):''):'');
-if($('#sh'))$('#sh').onclick=()=>{showAll=!showAll;render()};
-bindEditor();bindQueue();
-$('#pc').textContent=tr('Parking lot ({0})',S.park.length);
-$('#pl').innerHTML=S.park.map((t,i)=>`<li>${esc(t)} <button data-pt="${i}">${tr('Make task')}</button> <button data-pd="${i}" aria-label="${tr('Delete parked thought')}">✕</button></li>`).join('');
-$('#rc').textContent=tr('Daily routines ({0})',S.routines.length);
-$('#rl').innerHTML=S.routines.map((r,i)=>`<li>${esc(r.t)} <button data-rd="${i}" aria-label="${tr('Delete routine {0}',esc(r.t))}">✕</button></li>`).join('');
-const qi=id=>S.q.findIndex(x=>x.id===id);
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.q.splice(qi(b.dataset.d),1);save();render()});
-document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(end)stop();const x=S.q.splice(qi(b.dataset.u),1)[0];if(planOn()&&!S.plan.ids.includes(x.id))S.plan.ids.push(x.id);S.q.unshift(x);save();render()});
-document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{S.q.push(T(S.park.splice(+b.dataset.pt,1)[0]));save();render()});
-document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{S.park.splice(+b.dataset.pd,1);save();render()});
-document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{S.routines.splice(+b.dataset.rd,1);save();render()})}
+/* ---------- progress ---------- */
+function stats(){const v=$('#v-st'),n=S.done[td()]||0,goal=Math.max(3,n),p=n/goal,R=48,C=2*Math.PI*R,cs=curStreak(),lv=Math.floor(S.pts/100)+1,lp=S.pts%100,ad7=activeDays(7),ad30=activeDays(30);
+const d7=Array.from({length:7},(_,i)=>ago(6-i)),v7=d7.map(d=>S.done[d]||0),mx=Math.max(1,...v7),h=Array.from({length:35},(_,i)=>ago(34-i)),hm=Math.max(1,...h.map(d=>S.done[d]||0));
+const hh=hrs(),hx=Math.max(1,...hh),bh=bestH(),wk=ago(6),fmin=Math.round(S.log.filter(l=>l.d>=wk).reduce((a,l)=>a+(l.w||0),0)/60000);
+const nx=ACC.find(a=>a[2]>S.peak),reg=ad7>=5?'You are showing up almost every day. That is what builds a habit.':ad7>=3?'You keep coming back. Regular beats perfect.':ad7>=1?'Every day with one finished task counts. You are on your way.':'A fresh day is a fresh start. One small task is enough.';
+const mood7=d7.map(d=>{const c=S.checks.filter(k=>k.d===d&&k.mo);return c.length?Math.round(c.reduce((a,k)=>a+k.mo,0)/c.length):0});
+v.innerHTML=`<section class="card lvl"><div class="row" style="align-items:flex-end;justify-content:space-between;flex-wrap:nowrap"><div><div class="mut">${tr('Level')}</div><div class="big">${lv}</div></div><div style="text-align:right"><div class="big" style="font-size:1.7rem">${S.pts} ⭐</div><div class="mut">${tr('points')}</div></div></div><div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lp}" aria-label="${tr('Progress to next level')}"><i style="width:${lp}%"></i></div><div class="mut">${tr('{0} points to level {1}',100-lp,lv+1)}</div></section>
+<section class="card"><h2>${tr('Today')}</h2><div class="grid2" style="align-items:center"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${tr('{0} of {1} tasks done today',n,goal)}"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--h0)" stroke-width="13"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--ac)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .8s"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="var(--fg)">${n}/${goal}</text></svg><div><div class="big">${cs}🔥</div><div class="mut">${tr('day streak')}</div><div class="mut" style="margin-top:6px">${tr('One missed day never breaks it.')}</div></div></div>${!cs&&S.total?`<p class="soft">${tr('A new streak starts with any one task. 🌱')}</p>`:''}</section>
+<section class="card"><h2>${tr('Regularity')}</h2><div class="grid2"><div class="stat"><b>${ad7}/7</b><span class="mut">${tr('active days this week')}</span></div><div class="stat"><b>${ad30}</b><span class="mut">${tr('active days in 30')}</span></div></div><p style="margin:12px 0 0">${tr(reg)}</p><div class="heat" aria-hidden="true">${h.map(d=>{const x=S.done[d]||0;return`<i title="${d}: ${x}" style="${x?`background:color-mix(in srgb,var(--ac) ${25+x/hm*75}%,var(--h0))`:''}"></i>`}).join('')}</div></section>
+<section class="card"><h2>${tr('Last 7 days: {0} done',v7.reduce((a,b)=>a+b,0))}</h2><div class="bars">${v7.map((x,i)=>`<div class="bar" style="height:${Math.max(4,x/mx*100)}%;${i===6?'':'opacity:.6'}" title="${d7[i]}: ${x}"><b>${x||''}</b></div>`).join('')}</div><div class="bl">${d7.map(d=>`<span>${new Date(d+'T12:00').toLocaleDateString(LOC(),{weekday:'short'})}</span>`).join('')}</div></section>
+<section class="card"><h2>${tr('Your best hours')}</h2>${bh.length?`<p style="margin:0">${tr('You finish most tasks around: {0}.',bh.map(x=>hr(x)+'–'+hr((x+1)%24)).join(', '))}</p>`:`<p class="mut" style="margin:0">${tr('Finish a few more tasks and I will learn when you work best.')}</p>`}<div class="hrs" aria-hidden="true">${hh.map((x,i)=>`<i class="${bh.includes(i)?'b':''}" style="height:${Math.max(5,x/hx*100)}%" title="${hr(i)}: ${x}"></i>`).join('')}</div><div class="hrl" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></section>
+<section class="card"><h2>${tr('Mood, last 7 days')}</h2>${S.checks.length?'':`<p class="mut" style="margin:0">${tr('Note your mood on the main screen to see it here.')}</p>`}<div class="moods">${mood7.map((m,i)=>`<div><span>${m?MOODS[m-1]:'·'}</span><small>${new Date(d7[i]+'T12:00').toLocaleDateString(LOC(),{weekday:'short'})}</small></div>`).join('')}</div></section>
+<section class="card">${weekHTML(weekStats(0),weekStats(1),tr('Your week'))}</section>
+<section class="card"><h2>${tr('Focus time')}</h2><div class="grid2"><div class="stat"><b>${fmin} min</b><span class="mut">${tr('in sprints, this week')}</span></div><div class="stat"><b>${S.total}</b><span class="mut">${tr('tasks done, all time')}</span></div></div></section>
+<section class="card"><h2>${tr('Badges')}</h2><p class="mut">${tr('Little milestones. Nothing here can be lost.')}</p><ul class="bdg">${BADGES.map(b=>`<li class="${S.badges[b[0]]?'':'lk'}"><span class="em" aria-hidden="true">${S.badges[b[0]]?b[1]:'○'}</span><b>${tr(b[2])}</b><small>${S.badges[b[0]]?dshort(S.badges[b[0]]):tr(b[3])}</small></li>`).join('')}</ul></section>
+<section class="card"><h2>${tr('Colours')}</h2><p class="mut">${nx?tr('Unlocked by finishing tasks. Next: {0} at {1} done ({2} to go).',tr(nx[1]),nx[2],nx[2]-S.peak):tr('Every colour is yours.')}</p><div class="sw" role="group" aria-label="${tr('App colour')}">${ACC.map(([k,nm,at,l,d])=>{const open=at<=S.peak;return`<button data-a="ac" data-k="${k}" aria-pressed="${S.acc===k}"${open?'':' disabled'}><i style="background:${dark()?d:l}"></i>${tr(nm)}${open?'':` <small class="mut">🔒 ${at}</small>`}</button>`}).join('')}</div></section>`}
 
-const msg=t=>{$('#msg').textContent=t};
+/* ---------- main render ---------- */
+function render(){setAcc();routinesToday();rollDue();orderPlan();try{sndSync()}catch(e){}
+const cs=curStreak();$('#pillv').textContent=(cs?cs+'🔥 · ':'')+S.pts+' ⭐';
+if(view==='now'){cur();planCard();weekCard();chk();const u=S.undo;$('#undo').innerHTML=u?`<button class="sm" data-a="undo" style="margin-top:6px">${tr('↩ Undo “{0}” done',esc(u.task.t.slice(0,30)))}</button>`:''}
+if(view==='st')stats();if(view==='hi')hist();if(view==='mo')lists();
+if(!$('#menu').hidden)$('#menu').innerHTML=menuHTML()}
+
+/* ---------- all clicks in one place ---------- */
+const nopt=()=>({e:$('#ne').value,m:$('#nm').value,due:$('#nd').value});
+const ACT={
+start:()=>startSprint(),done:()=>stepDone(),skip,lost,stuck,
+tm:()=>{tmenu=!tmenu;render()},
+stop:()=>{stop();render()},more:()=>startSprint(),keep:()=>{fin=false;render()},brk:()=>startSprint(5,true),
+asst:()=>{const x=S.q[0];if(x)openAsst(x.t,x.e,x.m,x.due,x.id)},
+edit:()=>{editing=S.q[0]&&S.q[0].id;tmenu=false;render()},
+pick:()=>{tmenu=false;pickNext()},finish:()=>{tmenu=false;finishTask()},
+park:()=>{if(S.q[0]){S.park.push(S.q.shift().t);tmenu=false;autoPick();save();toast(tr('Parked. It is safe in the parking lot (More).'));render()}},
+del:()=>{if(S.q[0]){if(end)stop();S.q.shift();tmenu=false;autoPick();save();render()}},
+asave:()=>saveAsst(true),aq:()=>saveAsst(false),acancel:()=>{asst=null;render()},
+breakn:()=>{const v=$('#n').value.trim();if(!v){toast(tr('Type what you want to do first, then I will split it up.'));$('#n').focus();return}const o=nopt();openAsst(v,o.e,o.m,o.due,null)},
+focus:()=>{setF(!isF());menuOpen(false)},theme:()=>{const d=document.documentElement;d.dataset.theme=dark()?'light':'dark';ls('ot-th',d.dataset.theme);menuOpen(false);render()},
+lang:()=>{LANG=LANG==='pl'?'en':'pl';ls('ot-lang',LANG);menuOpen(false);applyLang()},
+plan:()=>{menuOpen(false);if(view!=='now')show('now');choosing=S.q.slice(0,1).map(x=>x.id);render();scrollTo({top:0})},
+autotog:()=>{S.auto=S.auto?0:1;save();render()},
+sp:()=>{SP=SP===10?25:SP===25?5:10;ls('ot-sp',SP);render()},
+ch:b=>{const id=b.dataset.id,i=choosing.indexOf(id);if(i>=0)choosing.splice(i,1);else if(choosing.length<3)choosing.push(id);render();const nb=document.querySelector(`[data-a="ch"][data-id="${id}"]`);if(nb)nb.focus()},
+pls:()=>{if(end&&S.q[0]&&!choosing.includes(S.q[0].id))stop();S.plan={d:td(),ids:choosing.slice(),dn:[]};choosing=null;showAll=false;orderPlan();save();render()},plc:()=>{choosing=null;render()},
+plh:()=>{choosing=S.plan.ids.filter(id=>S.q.some(x=>x.id===id));render()},ple:()=>{S.plan=null;save();render()},pm:()=>{choosing=[];render()},
+en:b=>{S.en=b.dataset.k;logCheck({en:S.en});save();autoPick();render()},
+mood:b=>{logCheck({mo:+b.dataset.k,en:S.en});reward();save();render()},
+tl:b=>{S.tl=+b.dataset.k;S.tld=td();save();autoPick();render()},
+gt:b=>{const g=S.goals.find(o=>o.id===b.dataset.id);if(!g)return;g.ticks=g.ticks||{};if(g.ticks[td()])delete g.ticks[td()];else{g.ticks[td()]=1;const t=goalTicks(g);toast(t>=g.per?tr('Goal reached this week: {0} 🎯',g.t):'🎯 '+g.t+' '+t+'/'+g.per);reward()}save();render()},
+wkok:()=>{S.wkSeen=sunKey();save();render()},
+undo:()=>{const u=S.undo;if(!u)return;if(end)stop();S.q.unshift(u.task);S.done[u.t]=Math.max(0,(S.done[u.t]||1)-1);S.log.shift();S.total=Math.max(0,S.total-1);S.pts=Math.max(0,S.pts-(u.p||0));S.streak=u.streak;S.last=u.last;if(S.plan&&S.plan.dn)S.plan.dn=S.plan.dn.filter(i=>i!==u.task.id);S.undo=null;why=null;save();render()},
+mv:b=>moveBy(b.closest('li').dataset.id,+b.dataset.d,`[data-d="${b.dataset.d}"]`),ee:b=>{editing=b.dataset.id;render()},
+u:b=>{if(end)stop();const i=S.q.findIndex(x=>x.id===b.dataset.id),x=S.q.splice(i,1)[0];if(planOn()&&!S.plan.ids.includes(x.id))S.plan.ids.push(x.id);S.q.unshift(x);why=null;save();render()},
+d:b=>{S.q.splice(S.q.findIndex(x=>x.id===b.dataset.id),1);save();render()},sh:()=>{showAll=!showAll;render()},
+pt:b=>{S.q.push(T(S.park.splice(+b.dataset.i,1)[0]));save();render()},pd:b=>{S.park.splice(+b.dataset.i,1);save();render()},rd:b=>{S.routines.splice(+b.dataset.i,1);save();render()},gd:b=>{S.goals.splice(+b.dataset.i,1);save();render()},
+tp:b=>{const [t0,e,m,st0]=TPL[b.dataset.k],t=tr(t0),st=st0.map(v=>tr(v)),i=S.q.findIndex(x=>x.t===t),x=i>=0?S.q.splice(i,1)[0]:Object.assign(T(t,e,m),{s:st.map(v=>({t:v,d:0}))});if(planOn()&&!S.plan.ids.includes(x.id))S.plan.ids.push(x.id);S.q.splice(end&&S.q.length?1:0,0,x);why=null;save();show('now');toast(end?tr('{0} is next, after this sprint.',t):tr('{0} is up now.',t))},
+ac:b=>{S.acc=b.dataset.k;setAcc();save();render()},
+ex:()=>{dl('one-thing-backup.json',JSON.stringify(S),'application/json');msg(tr('Backup downloaded.'))},
+cs:()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';dl('one-thing-history.csv','date,task,energy,focus_minutes\n'+S.log.map(l=>[l.d,q(l.t),l.e||'',Math.round((l.w||0)/60000)].join(',')).join('\n'),'text/csv');msg(tr('History downloaded.'))},
+im:()=>$('#fi').click()};
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
 const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
-$('#ex').onclick=()=>{dl('one-thing-backup.json',JSON.stringify(S),'application/json');msg(tr('Backup downloaded.'))};
-$('#cs').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';dl('one-thing-history.csv','date,task,energy,focus_minutes\n'+S.log.map(l=>[l.d,q(l.t),l.e||'',Math.round((l.w||0)/60000)].join(',')).join('\n'),'text/csv');msg(tr('History downloaded.'))};
-$('#im').onclick=()=>$('#fi').click();
-$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(Array.isArray(o.q)&&Array.isArray(o.park)){S=fix(o);save();render();msg(tr('Backup restored.'))}else msg(tr('That file is not a One Thing backup.'))}catch(x){msg(tr('That file is not a One Thing backup.'))}});e.target.value=''};
+function restore(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(Array.isArray(o.q)&&Array.isArray(o.park)){S=fix(o);if(S.seen==null)S.seen=1;save();render();msg(tr('Backup restored.'))}else msg(tr('That file is not a One Thing backup.'))}catch(x){msg(tr('That file is not a One Thing backup.'))}});e.target.value=''}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest('.hr'))menuOpen(false);
+const sn=t.closest('[data-snd]');if(sn){SND.k=sn.dataset.snd;ls('ot-snd',JSON.stringify(SND));render();return}
+const v=t.closest('#nav [data-v]');if(v){show(v.dataset.v);return}
+if(t.closest('#pill')){show('st');return}
+if(t.closest('#mn')){menuOpen($('#menu').hidden);return}
+const b=t.closest('[data-a]');if(b&&ACT[b.dataset.a]){ACT[b.dataset.a](b,e)}
+if(t.closest('[data-ec]')){editing=null;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='at'&&asst)asst.text=e.target.value;if(e.target.id==='vol'){SND.v=+e.target.value;ls('ot-snd',JSON.stringify(SND));if(A.g&&A.c)A.g.gain.setTargetAtTime(SND.v*.6,A.c.currentTime,.1)}});
+document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
+if(f.id==='f'){const v=$('#n').value.trim();if(!v)return;S.q.push(T(v,$('#ne').value,$('#nm').value,$('#nd').value));$('#n').value='';$('#nd').value='';if(!S.q[1]&&!end)why=null;save();render();toast(planOn()?tr('Saved for later. Today stays small.'):tr('Added.'))}
+else if(f.id==='bf'){$('#bd').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>S.q.push(T(x)));$('#bd').value='';save();render()}
+else if(f.id==='pf'){const v=$('#pn').value.trim();if(v){S.park.push(v.slice(0,120));$('#pn').value='';save();render()}}
+else if(f.id==='rf'){const v=$('#rn').value.trim();if(!v)return;S.routines.push({id:uid(),t:v.slice(0,80),e:'l',wd:$('#rw').value==='1'?1:0});if(!S.q.some(x=>x.t===v))S.q.unshift(Object.assign(T(v,'l'),{r:1}));$('#rn').value='';save();render()}
+else if(f.id==='gf'){const v=$('#gn').value.trim();if(!v)return;S.goals.push({id:uid(),t:v.slice(0,60),per:+$('#gp').value||3,ticks:{}});$('#gn').value='';save();render()}
+else if(f.dataset.ef){const x=S.q.find(o=>o.id===f.dataset.ef),v=f.t.value.trim();if(x&&v){x.t=v.slice(0,120);x.e=f.e.value;x.m=+f.m.value||0;if(f.due.value)x.due=f.due.value;else delete x.due}editing=null;save();render()}});
+function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#mic');if(R&&mic){mic.hidden=false;mic.onclick=()=>{try{const r=new R();r.lang=LANG==='pl'?'pl-PL':(navigator.language||'en-GB');r.interimResults=false;mic.setAttribute('aria-pressed','true');r.onresult=e=>{$('#n').value=e.results[0][0].transcript.slice(0,120);$('#n').focus()};r.onend=()=>mic.setAttribute('aria-pressed','false');r.start()}catch(e){mic.setAttribute('aria-pressed','false')}}}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#menu').hidden){menuOpen(false);$('#mn').focus();return}if(!S.seen&&$('#wsk'))$('#wsk').click();return}
+if(!S.seen||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!$('#menu').hidden)return;const k=e.key.toLowerCase();if(k==='f'){ACT.focus();return}
+if(view!=='now'||asst||!S.q[0]||editing)return;if(k==='p'){e.preventDefault();pickNext();return}if(k==='e'){e.preventDefault();ACT.edit();return}const m={d:'done',s:'start',n:'skip'}[k];if(m&&document.querySelector(`#cur [data-a="${m}"]`)){e.preventDefault();ACT[m]()}});
+if(ls('ot-fm')==='1')document.body.classList.add('focus');
 
-/* voice capture: say the task, it lands in the box */
-{const R=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#mic');if(R){mic.hidden=false;mic.onclick=()=>{try{const r=new R();r.lang=LANG==='pl'?'pl-PL':(navigator.language||'en-GB');r.interimResults=false;mic.setAttribute('aria-pressed','true');r.onresult=e=>{$('#n').value=e.results[0][0].transcript.slice(0,120);$('#n').focus()};r.onend=()=>mic.setAttribute('aria-pressed','false');r.start()}catch(e){mic.setAttribute('aria-pressed','false')}}}}
-/* keyboard: d done, s sprint, n not now, p pick, f focus */
-document.addEventListener('keydown',e=>{if(!S.seen||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k={d:'#dn',s:'#st',n:'#sk',p:'#pk',e:'#ed'}[e.key.toLowerCase()];if(e.key.toLowerCase()==='f'){fm.click();return}if(k&&view==='now'&&$(k)){e.preventDefault();$(k).click()}});
-try{if(localStorage.getItem('ot-fm')==='1')setF(true)}catch(e){}
-/* first visit: three short screens, skippable, optional example tasks */
-const WEL=[['🎯','One thing at a time','You only see the task in front of you. Everything else waits quietly in the queue.'],['🔋','Match your energy','Tell the app how you feel today. “Pick for me” finds something that fits, and “Too big” breaks a task into steps.'],['⏱','Short sprints, no guilt','Start a 10-minute sprint, with soft rain in the background if you like. Missed something? It just moves to today. No red marks.']];
+/* ---------- welcome ---------- */
+const WEL=[['🎯','One thing at a time','You only see the task in front of you. Everything else waits quietly out of sight.'],['✨','Big task? Let it be tiny','Type something like “clean the flat” and the helper splits it into small steps. You see one step at a time, and “I am stuck” gives you a smaller one.'],['🌿','Gentle by design','No red marks, no guilt. “Not now” is always fine, and a missed day never breaks your streak.']];
 let wstep=0;
-function welcome(){const w=$('#wel');if(S.seen){w.hidden=true;$('main').inert=false;return}w.hidden=false;$('main').inert=true;const [em,h,p]=WEL[wstep],last=wstep===2;
-w.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="mut">${tr('Step {0} of 3',wstep+1)} <span class="dots" aria-hidden="true">${'●'.repeat(wstep+1)+'○'.repeat(2-wstep)}</span></span><span class="row" style="flex:0 0 auto"><button class="sm" id="wl" lang="${LANG==='pl'?'en':'pl'}">${LANG==='pl'?'EN':'PL'}</button><button class="sm" id="wsk">${tr('Skip')}</button></span></div>
-<p class="em" aria-hidden="true" style="margin:18px 0 6px">${em}</p><h2 id="wel-h" style="font-size:1.5rem">${tr(h)}</h2><p>${tr(p)}</p>
-${last?`<div class="row" style="margin-top:14px"><button class="p" id="wex">${tr('Start with examples')}</button><button id="wem">${tr('Start empty')}</button></div>`:`<div class="row" style="margin-top:14px">${wstep?`<button id="wbk">${tr('Back')}</button>`:''}<button class="p" id="wnx">${tr('Next')}</button></div>`}</section>`;
-const end0=ex=>{S.seen=1;if(ex){[['Drink a glass of water','l',5],['Reply to one message','m',5],['Tidy the desk for 10 minutes','l',15,['Clear the cups','Bin the paper','Wipe the surface']],['Plan tomorrow in 3 lines','m',15]].forEach(([t,e,m,st])=>S.q.push(Object.assign(T(tr(t),e,m),st?{s:st.map(v=>({t:tr(v),d:0}))}:{})))}save();welcome();render();setTimeout(()=>{const b=$('#dn')||$('#n');if(b)b.focus()},0)};
+function welcome(){const w=$('#wel');if(S.seen){w.hidden=true;$('main').inert=false;$('#nav').inert=false;return}w.hidden=false;$('main').inert=true;$('#nav').inert=true;const [em,h,p]=WEL[wstep],last=wstep===2;
+w.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="mut">${tr('Step {0} of {1}',wstep+1,3)} <span class="dots" aria-hidden="true">${'●'.repeat(wstep+1)+'○'.repeat(2-wstep)}</span></span><span class="row" style="flex:0 0 auto"><button class="sm" id="wl" lang="${LANG==='pl'?'en':'pl'}">${LANG==='pl'?'EN':'PL'}</button><button class="sm" id="wsk">${tr('Skip')}</button></span></div>
+<p class="em" aria-hidden="true" style="margin:22px 0 8px">${em}</p><h2 id="wel-h" style="font-size:1.6rem">${tr(h)}</h2><p>${tr(p)}</p>
+${last?`<div class="row" style="margin-top:16px"><button class="p" id="wex">${tr('Start with examples')}</button><button id="wem">${tr('Start empty')}</button></div>`:`<div class="row" style="margin-top:16px">${wstep?`<button id="wbk">${tr('Back')}</button>`:''}<button class="p" id="wnx">${tr('Next')}</button></div>`}</section>`;
+const end0=ex=>{S.seen=1;if(ex){[['Drink a glass of water','l',5],['Reply to one message','m',5],['Tidy the desk for 10 minutes','l',15,['Clear the cups','Bin the paper','Wipe the surface']],['Plan tomorrow in 3 lines','m',15]].forEach(([t,e,m,st])=>S.q.push(Object.assign(T(tr(t),e,m),st?{s:st.map(v=>({t:tr(v),d:0}))}:{})))}save();welcome();render();setTimeout(()=>{const b=$('#cur [data-a="start"]')||$('#n');if(b)b.focus()},0)};
 $('#wsk').onclick=()=>end0(false);if($('#wnx'))$('#wnx').onclick=()=>{wstep++;welcome()};if($('#wbk'))$('#wbk').onclick=()=>{wstep--;welcome()};
 if($('#wex'))$('#wex').onclick=()=>end0(true);if($('#wem'))$('#wem').onclick=()=>end0(false);
-$('#wl').onclick=()=>{$('#lg').click();welcome()};
+$('#wl').onclick=()=>{LANG=LANG==='pl'?'en':'pl';ls('ot-lang',LANG);applyLang()};
 const f=$('#wnx')||$('#wex');if(f)f.focus()}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.seen&&$('#wsk'))$('#wsk').click()},true);
-/* language switch: static texts remembered once, then translated on every switch */
-const DYN=new Set(['tally','qc','pc','rc','wk-h','s-today','s-streak','s-focus','s-total','msg','acc-h','toast','lg']);
-const ST=[...document.querySelectorAll('body *')].filter(e=>!e.children.length&&!DYN.has(e.id)&&!e.closest('#cur,#plan,#undo,#q,#pl,#rl,#bars,#bl,#heat,#bdg,#sw,#hl,#ring,#toast')&&/[A-Za-z]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)).map(e=>[e,e.textContent]);
-const SA=[];document.querySelectorAll('body [placeholder],body [aria-label],body [title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{if(e.hasAttribute(a)&&e.id!=='lg'&&!e.closest('#cur,#plan,#undo,#q,#pl,#rl,#bars,#bl,#heat,#bdg,#sw,#hl,#ring,#toast'))SA.push([e,a,e.getAttribute(a)])}));
-function applyLang(){document.documentElement.lang=LANG;ST.forEach(([e,k])=>e.textContent=tr(k));SA.forEach(([e,a,k])=>e.setAttribute(a,tr(k)));
-const lg=$('#lg');lg.textContent=LANG==='pl'?'EN':'PL';lg.lang=LANG==='pl'?'en':'pl';lg.setAttribute('aria-label',LANG==='pl'?'Switch to English':'Przełącz na polski');lg.title=lg.getAttribute('aria-label')}
-$('#lg').onclick=()=>{LANG=LANG==='pl'?'en':'pl';try{localStorage.setItem('ot-lang',LANG)}catch(e){}applyLang();render()};
-applyLang();welcome();
+
+function applyLang(){document.documentElement.lang=LANG;
+$('#nav').innerHTML=[['now','🎯','Now'],['st','📈','Progress'],['hi','📜','History'],['mo','☰','More']].map(([k,i,l])=>`<button class="nvb" data-v="${k}" aria-pressed="${view===k}"><span aria-hidden="true">${i}</span>${tr(l)}</button>`).join('');
+$('#pill').setAttribute('aria-label',tr('Progress'));$('#mn').setAttribute('aria-label',tr('Menu'));
+nowStatic();moreStatic();histStatic();welcome();render()}
+applyLang();
 BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[4]())S.badges[b[0]]=td()});save();
 if(end){if(end>Date.now())run();else{const brk=!S.ss;addWork();clearEnd();fin=!brk;save()}}
+if(S.q[0]&&S.auto)setWhy(S.q[0]);
 render();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
