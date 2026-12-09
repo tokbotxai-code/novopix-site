@@ -1,0 +1,4 @@
+# One Thing needs the microphone for voice tasks (only this folder).
+<IfModule mod_headers.c>
+Header set Permissions-Policy "camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
+</IfModule>
