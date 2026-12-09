@@ -48,7 +48,7 @@ textarea{min-height:96px;resize:vertical}
 .parent{font-size:.95rem;color:var(--mut);margin:.5em 0 0;overflow-wrap:anywhere}
 .chip{display:inline-block;font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 11px;background:color-mix(in srgb,currentColor 12%,transparent);margin:0 6px 4px 0;white-space:nowrap}
 .e-l{color:var(--lo)}.e-m{color:var(--me)}.e-h{color:var(--hi)}.due{color:var(--lo)}.chip.plain{color:var(--mut)}
-.start{width:100%;min-height:82px;margin:12px 0 10px;border-radius:26px;font-size:1.6rem;font-weight:800;letter-spacing:-.01em;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,var(--end)));color:var(--on);box-shadow:0 14px 34px color-mix(in srgb,var(--ac) 42%,transparent);display:flex;align-items:center;justify-content:center;gap:12px;animation:breathe 3.6s ease-in-out infinite}
+.start{width:100%;min-height:82px;margin:12px 0 10px;border-radius:26px;font-size:1.6rem;font-weight:800;letter-spacing:-.01em;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,var(--end)));color:var(--on);box-shadow:0 14px 34px color-mix(in srgb,var(--ac) 42%,transparent);display:flex;align-items:center;justify-content:center;gap:12px;animation:breathe 3.6s ease-in-out 3}
 .start small{font-size:.9rem;font-weight:650;opacity:.85}.start:hover{filter:brightness(1.07);box-shadow:0 18px 40px color-mix(in srgb,var(--ac) 52%,transparent)}
 .start.fin{animation:none}
 @keyframes breathe{50%{box-shadow:0 18px 46px color-mix(in srgb,var(--ac) 58%,transparent);transform:scale(1.012)}}
@@ -246,7 +246,7 @@ const BADGES=[['first','🌱','First one done','Finish any task',()=>S.total>=1]
 ['five','✋','Five in a day','Finish 5 in one day',()=>(S.done[td()]||0)>=5],['sprint','⏱','First sprint','Let a sprint timer run out',()=>S.sprints>=1],['hour','🧠','Focus hour','60 min in sprints, all time',()=>focusMin()>=60],
 ['steps','🪜','Step by step','Finish a task by doing all its steps',c=>c&&c.steps],['asst','✨','Small pieces','Break a task into steps with the helper',()=>S.asst>=1],['streak','🔥','Three days running','A 3-day streak',()=>curStreak()>=3],['week','📅','Regular week','Finish something on 4 days of one week',()=>activeDays(7)>=4],['days','🗓','Seven active days','Finish something on 7 different days',()=>Object.keys(S.done).filter(d=>S.done[d]>0).length>=7],
 ['back','👋','Welcome back','Come back after a few days off',c=>c&&c.back],['early','🌅','Early bird','Finish something before 9am',c=>c&&c.early],['night','🌙','Night owl','Finish something after 10pm',c=>c&&c.night],['mood','💬','Checking in','Note how you feel 5 times',()=>S.checks.length>=5],['goal','🎯','Goal reached','Reach a weekly goal',()=>S.goals.some(g=>goalTicks(g)>=g.per)]];
-let toastT=0;const toast=t=>{const el=$('#toast');el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=''},3800)};
+let toastT=0;const toast=t=>{const el=$('#toast');el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=''},2400)};document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('[data-v]')){clearTimeout(toastT);$('#toast').textContent=''}},true);
 function reward(c,p){const was=S.peak;S.peak=Math.max(S.peak,S.total);const got=[];BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[4](c)){S.badges[b[0]]=td();got.push(b[1]+' '+tr(b[2]))}});
 const nu=ACC.filter(a=>a[2]>was&&a[2]<=S.peak).map(a=>tr(a[1]));const parts=[p?'+'+p+' ⭐':'',got.length?tr('New badge: {0}',got.join(', ')):'',nu.length?tr('New colour unlocked: {0} (see Progress)',nu.join(', ')):''].filter(Boolean);if(parts.length)toast(parts.join(' · '))}
 
@@ -360,9 +360,9 @@ fin=false;clearEnd();reward(ctx,p);autoPick();save();burst();render()}
 function stepDone(){const x=S.q[0];if(!x)return;const s=x.s||[],i=s.findIndex(o=>!o.d);if(!s.length||i<0||i===s.length-1){if(i>=0)s[i].d=1;finishTask();return}
 s[i].d=1;S.pts+=2;save();toast(tr('Step done. Next one is ready.'));render()}
 const GENTLE=['Put aside for later. That is not failing, it will wait. 🌿','Fine. Something else fits better right now.','No guilt. It will be here when the moment is right.'];let gi=0;
-function skip(){if(S.q.length<2){toast(tr('This is your only task, so it stays. Even just the first tiny step counts.'));return}const t=S.q.shift();t.sk=(t.sk||0)+1;if(inPlan(t))S.q.splice(S.q.filter(inPlan).length,0,t);else S.q.push(t);autoPick(t.id);save();toast(tr(GENTLE[gi++%3]));render()}
+function skip(){if(S.q.length<2){toast(tr('This is your only task, so it stays. Even just the first tiny step counts.'));return}const t=S.q.shift();t.sk=(t.sk||0)+1;t.skAt=Date.now();if(inPlan(t))S.q.splice(S.q.filter(inPlan).length,0,t);else S.q.push(t);autoPick(t.id);save();toast(tr(GENTLE[gi++%3]));render()}
 function pickNext(){if(S.q.length<2)return;if(end)stop();const on=planOn(),c=S.q.map((x,i)=>({x,i,s:score(x).s})).filter(o=>o.i>0&&(!on||inPlan(o.x))).sort((a,b)=>b.s-a.s)[0];if(!c)return;S.q.unshift(S.q.splice(c.i,1)[0]);setWhy(S.q[0]);save();render()}
-function lost(){if(!S.q.length)return;if(end)stop();const on=planOn(),pool=S.q.filter(x=>!on||inPlan(x)),sz=x=>(x.m||((x.s||[]).length?(x.s.filter(o=>!o.d).length)*3:15))+RANK[x.e]*2,b=pool.slice().sort((a,c)=>sz(a)-sz(c)||(a.c-c.c))[0];if(!b)return;
+function lost(){if(!S.q.length)return;if(end)stop();const on=planOn(),pool0=S.q.filter(x=>!on||inPlan(x)),fresh=pool0.filter(x=>!(x.skAt&&Date.now()-x.skAt<3*3600e3)),pool=fresh.length?fresh:pool0,sz=x=>(x.m||((x.s||[]).length?(x.s.filter(o=>!o.d).length)*3:15))+RANK[x.e]*2,b=pool.slice().sort((a,c)=>sz(a)-sz(c)||(a.c-c.c))[0];if(!b)return;
 S.q.unshift(S.q.splice(S.q.indexOf(b),1)[0]);let st=(b.s||[]).find(o=>!o.d);
 if(!st){b.s=libSteps(b.t).steps.slice(0,8).map(t=>({t,d:0}));st=b.s[0]}
 why={id:b.id,t:'Because it is the smallest one, an easy way in'};save();toast(tr('Start with just this: {0}',st.t));render()}
