@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /contact.php
+Disallow: /s/
 Disallow: /dostepnosc/zglos.php
 
 Sitemap: https://novopix.uk/sitemap.xml
