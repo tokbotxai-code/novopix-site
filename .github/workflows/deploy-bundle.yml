@@ -1,0 +1,21 @@
+name: deploy-bundle
+# Po pushu wysyła git bundle na serwer NovoPix; hosting Spaceship pobiera go z panel.novopix.uk (repo może być prywatne).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: { group: deploy-bundle, cancel-in-progress: true }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          git bundle create /tmp/repo.bundle main
+          T=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=novopix-deploy" | jq -r .value)
+          curl -sf --retry 3 -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/octet-stream" --data-binary @/tmp/repo.bundle "https://panel.novopix.uk/api/deploy/novopix-site?name=repo.bundle"
