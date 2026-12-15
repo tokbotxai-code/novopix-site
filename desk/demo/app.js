@@ -6,7 +6,7 @@
   // ---------- tiny helpers ----------
   const $ = (s, r = document) => r.querySelector(s);
   const app = $("#app");
-  const KEY = "npdesk-v1";
+  const KEY = "npdesk-v2";
   const PATH_PL = /^\/pl\//.test(location.pathname);
   const BASE_EN = "/desk/demo/";
   const pad = (n) => String(n).padStart(2, "0");
@@ -74,6 +74,14 @@
 
   // ---------- data ----------
   let db = null;
+  function seedCustomers() {
+    const mk = (name, phone, email = "") => ({ id: uid(), name, phone, email, log: [], created: Date.now() - 40 * 864e5 });
+    const base = [mk("Mark Ellis", "07700 900128", "mark.ellis@example.com"), mk("Joan Price", "07700 900733"), mk("Priya Shah", "07700 900412"), mk("Tom Hughes", "", "tom.hughes@example.com"), mk("Ann Clarke", "07700 900555"), mk("Dev Patel", "07700 900901"), mk("Sarah Collins", "07700 900321"), mk("S. Collins", "", "sarah.collins@example.com"), mk("Ian Brooks", "07700 900654"), mk("Jamie Carter", "07700 900101"), mk("Jamie C.", "07700 900199")];
+    const fn = ["Alice", "Ben", "Chloe", "Dan", "Emma", "Finn", "Grace", "Harry", "Isla", "Jack", "Kate", "Liam", "Mia", "Noah", "Olive", "Pete", "Ruth", "Sam", "Tara", "Will"];
+    const ln = ["Adams", "Baker", "Cooper", "Dixon", "Evans", "Fox", "Green", "Hill"];
+    for (let i = 0; i < 60; i++) base.push(mk(fn[i % fn.length] + " " + ln[(i * 3) % ln.length], "07700 9" + String(10000 + i * 37).slice(-5).padStart(5, "0")));
+    return base;
+  }
   function seed() {
     const d0 = today();
     const goal = 6;
@@ -103,9 +111,10 @@
         name: "Bright Spark Electrical", logo: "/desk/demo/bright-spark.svg", color: "#f5a524", clientLang: "auto",
         modules: { quotes: true, bookings: true, loyalty: true, jobs: true },
         hours: { days: [1, 2, 3, 4, 5], start: "08:00", end: "17:00", slot: 60 },
-        stampsGoal: goal, rewardK: "seed.reward", reward: "",
+        stampsGoal: goal, rewardK: "seed.reward", reward: "", ical: "", daysOff: [],
+        services: [{ id: uid(), nameK: "seed.svc1", name: "", mins: 30, price: "from £60" }, { id: uid(), nameK: "seed.svc2", name: "", mins: 60, price: "" }, { id: uid(), nameK: "seed.svc3", name: "", mins: 120, price: "from £450" }],
       },
-      quotes, bookings, jobs, cards, nextQuote: 1003, nextBooking: 503,
+      quotes, bookings, jobs, cards, customers: seedCustomers(), team: [], nextQuote: 1003, nextBooking: 503,
       me: { quotes: [], bookings: [], card: null },
     };
   }
@@ -162,14 +171,15 @@
   function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2600); }
 
   // ---------- bookings: free slots ----------
-  function slotsFor(date) {
-    const h = db.biz.hours, w = parseISO(date).getDay();
-    if (!h.days.includes(w)) return [];
+  const isOff = (date) => db.biz.daysOff.some((o) => date >= o.from && date <= o.to);
+  function slotsFor(date, len) {
+    const h = db.biz.hours, w = parseISO(date).getDay(); len = len || h.slot;
+    if (!h.days.includes(w) || isOff(date)) return [];
     const out = [], end = toMin(h.end), isToday = date === today(), now = toMin(nowHM());
-    for (let m = toMin(h.start); m + h.slot <= end; m += h.slot) {
+    for (let m = toMin(h.start); m + len <= end; m += len < 60 ? 15 : Math.min(len, h.slot)) {
       if (isToday && m <= now) continue;
       const hm = fromMin(m);
-      const taken = db.bookings.some((b) => b.status !== "cancelled" && b.date === date && overlaps(b, m, h.slot));
+      const taken = db.bookings.some((b) => b.status !== "cancelled" && b.date === date && overlaps(b, m, len));
       if (!taken) out.push(hm);
     }
     return out;
@@ -194,13 +204,13 @@
   }
 
   // ---------- UI state (not saved) ----------
-  const ui = { jobFilter: "all", quoteFilter: "open", calDate: today(), bookDate: null, bookSlot: null, lastBooking: null, quoteSent: null, found: null, errors: {} };
+  const ui = { custQ: "", custOpen: null, merge: null, mergeQ: "", qr: false, btLang: PATH_PL ? "pl" : "en", ab: null, aqOpen: false, jobFilter: "all", quoteFilter: "open", calDate: today(), bookDate: null, bookSlot: null, lastBooking: null, quoteSent: null, found: null, errors: {} };
 
   // ---------- routing ----------
   const route = () => (location.hash.replace(/^#/, "") || "/").replace(/\/+$/, "") || "/";
   const go = (h) => { if (location.hash !== "#" + h) location.hash = h; else render(); };
-  const enabledTabs = () => ["jobs", "quotes", "bookings", "loyalty"].filter((m) => db.biz.modules[m]).concat("settings");
-  const TAB_ICON = { jobs: I.jobs, quotes: I.quote, bookings: I.cal, loyalty: I.card, settings: I.gear };
+  const enabledTabs = () => ["jobs", "quotes", "bookings", "customers", "loyalty"].filter((m) => m === "customers" || db.biz.modules[m]).concat("settings");
+  const TAB_ICON = { customers: I.user, jobs: I.jobs, quotes: I.quote, bookings: I.cal, loyalty: I.card, settings: I.gear };
 
   let lastRoute = "";
   function render() {
@@ -380,7 +390,7 @@
     let tab = r.split("/")[2] || "";
     const tabs = enabledTabs();
     if (!tabs.includes(tab)) { tab = tabs[0]; history.replaceState(null, "", "#/b/" + tab); }
-    const views = { jobs: pJobs, quotes: pQuotes, bookings: pBookings, loyalty: pLoyalty, settings: pSettings };
+    const views = { customers: pCustomers, jobs: pJobs, quotes: pQuotes, bookings: pBookings, loyalty: pLoyalty, settings: pSettings };
     return [pnShell(tab, views[tab]()), t("tab." + tab)];
   }
   function vLogin() {
@@ -434,11 +444,11 @@
         ${q.status === "sent" ? `<div class="row" style="margin-top:12px"><button class="btn pri sm" type="button" data-act="q-status" data-id="${q.id}" data-s="accepted">${t("q.markAcc")}</button><button class="btn sec sm" type="button" data-act="q-status" data-id="${q.id}" data-s="declined">${t("q.markDec")}</button></div><p class="mut small" style="margin-top:8px">${t("q.sentHint")}</p>` : ""}
         ${q.status === "accepted" ? `<p class="mut small" style="margin-top:8px">${t("q.accHint")} <a href="#/b/jobs">${t("tab.jobs")}</a></p>` : ""}`}
     </article>`).join("")}</div>` : `<div class="card">${empty(I.quote, ui.quoteFilter === "open" ? t("q.emptyOpen") : t("q.emptyClosed"), t("q.emptyText"))}</div>`;
-    return head(t("tab.quotes"), t("q.lead")) + chips + items;
+    return head(t("tab.quotes"), t("q.lead"), `<button class="btn pri sm" type="button" data-act="aq-open">${I.plus}${t("aq.open")}</button>`) + (ui.aqOpen ? addQuoteBox() : "") + chips + items;
   }
 
   function pBookings() {
-    const d = ui.calDate, h = db.biz.hours, works = h.days.includes(parseISO(d).getDay());
+    const d = ui.calDate, h = db.biz.hours, works = h.days.includes(parseISO(d).getDay()) && !isOff(d);
     const booked = db.bookings.filter((b) => b.status !== "cancelled" && b.date === d).sort((a, b) => a.time.localeCompare(b.time));
     let rows = [];
     if (works) for (let m = toMin(h.start); m + h.slot <= toMin(h.end); m += h.slot) {
@@ -450,11 +460,11 @@
     rows.sort((a, b) => a.time.localeCompare(b.time));
     const nav = `<div class="daynav"><button class="icon-btn" type="button" data-act="cal" data-n="-1" aria-label="${t("b.prev")}">${I.left}</button><p class="d" aria-live="polite">${fDate(d, { weekday: "long", day: "numeric", month: "long" })}</p><button class="icon-btn" type="button" data-act="cal" data-n="1" aria-label="${t("b.next")}">${I.chev}</button></div>
       <div class="row" style="margin:-4px 0 14px;justify-content:center"><button class="btn ghost sm" type="button" data-act="cal" data-n="0">${t("b.today")}</button></div>`;
-    const body = rows.length ? `<div class="slots-day">${rows.map(({ time, b }) => b ? `<div class="sd"><time>${b.time}</time><div class="who"><b>${esc(b.name)}</b><span class="mut small">${contactLink(b.phone)}${tx(b, "note") ? " · " + esc(tx(b, "note")) : ""}</span></div><button class="btn danger sm" type="button" data-act="p-cancel" data-id="${b.id}">${t("b.cancel")}</button></div>`
+    const body = rows.length ? `<div class="slots-day">${rows.map(({ time, b }) => b ? `<div class="sd"><time>${b.time}</time><div class="who"><b>${esc(b.hold ? t("ab.reserved") : b.name)}</b><span class="mut small">${b.phone ? contactLink(b.phone) : ""}${b.phone && tx(b, "note") ? " · " : ""}${tx(b, "note") ? esc(tx(b, "note")) : ""}</span></div><button class="btn danger sm" type="button" data-act="p-cancel" data-id="${b.id}">${t("b.cancel")}</button></div>`
       : `<div class="sd free"><time>${time}</time><span>${t("b.free")}</span></div>`).join("")}</div>`
       : `<div class="card">${empty(I.cal, t("b.closed"), t("b.closedText"))}</div>`;
     const upcoming = db.bookings.filter((b) => b.status !== "cancelled" && b.date >= today()).length;
-    return head(t("tab.bookings"), t("b.lead", { n: upcoming })) + nav + body;
+    return head(t("tab.bookings"), t("b.lead", { n: upcoming }), `<button class="btn pri sm" type="button" data-act="ab-open">${I.plus}${t("ab.open")}</button>`) + (ui.ab ? addBookingBox() : "") + nav + body;
   }
 
   function pLoyalty() {
@@ -486,7 +496,8 @@
     const times = Array.from({ length: 33 }, (_, i) => fromMin(360 + i * 30)); // 06:00 to 22:00
     const dayName = (w) => new Intl.DateTimeFormat(loc(), { weekday: "short" }).format(new Date(2024, 0, 7 + w));
     const mod = (k) => `<div class="toggle"><span><b>${t("m." + k)}</b><span class="mut small">${t("m." + k + "Text")}</span></span><span class="sw"><input type="checkbox" role="switch" data-change="module" data-k="${k}" ${b.modules[k] ? "checked" : ""} aria-label="${t("m." + k)}"><i></i></span></div>`;
-    return head(t("tab.settings"), t("s.lead"), `<a class="btn sec sm" href="#/c">${I.user}${t("pn.cv")}</a>`) + `<div class="grid-2"><div class="stack">
+    const X = shareBoxes();
+    return head(t("tab.settings"), t("s.lead"), `<a class="btn sec sm" href="#/c">${I.user}${t("pn.cv")}</a>`) + `<div class="grid-2"><div class="stack">${X.link}${X.btn}${X.ical}
       <section class="card pad fg"><h2>${t("s.brand")}</h2>
         <div><label class="f" for="s-name">${t("s.name")}</label><input class="in" id="s-name" data-change="biz-name" value="${esc(b.name)}" maxlength="40"></div>
         <div><span class="f">${t("s.logo")}</span><div class="logo-prev"><span class="brand"><span class="lg">${logoTile()}</span></span>
@@ -495,6 +506,7 @@
         <div><label class="f" for="s-logo-url">${t("s.logoUrl")}<span class="hint">${t("s.logoUrlHint")}</span></label><input class="in" id="s-logo-url" type="url" inputmode="url" data-change="logo-url" placeholder="https://" value="${b.logo && !b.logo.startsWith("data:") ? esc(b.logo) : ""}"></div>
         <div><span class="f" id="s-col-l">${t("s.color")}</span><div class="swatches" role="group" aria-labelledby="s-col-l">${PRESETS.map((c) => `<button type="button" class="swatch" style="background:${c}" data-act="color" data-c="${c}" aria-pressed="${c === b.color}" aria-label="${c}"></button>`).join("")}<input class="in" type="color" data-change="color" value="${esc(b.color)}" aria-label="${t("s.colorCustom")}"></div></div>
       </section>
+      ${X.svc}${X.team}${X.off}
       <section class="card pad"><h2>${t("s.modules")}</h2><p class="mut small" style="margin:4px 0 6px">${t("s.modulesText")}</p>${["quotes", "bookings", "loyalty", "jobs"].map(mod).join("")}</section>
       </div><div class="stack">
       <section class="card pad fg"><h2>${t("s.hours")}</h2>
@@ -509,6 +521,141 @@
         <div class="row"><button class="btn sec sm" type="button" data-act="export">${I.dl}${t("s.export")}</button><button class="btn danger sm" type="button" data-act="reset">${t("s.reset")}</button></div></section>
       <section class="card pad"><h2>${t("s.own")}</h2><p class="mut small" style="margin:6px 0 12px">${t("s.ownText")}</p><a class="btn pri sm" href="${offerHref()}">${t("s.ownBtn")}</a></section>
       </div></div>`;
+  }
+
+  // ---------- customers (demo) ----------
+  const cardOfCust = (c) => (c.phone && norm(c.phone).length >= 7 ? db.cards.find((x) => norm(x.phone) === norm(c.phone)) : null) || null;
+  const custMatch = (c, q) => { q = q.trim().toLowerCase(); if (!q) return true; const n = norm(q); return c.name.toLowerCase().includes(q) || (c.email || "").toLowerCase().includes(q) || (n.length >= 3 && norm(c.phone).includes(n)); };
+  const custHistory = (c) => {
+    const same = (n, p) => (c.phone && norm(p || "") === norm(c.phone)) || (n && n.toLowerCase() === c.name.toLowerCase());
+    const out = [];
+    db.bookings.filter((b) => b.status !== "cancelled" && same(b.name, b.phone)).forEach((b) => out.push({ ts: parseISO(b.date).getTime(), txt: t("c.hBooking", { d: fDate(b.date), tm: b.time }) }));
+    db.quotes.filter((q) => same(q.name, q.contact)).forEach((q) => out.push({ ts: q.created, txt: t("c.hQuote", { no: q.no, s: t("st." + q.status) }) }));
+    (c.log || []).forEach((l) => out.push({ ts: l.ts, txt: t("c.h" + l.k) }));
+    return out.sort((a, b) => b.ts - a.ts);
+  };
+  function custList() {
+    const all = db.customers.filter((c) => custMatch(c, ui.custQ)).sort((a, b) => a.name.localeCompare(b.name));
+    if (!all.length) return `<div class="card">${empty(I.user, t("c.emptyH"), t("c.emptyText"))}</div>`;
+    const card = (c) => { const k = cardOfCust(c); return `<button type="button" class="card item" data-act="cust-open" data-id="${c.id}" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--line)"><div class="item-top"><div><h3>${esc(c.name)}</h3><p class="mut small">${esc(c.phone || c.email || "")}</p></div>${k ? `<span class="badge b-${k.stamps >= db.biz.stampsGoal ? "done" : "booked"}">${k.stamps}/${db.biz.stampsGoal}</span>` : ""}</div></button>`; };
+    return `<div class="list">${all.slice(0, 50).map(card).join("")}</div><p class="mut small" style="margin-top:10px" aria-live="polite">${t("c.count", { shown: Math.min(50, all.length), n: all.length })}</p>`;
+  }
+  function pCustomers() {
+    const c = ui.custOpen && db.customers.find((x) => x.id === ui.custOpen);
+    if (c) return custRecord(c);
+    const add = `<details class="card pad" style="margin-bottom:16px" ${ui.errors.cname || ui.errors.cphone ? "open" : ""}><summary style="cursor:pointer;font-weight:800;min-height:28px">${t("c.add")}</summary>
+      <form class="fg" data-form="cust-add" novalidate style="margin-top:14px">
+        <div><label class="f" for="c-name">${t("f.name")}</label><input class="in" id="c-name" name="name" autocomplete="off" required${inv("cname")}>${fieldErr("cname")}</div>
+        <div class="g2 st"><div><label class="f" for="c-phone">${t("f.phone")}</label><input class="in" id="c-phone" name="phone" type="tel" autocomplete="off"${inv("cphone")}>${fieldErr("cphone")}</div>
+        <div><label class="f" for="c-email">${t("c.email")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="c-email" name="email" type="email" autocomplete="off"></div></div>
+        <button class="btn pri" type="submit">${I.plus}${t("c.addBtn")}</button></form></details>`;
+    const search = `<div style="margin-bottom:14px"><label class="f" for="c-q">${t("c.search")}</label><input class="in" id="c-q" type="search" data-input="cust-search" autocomplete="off" placeholder="${t("c.searchPh")}" value="${esc(ui.custQ)}"></div>`;
+    return head(t("tab.customers"), t("c.lead")) + add + search + `<div id="cust-list">${custList()}</div>`;
+  }
+  function custRecord(c) {
+    const k = cardOfCust(c), goal = db.biz.stampsGoal, hist = custHistory(c);
+    const stampRow = (n) => `<div class="stamps" style="--stamp:#7a4bff">${Array.from({ length: goal }, (_, i) => `<i class="${i < n ? "on" : ""}">${i < n ? I.star : ""}</i>`).join("")}</div>`;
+    if (ui.merge === c.id) {
+      const others = db.customers.filter((x) => x.id !== c.id && custMatch(x, ui.mergeQ)).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 8);
+      return head(t("c.mergeH"), t("c.mergeText", { name: esc(c.name) })) + `<div class="card pad"><label class="f" for="m-q">${t("c.search")}</label><input class="in" id="m-q" type="search" data-input="merge-search" autocomplete="off" placeholder="${t("c.searchPh")}" value="${esc(ui.mergeQ)}">
+        <div id="merge-list" class="list" style="margin-top:14px">${mergeList(c, others)}</div>
+        <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="cust-merge-cancel">${I.left}${t("ui.back")}</button></div></div>`;
+    }
+    const meta = `<div class="meta">${c.phone ? `<span>${I.phone}${contactLink(c.phone)}</span>` : ""}${c.email ? `<span>${I.mail}${contactLink(c.email)}</span>` : ""}</div>`;
+    const cardBox = `<section class="card pad"><div class="item-top"><div><h2>${t("l.card")}</h2>${k ? `<p class="mut small">${esc(k.code)}</p>` : ""}</div>${k ? `<span class="badge b-${k.stamps >= goal ? "done" : "booked"}">${k.stamps}/${goal}</span>` : ""}</div>
+      ${k ? `<div style="margin:14px 0">${stampRow(k.stamps)}</div>` : `<p class="mut small" style="margin:10px 0">${c.phone ? t("c.noCard") : t("c.needPhone")}</p>`}
+      <div class="row">${k && k.stamps >= goal ? `<button class="btn pri" type="button" data-act="cust-reward" data-id="${c.id}">${I.gift}${t("l.redeem")}</button>` : `<button class="btn pri" type="button" data-act="cust-stamp" data-id="${c.id}">${I.plus}${t("l.add")}</button>`}
+      ${k && k.stamps > 0 ? `<button class="btn ghost" type="button" data-act="cust-unstamp" data-id="${c.id}">${t("c.undo")}</button>` : ""}</div></section>`;
+    const histBox = `<section class="card pad"><h2>${t("c.history")}</h2>${hist.length ? `<ul class="hist">${hist.map((h) => `<li><span class="mut small">${fStamp(h.ts)}</span> ${esc(h.txt)}</li>`).join("")}</ul>` : `<p class="mut small" style="margin-top:8px">${t("c.noHistory")}</p>`}</section>`;
+    return `<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" type="button" data-act="cust-close">${I.left}${t("c.all")}</button></div>` + head(esc(c.name), "") + meta
+      + `<div class="grid-2" style="margin-top:16px"><div class="stack">${cardBox}<section class="card pad"><div class="row"><button class="btn sec sm" type="button" data-act="cust-merge-start" data-id="${c.id}">${t("c.merge")}</button><button class="btn danger sm" type="button" data-act="cust-del" data-id="${c.id}">${I.trash}${t("c.del")}</button></div></section></div><div>${histBox}</div></div>`;
+  }
+  const mergeList = (c, others) => others.length ? others.map((o) => `<button type="button" class="card item" data-act="cust-merge-pick" data-from="${o.id}" data-id="${c.id}" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--line)"><h3>${esc(o.name)}</h3><p class="mut small">${esc([o.phone, o.email].filter(Boolean).join(" · "))}</p></button>`).join("") : `<p class="mut small">${t("c.emptyH")}</p>`;
+  function mergeInto(keep, drop) {
+    if (!keep.email && drop.email) keep.email = drop.email;
+    if (!keep.phone && drop.phone) keep.phone = drop.phone;
+    keep.log = (keep.log || []).concat(drop.log || [], [{ ts: Date.now(), k: "Merged" }]);
+    const dk = cardOfCust(drop), kk = cardOfCust(keep);
+    if (dk && !kk) dk.phone = keep.phone; else if (dk && kk && dk !== kk) { kk.stamps = Math.min(db.biz.stampsGoal, kk.stamps + dk.stamps); kk.redeemed += dk.redeemed; db.cards = db.cards.filter((x) => x !== dk); }
+    db.bookings.forEach((b) => { if (b.name.toLowerCase() === drop.name.toLowerCase() || (drop.phone && norm(b.phone) === norm(drop.phone))) { b.name = keep.name; b.phone = keep.phone || b.phone; } });
+    db.quotes.forEach((q) => { if (q.name.toLowerCase() === drop.name.toLowerCase()) { q.name = keep.name; } });
+    db.customers = db.customers.filter((x) => x.id !== drop.id);
+  }
+  const ensureCard = (c) => { let k = cardOfCust(c); if (!k && c.phone && norm(c.phone).length >= 7) { k = { id: uid(), code: newCode(), name: c.name, phone: c.phone, stamps: 0, redeemed: 0, created: Date.now() }; db.cards.push(k); } return k; };
+  const logC = (c, k) => { (c.log = c.log || []).push({ ts: Date.now(), k }); };
+  /** Customers are saved once: matched by phone (or name when there is no phone). */
+  function touchCustomer(name, phone, email) {
+    let c = db.customers.find((x) => (phone && x.phone && norm(x.phone) === norm(phone)) || (!phone && x.name.toLowerCase() === name.toLowerCase()));
+    if (!c) { c = { id: uid(), name, phone: phone || "", email: email || "", log: [], created: Date.now() }; db.customers.push(c); }
+    else if (email && !c.email) c.email = email;
+    return c;
+  }
+
+  // ---------- add booking / quote from a call ----------
+  const BUCKETS = [["morning", 0, 720], ["afternoon", 720, 1020], ["evening", 1020, 1440]];
+  function addBookingBox() {
+    const a = ui.ab, svcs = db.biz.services, sv0 = svcs.find((s) => s.id === a.svc) || null, len = sv0 ? sv0.mins : db.biz.hours.slot;
+    const days = bookDays();
+    const slots = a.date ? slotsFor(a.date, len) : [];
+    if (a.slot && !slots.includes(a.slot)) a.slot = null;
+    const groups = BUCKETS.map(([k, lo, hi]) => { const s = slots.filter((x) => toMin(x) >= lo && toMin(x) < hi); return s.length ? `<div><p class="f">${t("ab." + k)}</p><div class="slots" role="group" aria-label="${t("ab." + k)}">${s.map((x) => `<button type="button" class="slot" data-act="ab-slot" data-t="${x}" aria-pressed="${x === a.slot}">${x}</button>`).join("")}</div></div>` : ""; }).join("");
+    return `<form class="card pad fg" data-form="ab" novalidate style="margin-bottom:16px"><h2>${t("ab.h")}</h2><p class="mut small">${t("ab.lead")}</p>
+      ${svcs.length ? `<div><label class="f" for="ab-svc">${t("ab.service")}</label><select class="in" id="ab-svc" data-change="ab-svc"><option value="">${t("ab.standard", { n: db.biz.hours.slot })}</option>${svcs.map((s) => `<option value="${s.id}" ${s.id === a.svc ? "selected" : ""}>${esc(s.name)} · ${t("s.min", { n: s.mins })}</option>`).join("")}</select></div>` : ""}
+      <div><label class="f" for="ab-date">${t("ab.date")}</label><select class="in" id="ab-date" data-change="ab-date">${days.map((d) => `<option value="${d}" ${d === a.date ? "selected" : ""}>${fDate(d, { weekday: "short", day: "numeric", month: "short" })}${slotsFor(d, len).length ? "" : " (" + t("ab.noFree") + ")"}</option>`).join("")}</select></div>
+      ${groups || `<p class="mut small">${t("ab.noFree")}</p>`}${fieldErr("abslot")}
+      <label class="check"><input type="checkbox" name="hold" ${a.hold ? "checked" : ""} data-change="ab-hold"><span>${t("ab.hold")}</span></label>
+      ${a.hold ? `<p class="mut small">${t("ab.holdText")}</p>` : `<div class="g2 st"><div><label class="f" for="ab-name">${t("f.name")}</label><input class="in" id="ab-name" name="name" required${inv("name")}>${fieldErr("name")}</div><div><label class="f" for="ab-phone">${t("f.phone")}</label><input class="in" id="ab-phone" name="phone" type="tel" required${inv("phone")}>${fieldErr("phone")}</div></div>
+      <div><label class="f" for="ab-email">${t("c.email")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="ab-email" name="email" type="email"></div>`}
+      <div class="row"><button class="btn pri" type="submit">${t("ab.save")}</button><button class="btn ghost" type="button" data-act="ab-close">${t("ui.back")}</button></div></form>`;
+  }
+  function addQuoteBox() {
+    return `<form class="card pad fg" data-form="aq" novalidate style="margin-bottom:16px"><h2>${t("aq.h")}</h2><p class="mut small">${t("aq.lead")}</p>
+      <div class="g2 st"><div><label class="f" for="aq-name">${t("f.name")}</label><input class="in" id="aq-name" name="name" required${inv("name")}>${fieldErr("name")}</div><div><label class="f" for="aq-contact">${t("aq.contact")}</label><input class="in" id="aq-contact" name="contact" required${inv("contact")}>${fieldErr("contact")}</div></div>
+      <div><label class="f" for="aq-desc">${t("aq.desc")}</label><textarea class="in" id="aq-desc" name="desc" rows="3" required${inv("desc")}></textarea>${fieldErr("desc")}</div>
+      <div><label class="f" for="aq-amount">${t("aq.price")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="aq-amount" name="amount" inputmode="decimal" placeholder="250"${inv("amount")}>${fieldErr("amount")}</div>
+      <div class="row"><button class="btn pri" type="submit">${t("aq.save")}</button><button class="btn ghost" type="button" data-act="aq-close">${t("ui.back")}</button></div></form>`;
+  }
+
+  // ---------- settings: share, calendar, services, team, days off ----------
+  const CUST_LINK = () => "https://novopix.uk/desk/demo/#/c";
+  const buttonCode = (l) => `<a href="${CUST_LINK()}" style="display:inline-block;padding:14px 26px;border-radius:12px;background:${db.biz.color};color:#111;font:700 16px sans-serif;text-decoration:none">${l === "pl" ? "Wycena / Rezerwacja" : "Book / Get a quote"}</a>`;
+  function qrFile() {
+    const q = qrSvg(CUST_LINK()).replace("<svg", '<svg x="40" y="90" width="320" height="320"');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="800" height="920"><rect width="400" height="460" fill="#fff"/><text x="200" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#111">${esc(db.biz.name)}</text>${q}<text x="200" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#444">${t("sh.scan")}</text></svg>`;
+  }
+  function shareBoxes() {
+    const b = db.biz;
+    const link = `<section class="card pad fg"><h2>${t("sh.h")}</h2><p class="mut small">${t("sh.text")}</p>
+      <div><label class="f" for="sh-link">${t("sh.link")}</label><input class="in" id="sh-link" readonly value="${CUST_LINK()}" onfocus="this.select()"></div>
+      <div class="row"><button class="btn sec sm" type="button" data-act="copy" data-v="${CUST_LINK()}">${t("sh.copy")}</button><button class="btn sec sm" type="button" data-act="qr-toggle" aria-expanded="${ui.qr}">${t("sh.qr")}</button></div>
+      ${ui.qr ? `<div class="qrbox" role="region" aria-label="${t("sh.qr")}"><div class="qr">${qrSvg(CUST_LINK())}</div><p class="mut small">${t("sh.qrText")}</p><div class="row"><button class="btn pri sm" type="button" data-act="qr-dl">${I.dl}${t("sh.qrDl")}</button><button class="btn ghost sm" type="button" data-act="qr-toggle">${t("sh.close")}</button></div></div>` : ""}
+      <p class="mut small">${t("sh.social")}</p></section>`;
+    const btn = `<section class="card pad fg"><h2>${t("bt.h")}</h2><p class="mut small">${t("bt.text")}</p>
+      <div><label class="f" for="bt-lang">${t("bt.lang")}</label><select class="in" id="bt-lang" data-change="bt-lang"><option value="en" ${ui.btLang === "en" ? "selected" : ""}>English</option><option value="pl" ${ui.btLang === "pl" ? "selected" : ""}>Polski</option></select></div>
+      <div class="btprev" aria-label="${t("bt.preview")}">${buttonCode(ui.btLang)}</div>
+      <label class="f" for="bt-code">${t("bt.code")}</label><textarea class="in" id="bt-code" readonly rows="4" onfocus="this.select()">${esc(buttonCode(ui.btLang))}</textarea>
+      <div class="row"><button class="btn sec sm" type="button" data-act="copy" data-v="${esc(buttonCode(ui.btLang))}">${t("bt.copy")}</button></div></section>`;
+    const ical = `<section class="card pad fg"><h2>${t("ic.h")}</h2><p class="mut small">${t("ic.text")}</p>
+      ${b.ical ? `<div><label class="f" for="ic-link">${t("ic.link")}</label><input class="in" id="ic-link" readonly value="${esc(b.ical)}" onfocus="this.select()"></div><p class="mut small">${t("ic.once")}</p>
+      <div class="row"><button class="btn sec sm" type="button" data-act="copy" data-v="${esc(b.ical)}">${t("sh.copy")}</button><button class="btn ghost sm" type="button" data-act="ical-create">${t("ic.new")}</button><button class="btn ghost sm" type="button" data-act="ical-off">${t("ic.off")}</button></div>
+      <p class="mut small">${t("ic.how")}</p>` : `<div class="row"><button class="btn pri sm" type="button" data-act="ical-create">${t("ic.create")}</button></div>`}</section>`;
+    const svc = `<section class="card pad fg"><h2>${t("sv.h")}</h2><p class="mut small">${t("sv.text")}</p>
+      ${b.services.length ? `<div class="list">${b.services.map((s) => `<div class="card item"><div class="item-top"><div><h3>${s.nameK ? t(s.nameK) : esc(s.name)}</h3><p class="mut small">${t("s.min", { n: s.mins })}${s.price ? " · " + esc(s.price) : ""}</p></div><button class="btn ghost sm" type="button" data-act="svc-del" data-id="${s.id}" aria-label="${t("ui.delete")}">${I.trash}</button></div></div>`).join("")}</div>` : ""}
+      <form class="fg" data-form="svc" novalidate><div><label class="f" for="sv-name">${t("sv.name")}</label><input class="in" id="sv-name" name="name" maxlength="40" required${inv("svname")}>${fieldErr("svname")}</div>
+      <div class="g2 st"><div><label class="f" for="sv-mins">${t("sv.len")}</label><select class="in" id="sv-mins" name="mins">${[15, 30, 45, 60, 90, 120, 180, 240].map((n) => `<option value="${n}" ${n === 60 ? "selected" : ""}>${t("s.min", { n })}</option>`).join("")}</select></div>
+      <div><label class="f" for="sv-price">${t("sv.price")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="sv-price" name="price" maxlength="30" placeholder="${t("sv.pricePh")}"></div></div>
+      <button class="btn sec sm" type="submit">${I.plus}${t("sv.add")}</button></form></section>`;
+    const team = `<section class="card pad fg"><h2>${t("tm.h")}</h2><p class="mut small">${t("tm.text")}</p>
+      ${db.team.length ? `<div class="list">${db.team.map((m) => `<div class="card item"><div class="item-top"><div><h3>${esc(m.name)}</h3><p class="mut small">${esc(m.email)} · ${t("tm.invited")}</p></div><button class="btn ghost sm" type="button" data-act="team-del" data-id="${m.id}" aria-label="${t("tm.remove")}">${I.trash}</button></div></div>`).join("")}</div>` : `<p class="mut small">${t("tm.none")}</p>`}
+      <form class="fg" data-form="team" novalidate><div class="g2 st"><div><label class="f" for="tm-name">${t("f.name")}</label><input class="in" id="tm-name" name="name" maxlength="40" required${inv("tmname")}>${fieldErr("tmname")}</div><div><label class="f" for="tm-email">${t("c.email")}</label><input class="in" id="tm-email" name="email" type="email" required${inv("tmemail")}>${fieldErr("tmemail")}</div></div>
+      <button class="btn sec sm" type="submit">${t("tm.send")}</button></form>
+      <p class="mut small">${t("tm.can")}</p></section>`;
+    const off = `<section class="card pad fg"><h2>${t("do.h")}</h2><p class="mut small">${t("do.text")}</p>
+      ${b.daysOff.length ? `<div class="list">${b.daysOff.map((o) => `<div class="card item"><div class="item-top"><div><h3>${o.from === o.to ? fDate(o.from) : fDate(o.from) + " – " + fDate(o.to)}</h3><p class="mut small">${esc(o.note || "")}</p></div><button class="btn ghost sm" type="button" data-act="off-del" data-id="${o.id}" aria-label="${t("ui.delete")}">${I.trash}</button></div></div>`).join("")}</div>` : ""}
+      <form class="fg" data-form="off" novalidate><div class="g2 st"><div><label class="f" for="do-from">${t("do.from")}</label><input class="in" id="do-from" name="from" type="date" value="${addDays(today(), 7)}"></div><div><label class="f" for="do-to">${t("do.to")}</label><input class="in" id="do-to" name="to" type="date" value="${addDays(today(), 7)}"${inv("dodate")}>${fieldErr("dodate")}</div></div>
+      <div><label class="f" for="do-note">${t("f.note")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="do-note" name="note" maxlength="60" placeholder="${t("do.ph")}"></div>
+      <button class="btn sec sm" type="submit">${t("do.add")}</button></form></section>`;
+    return { link, btn, ical, svc, team, off };
   }
 
   // ---------- validation ----------
@@ -546,7 +693,7 @@
       if (desc.length < 10) e.desc = t("err.desc");
       if (Object.keys(e).length) { const keep = pendingPhoto; fail(e); restore(f.dataset.form, { name, contact, desc }); pendingPhoto = keep; showPhoto(); return; }
       const q = { id: uid(), no: db.nextQuote++, name, contact, desc, photo: pendingPhoto, status: "new", amount: null, reply: "", created: Date.now() };
-      db.quotes.unshift(q); db.me.quotes.push(q.id);
+      touchCustomer(name, PHONE.test(contact) ? contact : "", EMAIL.test(contact) ? contact : ""); db.quotes.unshift(q); db.me.quotes.push(q.id);
       if (!save()) { db.quotes.shift(); db.me.quotes.pop(); db.nextQuote--; q.photo = ""; return; }
       pendingPhoto = ""; ui.errors = {}; ui.quoteSent = q.id; render(); toast(t("cv.qDone"));
     },
@@ -557,7 +704,7 @@
       if (Object.keys(e).length) { fail(e); restore("book", { name, phone, note }); return; }
       if (!slotsFor(ui.bookDate).includes(ui.bookSlot)) { ui.bookSlot = null; render(); return toast(t("err.slot")); }
       const b = { id: uid(), no: db.nextBooking++, date: ui.bookDate, time: ui.bookSlot, dur: db.biz.hours.slot, name, phone, note, status: "booked", created: Date.now() };
-      db.bookings.push(b); db.me.bookings.push(b.id); if (db.biz.modules.jobs || true) jobFromBooking(b); save();
+      touchCustomer(name, phone, ""); db.bookings.push(b); db.me.bookings.push(b.id); if (db.biz.modules.jobs || true) jobFromBooking(b); save();
       ui.errors = {}; ui.lastBooking = b.id; ui.bookSlot = null; render(); toast(t("cv.bDone"));
     },
     "card-new"(f) {
@@ -586,6 +733,52 @@
       db.jobs.unshift({ id: uid(), title, customer: val(f, "customer"), contact: "", date: val(f, "date"), time: "", status: "new", note: "", created: Date.now() });
       save(); ui.errors = {}; ui.jobFilter = "all"; render(); toast(t("j.added"));
     },
+    "cust-add"(f) {
+      const name = val(f, "name"), phone = val(f, "phone"), email = val(f, "email"), e = {};
+      if (name.length < 2) e.cname = t("err.name");
+      if (phone && !PHONE.test(phone)) e.cphone = t("err.phone");
+      if (Object.keys(e).length) { fail(e); restore("cust-add", { name, phone, email }); return; }
+      const c = touchCustomer(name, phone, email); if (c.created < Date.now() - 1000) { ui.errors = {}; ui.custQ = name; render(); return toast(t("c.exists")); }
+      save(); ui.errors = {}; ui.custQ = ""; ui.custOpen = c.id; render(); toast(t("c.added"));
+    },
+    ab(f) {
+      const a = ui.ab, sv0 = db.biz.services.find((x) => x.id === a.svc), len = sv0 ? sv0.mins : db.biz.hours.slot, e = {};
+      const name = val(f, "name"), phone = val(f, "phone"), email = val(f, "email");
+      if (!a.slot || !slotsFor(a.date, len).includes(a.slot)) e.abslot = t("ab.pickTime");
+      if (!a.hold) { if (name.length < 2) e.name = t("err.name"); if (!PHONE.test(phone)) e.phone = t("err.phone"); if (email && !EMAIL.test(email)) e.phone = e.phone || t("err.contact"); }
+      if (Object.keys(e).length) { fail(e); restore("ab", { name, phone, email }); return; }
+      const b = { id: uid(), no: db.nextBooking++, date: a.date, time: a.slot, dur: len, name: a.hold ? "" : name, phone: a.hold ? "" : phone, note: sv0 ? (sv0.nameK ? t(sv0.nameK) : sv0.name) : "", hold: !!a.hold, status: "booked", created: Date.now() };
+      db.bookings.push(b);
+      if (!a.hold) { touchCustomer(name, phone, email); jobFromBooking(b); }
+      save(); ui.errors = {}; ui.calDate = a.date; ui.ab = null; render(); toast(a.hold ? t("ab.heldToast") : t("ab.savedToast", { name }));
+    },
+    aq(f) {
+      const name = val(f, "name"), contact = val(f, "contact"), desc = val(f, "desc"), raw = val(f, "amount").replace(/[£\s,]/g, ""), e = {};
+      if (name.length < 2) e.name = t("err.name");
+      if (!PHONE.test(contact) && !EMAIL.test(contact)) e.contact = t("err.contact");
+      if (desc.length < 10) e.desc = t("err.desc");
+      const amount = raw ? Number(raw.replace(",", ".")) : null;
+      if (raw && (!isFinite(amount) || amount <= 0 || amount > 1e6)) e.amount = t("err.amount");
+      if (Object.keys(e).length) { fail(e); restore("aq", { name, contact, desc, amount: val(f, "amount") }); return; }
+      touchCustomer(name, PHONE.test(contact) ? contact : "", EMAIL.test(contact) ? contact : "");
+      db.quotes.unshift({ id: uid(), no: db.nextQuote++, name, contact, desc, photo: "", status: amount ? "sent" : "new", amount: amount ? Math.round(amount * 100) / 100 : null, reply: "", created: Date.now() });
+      save(); ui.errors = {}; ui.aqOpen = false; ui.quoteFilter = "open"; render(); toast(t("aq.savedToast"));
+    },
+    svc(f) {
+      const name = val(f, "name"); if (name.length < 2) { fail({ svname: t("err.title") }); return; }
+      db.biz.services.push({ id: uid(), name, mins: Number(val(f, "mins")) || 60, price: val(f, "price") }); save(); ui.errors = {}; render(); toast(t("sv.added"));
+    },
+    team(f) {
+      const name = val(f, "name"), email = val(f, "email"), e = {};
+      if (name.length < 2) e.tmname = t("err.name"); if (!EMAIL.test(email)) e.tmemail = t("err.email");
+      if (Object.keys(e).length) { fail(e); restore("team", { name, email }); return; }
+      db.team.push({ id: uid(), name, email }); save(); ui.errors = {}; render(); toast(t("tm.sentToast"));
+    },
+    off(f) {
+      const from = val(f, "from"), to = val(f, "to");
+      if (!from || !to || to < from) { fail({ dodate: t("do.err") }); restore("off", { from, to, note: val(f, "note") }); return; }
+      db.biz.daysOff.push({ id: uid(), from, to, note: val(f, "note") }); db.biz.daysOff.sort((a, b) => a.from.localeCompare(b.from)); save(); ui.errors = {}; render(); toast(t("do.added"));
+    },
     lookup(f) {
       const q = val(f, "q").toUpperCase(), n = norm(q);
       const c = db.cards.find((x) => x.code.toUpperCase() === q || x.code.toUpperCase().replace("-", "") === q.replace(/[-\s]/g, "") || (n.length >= 4 && norm(x.phone).endsWith(n)));
@@ -598,6 +791,7 @@
       db.biz.stampsGoal = Number(val(f, "goal")) || 6; db.biz.reward = reward; delete db.biz.rewardK; save(); ui.errors = {}; render(); toast(t("ui.saved"));
     },
   };
+  const formVals = (n) => { const f = document.querySelector(`form[data-form="${n}"]`), o = {}; if (f) for (const el of f.elements) if (el.name && el.type !== "checkbox" && el.type !== "button" && el.type !== "submit") o[el.name] = el.value; return o; };
   const norm = (p) => String(p).replace(/\D/g, "");
   function newCode() {
     const pre = (initials(db.biz.name) || "NP").slice(0, 2).padEnd(2, "X");
@@ -618,6 +812,36 @@
     lang(el) { localStorage.setItem("npdesk-lang-" + el.dataset.view, el.dataset.lang); if (el.dataset.view === "pn") localStorage.setItem("npdesk-lang-cv", el.dataset.lang); render(); },
     theme() { localStorage.setItem("npdesk-theme", theme() === "dark" ? "light" : "dark"); render(); },
     logout() { db.authed = false; save(); go("/"); },
+    "cust-open"(el) { ui.custOpen = el.dataset.id; ui.merge = null; render(); scrollTo(0, 0); },
+    "cust-close"() { ui.custOpen = null; ui.merge = null; render(); },
+    "cust-stamp"(el) {
+      const c = db.customers.find((x) => x.id === el.dataset.id); if (!c) return; const k = ensureCard(c);
+      if (!k) return toast(t("c.needPhone")); if (k.stamps >= db.biz.stampsGoal) return;
+      k.stamps++; logC(c, "Stamp"); save(); render(); toast(t("l.stampToast", { n: k.stamps, goal: db.biz.stampsGoal }));
+    },
+    "cust-unstamp"(el) { const c = db.customers.find((x) => x.id === el.dataset.id), k = c && cardOfCust(c); if (!k || k.stamps < 1) return; if (!confirm(t("c.undoQ"))) return; k.stamps--; logC(c, "Unstamp"); save(); render(); toast(t("c.undone")); },
+    "cust-reward"(el) { const c = db.customers.find((x) => x.id === el.dataset.id), k = c && cardOfCust(c); if (!k) return; k.stamps = 0; k.redeemed++; logC(c, "Reward"); save(); render(); toast(t("l.redeemToast")); },
+    "cust-del"(el) { if (!confirm(t("c.delQ"))) return; db.customers = db.customers.filter((x) => x.id !== el.dataset.id); ui.custOpen = null; save(); render(); toast(t("c.deleted")); },
+    "cust-merge-start"(el) { ui.merge = el.dataset.id; ui.mergeQ = ""; render(); const i = $("#m-q"); if (i) i.focus(); },
+    "cust-merge-cancel"() { ui.merge = null; render(); },
+    "cust-merge-pick"(el) {
+      const keep = db.customers.find((x) => x.id === el.dataset.id), drop = db.customers.find((x) => x.id === el.dataset.from); if (!keep || !drop) return;
+      if (!confirm(t("c.mergeQ", { a: drop.name, b: keep.name }))) return;
+      mergeInto(keep, drop); ui.merge = null; save(); render(); toast(t("c.merged"));
+    },
+    "ab-open"() { const days = bookDays(); ui.ab = { date: days.find((d) => slotsFor(d).length) || days[0], svc: "", slot: null, hold: false }; ui.errors = {}; render(); const f = $('form[data-form="ab"]'); if (f) f.scrollIntoView({ block: "start" }); },
+    "ab-close"() { ui.ab = null; ui.errors = {}; render(); },
+    "ab-slot"(el) { ui.ab.slot = el.dataset.t; ui.errors = {}; const keep = formVals("ab"); render(); restore("ab", keep); },
+    "aq-open"() { ui.aqOpen = true; ui.errors = {}; render(); const i = $("#aq-name"); if (i) i.focus(); },
+    "aq-close"() { ui.aqOpen = false; ui.errors = {}; render(); },
+    copy(el) { const v = el.dataset.v; const ok = () => toast(t("sh.copied")); try { navigator.clipboard.writeText(v).then(ok, () => toast(t("sh.copyFail"))); } catch { toast(t("sh.copyFail")); } },
+    "qr-toggle"() { ui.qr = !ui.qr; render(); const b = $('[data-act="qr-toggle"]'); if (b) b.focus(); },
+    "qr-dl"() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([qrFile()], { type: "image/svg+xml" })); a.download = "novopix-desk-qr.svg"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast(t("sh.qrSaved")); },
+    "ical-create"() { const tok = Array.from({ length: 24 }, () => "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]).join(""); db.biz.ical = "https://panel.novopix.uk/desk/demo-example/cal/" + tok + ".ics"; save(); render(); toast(t("ic.created")); },
+    "ical-off"() { db.biz.ical = ""; save(); render(); toast(t("ic.offToast")); },
+    "svc-del"(el) { db.biz.services = db.biz.services.filter((x) => x.id !== el.dataset.id); save(); render(); toast(t("sv.deleted")); },
+    "team-del"(el) { if (!confirm(t("tm.removeQ"))) return; db.team = db.team.filter((x) => x.id !== el.dataset.id); save(); render(); toast(t("tm.removed")); },
+    "off-del"(el) { db.biz.daysOff = db.biz.daysOff.filter((x) => x.id !== el.dataset.id); save(); render(); toast(t("do.deleted")); },
     "quote-again"() { ui.quoteSent = null; ui.errors = {}; render(); },
     "c-accept"(el) { const q = db.quotes.find((x) => x.id === el.dataset.id); if (!q || q.status !== "sent") return; q.status = "accepted"; jobFromQuote(q); save(); render(); toast(t("cv.qAccepted")); },
     "c-decline"(el) { const q = db.quotes.find((x) => x.id === el.dataset.id); if (!q || q.status !== "sent") return; q.status = "declined"; save(); render(); toast(t("cv.qDeclined")); },
@@ -669,6 +893,10 @@
 
   // ---------- change handlers (settings save instantly) ----------
   const changes = {
+    "ab-svc"(el) { const keep = formVals("ab"); ui.ab.svc = el.value; ui.ab.slot = null; render(); restore("ab", keep); },
+    "ab-date"(el) { const keep = formVals("ab"); ui.ab.date = el.value; ui.ab.slot = null; render(); restore("ab", keep); },
+    "ab-hold"(el) { ui.ab.hold = el.checked; render(); },
+    "bt-lang"(el) { ui.btLang = el.value; render(); },
     photo(el) { readImage(el.files[0], 1200, (u) => { pendingPhoto = u; showPhoto(); }); },
     "job-status"(el) { const j = db.jobs.find((x) => x.id === el.dataset.id); if (!j) return; j.status = el.value; save(); render(); toast(t("j.statusToast", { s: t("st." + j.status) })); },
     "job-note"(el) { const j = db.jobs.find((x) => x.id === el.dataset.id); if (!j) return; j.note = el.value.trim().slice(0, 300); delete j.noteK; delete j.noteV; save(); toast(t("ui.saved")); },
@@ -693,8 +921,13 @@
   // ---------- wiring ----------
   document.addEventListener("click", (e) => { const el = e.target.closest("[data-act]"); if (el && actions[el.dataset.act]) { e.preventDefault(); actions[el.dataset.act](el, e); } });
   document.addEventListener("submit", (e) => { const f = e.target.closest("form[data-form]"); if (f && forms[f.dataset.form]) { e.preventDefault(); forms[f.dataset.form](f); } });
+  document.addEventListener("input", (e) => {
+    const el = e.target.closest("[data-input]"); if (!el) return;
+    if (el.dataset.input === "cust-search") { ui.custQ = el.value; const l = $("#cust-list"); if (l) l.innerHTML = custList(); }
+    if (el.dataset.input === "merge-search") { ui.mergeQ = el.value; const c = db.customers.find((x) => x.id === ui.merge), l = $("#merge-list"); if (c && l) l.innerHTML = mergeList(c, db.customers.filter((x) => x.id !== c.id && custMatch(x, ui.mergeQ)).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 8)); }
+  });
   document.addEventListener("change", (e) => { const el = e.target.closest("[data-change]"); if (el && changes[el.dataset.change]) changes[el.dataset.change](el); });
-  addEventListener("hashchange", () => { $("#toast").classList.remove("show"); ui.errors = {}; ui.quoteSent = null; ui.lastBooking = null; ui.found = null; pendingPhoto = ""; render(); });
+  addEventListener("hashchange", () => { $("#toast").classList.remove("show"); ui.errors = {}; ui.ab = null; ui.aqOpen = false; ui.merge = null; ui.quoteSent = null; ui.lastBooking = null; ui.found = null; pendingPhoto = ""; render(); });
   addEventListener("storage", (e) => { if (e.key === KEY) { load(); render(); } });
   sysDark.addEventListener?.("change", () => { if (!localStorage.getItem("npdesk-theme")) render(); });
 
