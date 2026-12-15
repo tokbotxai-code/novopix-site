@@ -21,6 +21,7 @@ Kontakt contact@novopix.uk. Teksty EN i PL. Zero odwołań do pepsafe.uk.
 - Po zaplanowaniu odczytaj każdy post z Metricool i porównaj z planem po treści.
 
 ## Praca i raportowanie (zasady właściciela, obowiązują stale)
+- **Limit 5 h jest wspólny (decyzja właściciela 15.12, stała):** NIGDY kilku sesji równolegle. Wtorkowa paczka to jedna sesja, jeden tydzień (wtorek–wtorek), bez sesji potomnych.
 - Właściciel (Polak, telefon): raporty po polsku, krótko, tylko wyniki. Nie pytaj o zgodę; planujesz, pushujesz i wdrażasz sam, potem krótki raport. Pytaj tylko gdy potrzebne konto, hasło, płatność lub kliknięcie właściciela (jedno zdanie, jeden krok).
 - Nowe sesje: Sonnet 5.5, effort low. Jedno zadanie naraz, nigdy dwie sesje na tym samym repo. Bez pętli odpytywania. Przy limicie 5 h ustaw `send_later` i zapisz stan w repo; wszystko ma mieścić się w limicie 5 h.
 - **Inicjatywa (decyzja właściciela 10.12, ma pierwszeństwo):** po skończeniu zadania NIE pytaj „co dalej?” ani „zacząć?”. Sam wybierz najbardziej przydatne następne działanie (najpierw to, co daje klientów lub naprawia błąd) i od razu je rób, w granicach limitu. Właścicielowi tylko krótki raport, co zrobione. Pytaj wyłącznie o konto, hasło, płatność lub kliknięcie właściciela. Nowości i ulepszenia (nowe funkcje, treści, poprawki wyglądu, pomysły na klientów) wymyślasz i wdrażasz sam, bez czekania na polecenie właściciela; codziennie co najmniej jedno ulepszenie z liczbą lub dowodem w raporcie.
