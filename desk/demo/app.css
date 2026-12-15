@@ -277,3 +277,4 @@ html[data-theme=dark] .banner svg{color:#ffc233}
 @media print{.pn-top,.tabbar,.side,.cv-top,.cv-foot{display:none}}
 @media (max-width:599px){.pn-top{gap:6px;padding-left:10px;padding-right:10px}.pn-top .np .desk{display:none}.pn-top .btn.sec{padding:0 11px;min-width:44px}.pn-top .btn.sec span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media (max-width:599px){.brand b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:15.5px}.cv-top{gap:8px}}
+h1[tabindex="-1"]:focus{outline:none}
