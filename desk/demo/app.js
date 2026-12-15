@@ -388,7 +388,7 @@
       <div class="start-top">${npLogo("#/")}<div class="row">${themeBtn()}${langSwitch("pn")}</div></div>
       <form class="card pad fg" data-form="login" novalidate style="margin-top:28px;text-align:left">
         <h1 tabindex="-1">${t("pn.loginH")}</h1><p class="mut">${t("pn.loginText")}</p>
-        <div><label class="f" for="l-code">${t("pn.code")}<span class="hint">${t("pn.codeHint")}</span></label><input class="in" id="l-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required${inv("code")}>${fieldErr("code")}</div>
+        <div><label class="f" for="l-user">${t("pn.user")}</label><input class="in" id="l-user" name="user" autocomplete="username" maxlength="40" required value="${esc(ui.loginUser || "")}"></div><div><label class="f" for="l-code">${t("pn.code")}<span class="hint">${t("pn.codeHint")}</span></label><input class="in" id="l-code" name="code" type="password" autocomplete="current-password" maxlength="40" required${inv("code")}>${fieldErr("code")}</div>
         <button class="btn pri wide" type="submit">${t("pn.login")}</button>
         <a class="btn ghost" href="#/">${I.left}${t("ui.back")}</a></form></div></div>`;
   }
@@ -535,7 +535,8 @@
   // ---------- forms ----------
   const forms = {
     login(f) {
-      if (val(f, "code") !== "1234") return fail({ code: t("err.code") });
+      ui.loginUser = val(f, "user");
+      if (val(f, "user").toLowerCase() !== "admin" || val(f, "code") !== "demo") return fail({ code: t("err.code") });
       ui.errors = {}; db.authed = true; save(); go("/b/" + enabledTabs()[0]); toast(t("pn.welcome"));
     },
     quote(f) {

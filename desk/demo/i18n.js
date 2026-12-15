@@ -8,7 +8,7 @@ window.NPDESK_I18N = {
     "start.h1": "NovoPix Desk: one app for quotes, bookings, loyalty and jobs",
     "start.lead": "See both sides. Your customers ask for a quote, book a visit or collect stamps. You reply and track every job in one panel.",
     "start.cv": "Customer view", "start.cvText": "What your customers see on their phone",
-    "start.pn": "Business panel", "start.pnText": "Where you reply, plan and track. Demo code: 1234",
+    "start.pn": "Business panel", "start.pnText": "Where you reply, plan and track. Demo login: admin, password: demo",
     "start.note": "Everything stays in this browser. Nothing is sent anywhere.", "start.about": "About NovoPix Desk",
 
     "cv.example": "Example business", "cv.home": "Home", "cv.menu": "What you can do",
@@ -47,7 +47,7 @@ window.NPDESK_I18N = {
 
     "pn.cv": "Customer view", "pn.logout": "Log out", "pn.menu": "Panel", "pn.demoNote": "Demo: data stays in this browser.",
     "pn.loginH": "Business panel", "pn.loginText": "In the demo, anyone can log in with the code below.",
-    "pn.code": "Access code", "pn.codeHint": "Demo code: 1234", "pn.login": "Log in", "pn.welcome": "Welcome back",
+    "pn.user": "Login", "pn.code": "Password", "pn.codeHint": "Demo login: admin, password: demo", "pn.login": "Log in", "pn.welcome": "Welcome back",
 
     "tab.jobs": "Jobs", "tab.quotes": "Quotes", "tab.bookings": "Bookings", "tab.loyalty": "Loyalty", "tab.settings": "Settings",
     "st.new": "New", "st.sent": "Price sent", "st.booked": "Booked", "st.progress": "In progress", "st.done": "Done",
@@ -94,7 +94,7 @@ window.NPDESK_I18N = {
     "s.own": "Want this for your business?", "s.ownText": "Monthly care from £29.99 a month. Custom features from £500 (ex VAT).", "s.ownBtn": "See NovoPix Desk",
 
     "err.name": "Please enter your name.", "err.contact": "Please enter a phone number or email.", "err.phone": "Please enter a valid phone number.",
-    "err.desc": "Please describe the job in a few words.", "err.code": "Wrong code. In the demo it is 1234.", "err.amount": "Please enter a price, e.g. 250.",
+    "err.desc": "Please describe the job in a few words.", "err.code": "Wrong login or password. In the demo: admin / demo.", "err.amount": "Please enter a price, e.g. 250.",
     "err.title": "Please name the job.", "err.reward": "Please describe the reward.", "err.noCard": "No card found. Check the code or number.",
     "err.cardExists": "This number already has a card. Use \"Find my card\" below.", "err.slot": "Sorry, that time was just taken. Please pick another.",
     "err.image": "Please choose an image file.", "err.big": "This image is too large.", "err.storage": "This browser is full. Try a smaller photo.",
@@ -114,7 +114,7 @@ window.NPDESK_I18N = {
     "start.h1": "NovoPix Desk: jedna aplikacja na wyceny, rezerwacje, karty stałego klienta i zlecenia",
     "start.lead": "Zobacz obie strony. Klienci proszą o wycenę, rezerwują wizytę albo zbierają pieczątki. Ty odpowiadasz i prowadzisz wszystkie zlecenia w jednym panelu.",
     "start.cv": "Widok klienta", "start.cvText": "To, co Twoi klienci widzą w telefonie",
-    "start.pn": "Panel firmy", "start.pnText": "Tu odpowiadasz, planujesz i pilnujesz zleceń. Kod demo: 1234",
+    "start.pn": "Panel firmy", "start.pnText": "Tu odpowiadasz, planujesz i pilnujesz zleceń. Demo: login admin, hasło demo",
     "start.note": "Wszystko zostaje w tej przeglądarce. Nic nie jest nigdzie wysyłane.", "start.about": "O NovoPix Desk",
 
     "cv.example": "Przykładowa firma", "cv.home": "Start", "cv.menu": "Co możesz zrobić",
@@ -153,7 +153,7 @@ window.NPDESK_I18N = {
 
     "pn.cv": "Widok klienta", "pn.logout": "Wyloguj", "pn.menu": "Panel", "pn.demoNote": "Demo: dane zostają w tej przeglądarce.",
     "pn.loginH": "Panel firmy", "pn.loginText": "W demo każdy może się zalogować kodem podanym niżej.",
-    "pn.code": "Kod dostępu", "pn.codeHint": "Kod demo: 1234", "pn.login": "Zaloguj", "pn.welcome": "Witaj ponownie",
+    "pn.user": "Login", "pn.code": "Hasło", "pn.codeHint": "Demo: login admin, hasło demo", "pn.login": "Zaloguj", "pn.welcome": "Witaj ponownie",
 
     "tab.jobs": "Zlecenia", "tab.quotes": "Wyceny", "tab.bookings": "Rezerwacje", "tab.loyalty": "Karty", "tab.settings": "Ustawienia",
     "st.new": "Nowe", "st.sent": "Wysłano cenę", "st.booked": "Umówione", "st.progress": "W trakcie", "st.done": "Gotowe",
@@ -200,7 +200,7 @@ window.NPDESK_I18N = {
     "s.own": "Chcesz to w swojej firmie?", "s.ownText": "Opieka miesięczna od 29,99 £ miesięcznie. Funkcje na zamówienie od 500 £ (bez VAT).", "s.ownBtn": "Zobacz NovoPix Desk",
 
     "err.name": "Wpisz imię i nazwisko.", "err.contact": "Wpisz numer telefonu lub e-mail.", "err.phone": "Wpisz poprawny numer telefonu.",
-    "err.desc": "Opisz zlecenie w kilku słowach.", "err.code": "Zły kod. W demo to 1234.", "err.amount": "Wpisz cenę, np. 250.",
+    "err.desc": "Opisz zlecenie w kilku słowach.", "err.code": "Zły login lub hasło. W demo: admin / demo.", "err.amount": "Wpisz cenę, np. 250.",
     "err.title": "Nazwij zlecenie.", "err.reward": "Opisz nagrodę.", "err.noCard": "Nie znaleziono karty. Sprawdź kod lub numer.",
     "err.cardExists": "Ten numer ma już kartę. Użyj „Znajdź moją kartę” poniżej.", "err.slot": "Ten termin został właśnie zajęty. Wybierz inny.",
     "err.image": "Wybierz plik ze zdjęciem.", "err.big": "To zdjęcie jest za duże.", "err.storage": "Pamięć przeglądarki jest pełna. Spróbuj mniejszego zdjęcia.",
