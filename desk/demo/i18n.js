@@ -226,6 +226,10 @@ window.NPDESK_I18N = {
     "do.err": "The last day must not be before the first day.",
     "do.added": "Days blocked",
     "do.deleted": "Days unblocked",
+    "cv.bSvcH": "Choose a service",
+    "cv.bSvcText": "Pick what you need first. Then you will see the free times.",
+    "cv.bSvcLine": "{n} min visit",
+    "cv.bSvcChange": "Change service",
   },
   pl: {
     "ui.skip": "Przejdź do treści", "ui.language": "Język", "ui.light": "Włącz tryb jasny", "ui.dark": "Włącz tryb ciemny",
@@ -453,5 +457,9 @@ window.NPDESK_I18N = {
     "do.err": "Ostatni dzień nie może być przed pierwszym.",
     "do.added": "Dni zablokowane",
     "do.deleted": "Dni odblokowane",
+    "cv.bSvcH": "Wybierz usługę",
+    "cv.bSvcText": "Najpierw wybierz, czego potrzebujesz. Potem zobaczysz wolne terminy.",
+    "cv.bSvcLine": "Wizyta {n} min",
+    "cv.bSvcChange": "Zmień usługę",
   },
 };
