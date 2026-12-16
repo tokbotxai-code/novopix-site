@@ -199,6 +199,7 @@ input[type=color].in{width:56px;min-height:44px;padding:4px;cursor:pointer}
 .sd.free{background:transparent;border-style:dashed;color:var(--mut)}
 .sd .who{flex:1;min-width:0}
 .sd .who b{display:block;overflow-wrap:anywhere}
+.sd .who span{display:block}
 
 /* loyalty (panel) */
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;max-width:300px}

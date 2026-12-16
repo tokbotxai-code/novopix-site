@@ -61,7 +61,7 @@
   /** Text stored as a translation key (field+"K") is shown in the current language; user text as typed. */
   const tx = (o, f) => (o && o[f + "K"] ? t(o[f + "K"], o[f + "V"] && f === "note" && o.noteV.amount != null ? { ...o.noteV, amount: money(o.noteV.amount) } : o[f + "V"]) : (o ? o[f] : ""));
   const loc = () => (lang === "pl" ? "pl-PL" : "en-GB");
-  const money = (n) => new Intl.NumberFormat(loc(), { style: "currency", currency: "GBP", currencyDisplay: "narrowSymbol" }).format(n);
+  const money = (n) => { const v = Number(n) || 0, whole = Math.abs(v - Math.round(v)) < 0.005; return "£" + new Intl.NumberFormat(loc(), { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(v); };
   const fDate = (s, o = { weekday: "short", day: "numeric", month: "short" }) => new Intl.DateTimeFormat(loc(), o).format(parseISO(s));
   const fStamp = (ms) => new Intl.DateTimeFormat(loc(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
   function pickLang(view) {
@@ -318,7 +318,7 @@
       const b = db.bookings.find((x) => x.id === ui.lastBooking);
       if (b) return `<h1 class="sr" tabindex="-1">${t("cv.bookH")}</h1><div class="card done-box"><div class="ok">${I.check}</div><h2>${t("cv.bDone")}</h2>
         <p style="margin:10px 0 4px;font-size:18px"><b>${fDate(b.date, { weekday: "long", day: "numeric", month: "long" })}, ${b.time}</b></p>
-        <p class="mut" style="margin-bottom:18px">${t("cv.bDoneText", { name: esc(db.biz.name) })}</p>
+        <p class="mut" style="margin-bottom:18px">${t(b.email ? "cv.bDoneTextMail" : "cv.bDoneText", { name: esc(db.biz.name) })}</p>
         <div class="row" style="justify-content:center"><button class="btn pri" type="button" data-act="ics" data-id="${b.id}">${I.dl}${t("cv.bIcs")}</button><button class="btn sec" type="button" data-act="book-again">${t("cv.bAgain")}</button></div></div>${myBookings()}`;
     }
     const svcs = db.biz.services, svc = svcs.find((x) => x.id === ui.bookSvc) || null;
@@ -348,7 +348,7 @@
   const priceTx = (p) => (lang === "pl" ? String(p).replace(/^from /, "od ") : p);
   function bkSvc(b) { const s = db.biz.services.find((x) => x.id === b.svcId); return s ? (s.nameK ? t(s.nameK) : s.name) : ""; }
   function myBookings() {
-    const mine = db.me.bookings.map((id) => db.bookings.find((b) => b.id === id)).filter((b) => b && b.status !== "cancelled" && b.date >= today()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    const mine = db.me.bookings.map((id) => db.bookings.find((b) => b.id === id)).filter((b) => b && b.status !== "cancelled" && (b.date > today() || (b.date === today() && b.time >= nowHM()))).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!mine.length) return "";
     return `<h2 style="margin:26px 0 12px">${t("cv.bMine")}</h2><div class="list">${mine.map((b) => `<article class="card item"><div class="item-top"><div><h3>${fDate(b.date, { weekday: "long", day: "numeric", month: "long" })}, ${b.time}</h3><p class="mut small">${bkSvc(b) ? esc(bkSvc(b)) + " · " : ""}${t("cv.bLen", { n: b.dur })}</p></div>${badge("booked")}</div>
       <div class="row" style="margin-top:12px"><button class="btn sec sm" type="button" data-act="ics" data-id="${b.id}">${I.dl}${t("cv.bIcs")}</button><button class="btn sec sm" type="button" data-act="c-move" data-id="${b.id}">${t("cv.bMove")}</button><button class="btn danger sm" type="button" data-act="c-cancel" data-id="${b.id}">${t("cv.bCancel")}</button></div></article>`).join("")}</div>`;
@@ -364,7 +364,7 @@
         <button class="btn pri wide" type="submit">${t("cv.cCreate")}</button></form>
       <form class="card pad fg" data-form="card-find" novalidate style="margin-top:14px"><h2>${t("cv.cHave")}</h2>
         <div><label class="f" for="c-find">${t("f.phone")}</label><input class="in" id="c-find" name="phone" type="tel" autocomplete="tel" required${inv("find")}></div>
-        <div><label class="f" for="c-findcode">${t("f.cardCode")}</label><input class="in" id="c-findcode" name="code" autocomplete="off" autocapitalize="characters" required${inv("find")}>${fieldErr("find")}</div>
+        <div><label class="f" for="c-findcode">${t("f.cardCode")}</label><input class="in" id="c-findcode" name="code" placeholder="BS-1234" autocomplete="off" autocapitalize="characters" required${inv("find")}>${fieldErr("find")}</div>
         <button class="btn sec wide" type="submit">${t("cv.cFind")}</button></form>`;
     }
     const full = c.stamps >= goal;

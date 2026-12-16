@@ -33,7 +33,7 @@ window.NPDESK_I18N = {
     "cv.bDays": "Days", "cv.bTimes": "Free times", "cv.bFull": "fully booked", "cv.bPick": "Pick a time to continue.",
     "cv.bNone": "No free times", "cv.bNoneText": "There are no free times in the next two weeks. Please try again later.",
     "cv.bLen": "{n} min visit", "cv.bConfirm": "Confirm booking", "cv.bDone": "You are booked in",
-    "cv.bDoneText": "{name} has your booking. Add it to your calendar so you get a reminder.",
+    "cv.bDoneText": "{name} has your booking. Add it to your calendar so you get a reminder.", "cv.bDoneTextMail": "{name} has your booking. Add it to your calendar, or wait for the reminder email the day before.",
     "cv.bIcs": "Add to calendar", "cv.bAgain": "Book another visit", "cv.bMine": "Your visits", "cv.bCancel": "Cancel visit", "cv.bMove": "Change time", "cv.bMoveHere": "Move my visit here", "cv.bMoveStop": "Keep my current time", "cv.bMovePick": "Pick a new date and time", "cv.bMoved": "Visit moved",
     "cv.bCancelQ": "Cancel this visit?", "cv.bCancelled": "Visit cancelled", "cv.icsDesc": "Visit booked with {name}",
 
@@ -264,7 +264,7 @@ window.NPDESK_I18N = {
     "cv.bDays": "Dni", "cv.bTimes": "Wolne godziny", "cv.bFull": "brak wolnych terminów", "cv.bPick": "Wybierz godzinę, aby przejść dalej.",
     "cv.bNone": "Brak wolnych terminów", "cv.bNoneText": "W ciągu najbliższych dwóch tygodni nie ma wolnych terminów. Spróbuj później.",
     "cv.bLen": "Wizyta {n} min", "cv.bConfirm": "Potwierdź rezerwację", "cv.bDone": "Wizyta zarezerwowana",
-    "cv.bDoneText": "{name} ma Twoją rezerwację. Dodaj ją do kalendarza, żeby dostać przypomnienie.",
+    "cv.bDoneText": "{name} ma Twoją rezerwację. Dodaj ją do kalendarza, żeby dostać przypomnienie.", "cv.bDoneTextMail": "{name} ma Twoją rezerwację. Dodaj ją do kalendarza albo poczekaj na maila z przypomnieniem dzień wcześniej.",
     "cv.bIcs": "Dodaj do kalendarza", "cv.bAgain": "Zarezerwuj kolejną wizytę", "cv.bMine": "Twoje wizyty", "cv.bCancel": "Odwołaj wizytę", "cv.bMove": "Zmień termin", "cv.bMoveHere": "Przenieś moją wizytę tutaj", "cv.bMoveStop": "Zostaw obecny termin", "cv.bMovePick": "Wybierz nowy dzień i godzinę", "cv.bMoved": "Wizyta przeniesiona",
     "cv.bCancelQ": "Odwołać tę wizytę?", "cv.bCancelled": "Wizyta odwołana", "cv.icsDesc": "Wizyta zarezerwowana: {name}",
 
@@ -315,7 +315,7 @@ window.NPDESK_I18N = {
     "s.modules": "Usługi", "s.modulesText": "Włącz tylko to, czego potrzebujesz.",
     "m.quotes": "Wyceny", "m.quotesText": "Klient opisuje zlecenie, Ty odpowiadasz ceną",
     "m.bookings": "Rezerwacje", "m.bookingsText": "Klient wybiera wolny termin",
-    "m.loyalty": "Karta stałego klienta", "m.loyaltyText": "Pieczątki i nagroda, bez pobierania aplikacji",
+    "m.loyalty": "Karta stałego klienta", "m.loyaltyText": "Pieczątki i nagroda, bez instalowania aplikacji",
     "m.jobs": "Lista zleceń", "m.jobsText": "Wszystkie zlecenia i ich status w jednym miejscu",
     "s.on": "Włączono: {m}", "s.off": "Wyłączono: {m}",
     "s.hours": "Godziny pracy", "s.days": "Dni pracy", "s.start": "Od", "s.end": "Do", "s.slot": "Długość wizyty", "s.min": "{n} min",
