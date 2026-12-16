@@ -341,7 +341,7 @@ window.NPDESK_I18N = {
     "err.email": "Wpisz poprawny adres e-mail.",
     "seed.svc1": "Naprawa gniazdka",
     "seed.svc2": "Szukanie usterki",
-    "seed.svc3": "Rozdzielnica",
+    "seed.svc3": "Skrzynka bezpieczników",
     "c.hBooking": "Rezerwacja: {d}, {tm}",
     "c.hQuote": "Wycena nr {no}: {s}",
     "c.hStamp": "Dodano pieczątkę",

@@ -323,7 +323,7 @@
     }
     const svcs = db.biz.services, svc = svcs.find((x) => x.id === ui.bookSvc) || null;
     if (svcs.length && !svc) return `<div class="cv-h"><h1 tabindex="-1">${t("cv.bookH")}</h1><p class="mut">${t("cv.bSvcText")}</p></div><h2 style="margin:6px 0 12px">${t("cv.bSvcH")}</h2>
-      <div class="list">${svcs.map((x) => `<button type="button" class="card item" data-act="b-svc" data-id="${x.id}" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--line)"><h3>${x.nameK ? t(x.nameK) : esc(x.name)}</h3><p class="mut small">${t("cv.bSvcLine", { n: x.mins })}${x.price ? " · " + esc(x.price) : ""}</p></button>`).join("")}</div>${myBookings()}`;
+      <div class="list">${svcs.map((x) => `<button type="button" class="card item" data-act="b-svc" data-id="${x.id}" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--line)"><h3>${x.nameK ? t(x.nameK) : esc(x.name)}</h3><p class="mut small">${t("cv.bSvcLine", { n: x.mins })}${x.price ? " · " + esc(priceTx(x.price)) : ""}</p></button>`).join("")}</div>${myBookings()}`;
     const len = svc ? svc.mins : db.biz.hours.slot;
     const days = bookDays();
     if (!ui.bookDate || !days.includes(ui.bookDate) || !slotsFor(ui.bookDate, len).length) ui.bookDate = days.find((d) => slotsFor(d, len).length) || null;
@@ -345,6 +345,7 @@
     return `<div class="cv-h"><h1 tabindex="-1">${t("cv.bookH")}</h1><p class="mut">${t("cv.bookText")}</p></div>
       ${svc ? `<p class="row" style="margin-bottom:12px"><b>${svc.nameK ? t(svc.nameK) : esc(svc.name)}</b> <span class="mut">${t("cv.bSvcLine", { n: len })}</span><button type="button" class="btn ghost sm" data-act="b-svc-clear">${t("cv.bSvcChange")}</button></p>` : ""}<div class="dates" role="group" aria-label="${t("cv.bDays")}">${dateBtns}</div>${pick}${form}${myBookings()}`;
   }
+  const priceTx = (p) => (lang === "pl" ? String(p).replace(/^from /, "od ") : p);
   function bkSvc(b) { const s = db.biz.services.find((x) => x.id === b.svcId); return s ? (s.nameK ? t(s.nameK) : s.name) : ""; }
   function myBookings() {
     const mine = db.me.bookings.map((id) => db.bookings.find((b) => b.id === id)).filter((b) => b && b.status !== "cancelled" && b.date >= today()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -648,7 +649,7 @@
       <div class="row"><button class="btn sec sm" type="button" data-act="copy" data-v="${esc(b.ical)}">${t("sh.copy")}</button><button class="btn ghost sm" type="button" data-act="ical-create">${t("ic.new")}</button><button class="btn ghost sm" type="button" data-act="ical-off">${t("ic.off")}</button></div>
       <p class="mut small">${t("ic.how")}</p>` : `<div class="row"><button class="btn pri sm" type="button" data-act="ical-create">${t("ic.create")}</button></div>`}</section>`;
     const svc = `<section class="card pad fg"><h2>${t("sv.h")}</h2><p class="mut small">${t("sv.text")}</p>
-      ${b.services.length ? `<div class="list">${b.services.map((s) => `<div class="card item"><div class="item-top"><div><h3>${s.nameK ? t(s.nameK) : esc(s.name)}</h3><p class="mut small">${t("s.min", { n: s.mins })}${s.price ? " · " + esc(s.price) : ""}</p></div><button class="btn ghost sm" type="button" data-act="svc-del" data-id="${s.id}" aria-label="${t("ui.delete")}">${I.trash}</button></div></div>`).join("")}</div>` : ""}
+      ${b.services.length ? `<div class="list">${b.services.map((s) => `<div class="card item"><div class="item-top"><div><h3>${s.nameK ? t(s.nameK) : esc(s.name)}</h3><p class="mut small">${t("s.min", { n: s.mins })}${s.price ? " · " + esc(priceTx(s.price)) : ""}</p></div><button class="btn ghost sm" type="button" data-act="svc-del" data-id="${s.id}" aria-label="${t("ui.delete")}">${I.trash}</button></div></div>`).join("")}</div>` : ""}
       <form class="fg" data-form="svc" novalidate><div><label class="f" for="sv-name">${t("sv.name")}</label><input class="in" id="sv-name" name="name" maxlength="40" required${inv("svname")}>${fieldErr("svname")}</div>
       <div class="g2 st"><div><label class="f" for="sv-mins">${t("sv.len")}</label><select class="in" id="sv-mins" name="mins">${[15, 30, 45, 60, 90, 120, 180, 240].map((n) => `<option value="${n}" ${n === 60 ? "selected" : ""}>${t("s.min", { n })}</option>`).join("")}</select></div>
       <div><label class="f" for="sv-price">${t("sv.price")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="sv-price" name="price" maxlength="30" placeholder="${t("sv.pricePh")}"></div></div>
