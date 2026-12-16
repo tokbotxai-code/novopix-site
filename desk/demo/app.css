@@ -286,3 +286,4 @@ textarea.in{resize:vertical;min-height:84px;font-family:inherit}
 @media (max-width:599px){.tabbar a{font-size:10.5px}.tabbar a span:not(.cnt){max-width:60px;overflow:hidden;text-overflow:ellipsis}}
 .qr svg{width:100%!important;height:auto!important;aspect-ratio:1}.qr{overflow:hidden}
 .check input{accent-color:#7a4bff}
+@view-transition{navigation:auto}
