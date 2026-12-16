@@ -359,7 +359,8 @@
         <div><label class="f" for="c-phone">${t("f.phone")}<span class="hint">${t("cv.cPhoneHint")}</span></label><input class="in" id="c-phone" name="phone" type="tel" autocomplete="tel" required${inv("phone")}>${fieldErr("phone")}</div>
         <button class="btn pri wide" type="submit">${t("cv.cCreate")}</button></form>
       <form class="card pad fg" data-form="card-find" novalidate style="margin-top:14px"><h2>${t("cv.cHave")}</h2>
-        <div><label class="f" for="c-find">${t("f.phone")}</label><input class="in" id="c-find" name="phone" type="tel" autocomplete="tel" required${inv("find")}>${fieldErr("find")}</div>
+        <div><label class="f" for="c-find">${t("f.phone")}</label><input class="in" id="c-find" name="phone" type="tel" autocomplete="tel" required${inv("find")}></div>
+        <div><label class="f" for="c-findcode">${t("f.cardCode")}</label><input class="in" id="c-findcode" name="code" autocomplete="off" autocapitalize="characters" required${inv("find")}>${fieldErr("find")}</div>
         <button class="btn sec wide" type="submit">${t("cv.cFind")}</button></form>`;
     }
     const full = c.stamps >= goal;
@@ -722,8 +723,8 @@
       db.cards.push(c); db.me.card = c.id; save(); ui.errors = {}; render(); toast(t("cv.cCreated"));
     },
     "card-find"(f) {
-      const phone = val(f, "phone"), c = db.cards.find((x) => norm(x.phone) === norm(phone) && norm(phone).length >= 7);
-      if (!c) { fail({ find: t("err.noCard") }); restore("card-find", { phone }); return; }
+      const phone = val(f, "phone"), code = val(f, "code").toUpperCase().replace(/[^A-Z0-9]/g, ""), c = db.cards.find((x) => norm(x.phone) === norm(phone) && norm(phone).length >= 7 && code.length >= 4 && String(x.code).toUpperCase().replace(/[^A-Z0-9]/g, "") === code);
+      if (!c) { fail({ find: t("err.noCard") }); restore("card-find", { phone, code }); return; }
       db.me.card = c.id; save(); ui.errors = {}; render(); toast(t("cv.cFound"));
     },
     reply(f) {
