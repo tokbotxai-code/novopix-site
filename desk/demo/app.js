@@ -177,9 +177,9 @@
     if (!h.days.includes(w) || isOff(date)) return [];
     const out = [], end = toMin(h.end), isToday = date === today(), now = toMin(nowHM());
     for (let m = toMin(h.start); m + len <= end; m += len < 60 ? 15 : Math.min(len, h.slot)) {
-      if (isToday && m <= now) continue;
+      if (isToday && m < now + 30) continue;
       const hm = fromMin(m);
-      const taken = db.bookings.some((b) => b.status !== "cancelled" && b.date === date && overlaps(b, m, len));
+      const taken = db.bookings.some((b) => b.status !== "cancelled" && b.id !== ui.moveId && b.date === date && overlaps(b, m, len));
       if (!taken) out.push(hm);
     }
     return out;
@@ -334,20 +334,23 @@
     const pick = ui.bookDate ? `<h2 style="margin:18px 0 10px">${fDate(ui.bookDate, { weekday: "long", day: "numeric", month: "long" })}</h2>
       <div class="slots" role="group" aria-label="${t("cv.bTimes")}">${slots.map((s) => `<button type="button" class="slot" data-act="b-slot" data-t="${s}" aria-pressed="${s === ui.bookSlot}">${s}</button>`).join("")}</div>`
       : `<div class="card">${empty(I.cal, t("cv.bNone"), t("cv.bNoneText"))}</div>`;
-    const form = ui.bookSlot ? `<form class="card pad fg" data-form="book" novalidate style="margin-top:18px">
+    const mvB = ui.moveId && db.bookings.find((x) => x.id === ui.moveId);
+    const form = mvB && ui.bookSlot ? `<div class="card pad fg" style="margin-top:18px"><p><b>${fDate(ui.bookDate, { weekday: "long", day: "numeric", month: "long" })}, ${ui.bookSlot}</b></p><button class="btn pri wide" type="button" data-act="c-move-do">${t("cv.bMoveHere")}</button><button class="btn ghost wide" type="button" data-act="c-move-stop">${t("cv.bMoveStop")}</button></div>` : ui.bookSlot ? `<form class="card pad fg" data-form="book" novalidate style="margin-top:18px">
         <p><b>${fDate(ui.bookDate, { weekday: "long", day: "numeric", month: "long" })}, ${ui.bookSlot}</b> · <span class="mut">${t("cv.bLen", { n: len })}</span></p>
         <div><label class="f" for="b-name">${t("f.name")}</label><input class="in" id="b-name" name="name" autocomplete="name" required${inv("name")}>${fieldErr("name")}</div>
         <div><label class="f" for="b-phone">${t("f.phone")}</label><input class="in" id="b-phone" name="phone" type="tel" autocomplete="tel" required${inv("phone")}>${fieldErr("phone")}</div>
+        <div><label class="f" for="b-email">${t("c.email")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="b-email" name="email" type="email" autocomplete="email" maxlength="120"${inv("email")}>${fieldErr("email")}</div>
         <div><label class="f" for="b-note">${t("f.note")}<span class="hint">${t("f.optional")}</span></label><input class="in" id="b-note" name="note" maxlength="140"></div>
         <button class="btn pri wide" type="submit">${t("cv.bConfirm")}</button></form>` : (ui.bookDate ? `<p class="mut small" style="margin-top:12px">${t("cv.bPick")}</p>` : "");
     return `<div class="cv-h"><h1 tabindex="-1">${t("cv.bookH")}</h1><p class="mut">${t("cv.bookText")}</p></div>
       ${svc ? `<p class="row" style="margin-bottom:12px"><b>${svc.nameK ? t(svc.nameK) : esc(svc.name)}</b> <span class="mut">${t("cv.bSvcLine", { n: len })}</span><button type="button" class="btn ghost sm" data-act="b-svc-clear">${t("cv.bSvcChange")}</button></p>` : ""}<div class="dates" role="group" aria-label="${t("cv.bDays")}">${dateBtns}</div>${pick}${form}${myBookings()}`;
   }
+  function bkSvc(b) { const s = db.biz.services.find((x) => x.id === b.svcId); return s ? (s.nameK ? t(s.nameK) : s.name) : ""; }
   function myBookings() {
     const mine = db.me.bookings.map((id) => db.bookings.find((b) => b.id === id)).filter((b) => b && b.status !== "cancelled" && b.date >= today()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!mine.length) return "";
-    return `<h2 style="margin:26px 0 12px">${t("cv.bMine")}</h2><div class="list">${mine.map((b) => `<article class="card item"><div class="item-top"><div><h3>${fDate(b.date, { weekday: "long", day: "numeric", month: "long" })}, ${b.time}</h3><p class="mut small">${t("cv.bLen", { n: b.dur })}</p></div>${badge("booked")}</div>
-      <div class="row" style="margin-top:12px"><button class="btn sec sm" type="button" data-act="ics" data-id="${b.id}">${I.dl}${t("cv.bIcs")}</button><button class="btn danger sm" type="button" data-act="c-cancel" data-id="${b.id}">${t("cv.bCancel")}</button></div></article>`).join("")}</div>`;
+    return `<h2 style="margin:26px 0 12px">${t("cv.bMine")}</h2><div class="list">${mine.map((b) => `<article class="card item"><div class="item-top"><div><h3>${fDate(b.date, { weekday: "long", day: "numeric", month: "long" })}, ${b.time}</h3><p class="mut small">${bkSvc(b) ? esc(bkSvc(b)) + " · " : ""}${t("cv.bLen", { n: b.dur })}</p></div>${badge("booked")}</div>
+      <div class="row" style="margin-top:12px"><button class="btn sec sm" type="button" data-act="ics" data-id="${b.id}">${I.dl}${t("cv.bIcs")}</button><button class="btn sec sm" type="button" data-act="c-move" data-id="${b.id}">${t("cv.bMove")}</button><button class="btn danger sm" type="button" data-act="c-cancel" data-id="${b.id}">${t("cv.bCancel")}</button></div></article>`).join("")}</div>`;
   }
 
   function cvCard() {
@@ -703,14 +706,15 @@
       pendingPhoto = ""; ui.errors = {}; ui.quoteSent = q.id; render(); toast(t("cv.qDone"));
     },
     book(f) {
-      const name = val(f, "name"), phone = val(f, "phone"), note = val(f, "note"), e = {};
+      const name = val(f, "name"), phone = val(f, "phone"), note = val(f, "note"), email = val(f, "email"), e = {};
       if (name.length < 2) e.name = t("err.name");
       if (!PHONE.test(phone)) e.phone = t("err.phone");
-      if (Object.keys(e).length) { fail(e); restore("book", { name, phone, note }); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = t("err.email");
+      if (Object.keys(e).length) { fail(e); restore("book", { name, phone, note, email }); return; }
       const sv0 = db.biz.services.find((x) => x.id === ui.bookSvc), len = sv0 ? sv0.mins : db.biz.hours.slot;
       if (!slotsFor(ui.bookDate, len).includes(ui.bookSlot)) { ui.bookSlot = null; render(); return toast(t("err.slot")); }
       const b = { id: uid(), no: db.nextBooking++, date: ui.bookDate, time: ui.bookSlot, dur: len, name, phone, note: note || (sv0 ? (sv0.nameK ? t(sv0.nameK) : sv0.name) : ""), status: "booked", created: Date.now() };
-      touchCustomer(name, phone, ""); db.bookings.push(b); db.me.bookings.push(b.id); if (db.biz.modules.jobs || true) jobFromBooking(b); save();
+      b.email = email; b.svcId = sv0 ? sv0.id : ""; touchCustomer(name, phone, email); db.bookings.push(b); db.me.bookings.push(b.id); if (db.biz.modules.jobs || true) jobFromBooking(b); save();
       ui.errors = {}; ui.lastBooking = b.id; ui.bookSlot = null; render(); toast(t("cv.bDone"));
     },
     "card-new"(f) {
@@ -855,6 +859,9 @@
     "b-slot"(el) { ui.bookSlot = el.dataset.t; ui.errors = {}; render(); const n = $("#b-name"); if (n) n.focus(); },
     "book-again"() { ui.lastBooking = null; ui.bookSvc = null; render(); },
     "b-svc"(el) { ui.bookSvc = el.dataset.id; ui.bookSlot = null; render(); },
+    "c-move"(el) { const b = db.bookings.find((x) => x.id === el.dataset.id); if (!b) return; ui.moveId = b.id; ui.lastBooking = null; ui.bookSvc = b.svcId || null; ui.bookDate = null; ui.bookSlot = null; ui.errors = {}; render(); toast(t("cv.bMovePick")); },
+    "c-move-stop"() { ui.moveId = null; ui.bookSlot = null; render(); },
+    "c-move-do"() { const b = db.bookings.find((x) => x.id === ui.moveId); if (!b || !ui.bookSlot) return; if (!slotsFor(ui.bookDate, b.dur).includes(ui.bookSlot)) { ui.bookSlot = null; render(); return toast(t("err.slot")); } b.date = ui.bookDate; b.time = ui.bookSlot; const j = db.jobs.find((x) => x.bookingId === b.id); if (j) { j.date = b.date; j.time = b.time; } ui.moveId = null; ui.bookSlot = null; save(); ui.lastBooking = b.id; render(); toast(t("cv.bMoved")); },
     "b-svc-clear"() { ui.bookSvc = null; ui.bookSlot = null; ui.bookDate = null; render(); },
     "c-cancel"(el) { if (!confirm(t("cv.bCancelQ"))) return; if (cancelBooking(el.dataset.id)) { save(); if (ui.lastBooking === el.dataset.id) ui.lastBooking = null; render(); toast(t("cv.bCancelled")); } },
     ics(el) {

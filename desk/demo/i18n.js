@@ -34,7 +34,7 @@ window.NPDESK_I18N = {
     "cv.bNone": "No free times", "cv.bNoneText": "There are no free times in the next two weeks. Please try again later.",
     "cv.bLen": "{n} min visit", "cv.bConfirm": "Confirm booking", "cv.bDone": "You are booked in",
     "cv.bDoneText": "{name} has your booking. Add it to your calendar so you get a reminder.",
-    "cv.bIcs": "Add to calendar", "cv.bAgain": "Book another visit", "cv.bMine": "Your visits", "cv.bCancel": "Cancel visit",
+    "cv.bIcs": "Add to calendar", "cv.bAgain": "Book another visit", "cv.bMine": "Your visits", "cv.bCancel": "Cancel visit", "cv.bMove": "Change time", "cv.bMoveHere": "Move my visit here", "cv.bMoveStop": "Keep my current time", "cv.bMovePick": "Pick a new date and time", "cv.bMoved": "Visit moved",
     "cv.bCancelQ": "Cancel this visit?", "cv.bCancelled": "Visit cancelled", "cv.icsDesc": "Visit booked with {name}",
 
     "cv.cardH": "Loyalty card", "cv.cardText": "Collect {goal} stamps and get: {reward}. No app to download.",
@@ -265,7 +265,7 @@ window.NPDESK_I18N = {
     "cv.bNone": "Brak wolnych terminów", "cv.bNoneText": "W ciągu najbliższych dwóch tygodni nie ma wolnych terminów. Spróbuj później.",
     "cv.bLen": "Wizyta {n} min", "cv.bConfirm": "Potwierdź rezerwację", "cv.bDone": "Wizyta zarezerwowana",
     "cv.bDoneText": "{name} ma Twoją rezerwację. Dodaj ją do kalendarza, żeby dostać przypomnienie.",
-    "cv.bIcs": "Dodaj do kalendarza", "cv.bAgain": "Zarezerwuj kolejną wizytę", "cv.bMine": "Twoje wizyty", "cv.bCancel": "Odwołaj wizytę",
+    "cv.bIcs": "Dodaj do kalendarza", "cv.bAgain": "Zarezerwuj kolejną wizytę", "cv.bMine": "Twoje wizyty", "cv.bCancel": "Odwołaj wizytę", "cv.bMove": "Zmień termin", "cv.bMoveHere": "Przenieś moją wizytę tutaj", "cv.bMoveStop": "Zostaw obecny termin", "cv.bMovePick": "Wybierz nowy dzień i godzinę", "cv.bMoved": "Wizyta przeniesiona",
     "cv.bCancelQ": "Odwołać tę wizytę?", "cv.bCancelled": "Wizyta odwołana", "cv.icsDesc": "Wizyta zarezerwowana: {name}",
 
     "cv.cardH": "Karta stałego klienta", "cv.cardText": "Zbierz {goal} pieczątek i odbierz: {reward}. Bez pobierania aplikacji.",
